@@ -77,6 +77,12 @@
   /* Home page: black space with stars */
   --color-space-bg: #000000;
   --hero-wordmark-size: 22vw;
+  /* Stars: dim, and drifting upward (seconds for one full loop; far stars are slowest). */
+  --star-opacity-min: 0.05;
+  --star-opacity-max: 0.45;
+  --star-drift-far: 180s;
+  --star-drift-mid: 120s;
+  --star-drift-near: 75s;
 
   /* Bubble cursor */
   --cursor-dot-size: 8px;

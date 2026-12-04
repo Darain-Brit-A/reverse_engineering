@@ -344,3 +344,18 @@ npm run build    # production build into dist/
 - **Key decisions:** scoping the variables to one class keeps one set of navbar styles for both themes. The white Sign in on the black navbar is my own choice, since a black button wouldn't be visible.
 - **Files changed:** `src/index.css`, `src/components/Navbar/Navbar.jsx`, `src/components/Navbar/Navbar.module.css`, `IMPLEMENTATION.md`
 - **Known gaps:** the team should check the Sign in button colour on the home page against the original. Not checked visually, only with a clean production build.
+
+### 16. Lower outlined wordmark, dimmer drifting stars
+- **Date:** 2026-12-04
+- **What was built:** Home page feedback:
+  - The outlined **"nexora"** sits **a little lower**.
+  - The **stars are dimmer** and now **move**, drifting slowly upward like flying through space.
+- **How it was implemented:**
+  - **Wordmark:** its `transform` changed from `translateX(-50%)` to `translate(-50%, 12%)`, which pushes it 12% of its own height below the hero's bottom edge. The hero has `overflow: hidden`, so the bottom of the letters is cut off.
+  - **Dimmer stars:** the twinkle now goes between `--star-opacity-min: 0.05` and `--star-opacity-max: 0.45`, instead of 0.15–0.9. The stars are also slightly smaller.
+  - **Moving stars:** the `Starfield` now has **three layers** for a parallax effect. Far stars are small and slow (180s per loop, 70 stars), middle ones are medium (120s, 45 stars), and near ones are bigger and faster (75s, 25 stars). Each layer is **twice the page height**, and every star is drawn twice, once in the top half and once at the same spot in the bottom half. Each layer slides up by 50% in a `linear infinite` loop. When it reaches −50%, the bottom copy is exactly where the top copy started, so the loop restarts with no visible jump. Only `transform` is animated, so it's cheap for the browser. The stars still twinkle individually on top of the drift.
+  - New tokens: `--star-opacity-min`, `--star-opacity-max`, `--star-drift-far`, `--star-drift-mid`, `--star-drift-near`.
+  - **Reduced motion:** drifting and twinkling both stop. The stars stay at a fixed dim brightness.
+- **Key decisions / assumptions:** the direction of movement wasn't described, so the stars drift **upward**, slowly enough to feel ambient. The parallax layers are my addition, to make the movement feel like depth in space rather than a flat sliding sheet. "A little below" was read as a 12% shift. Speed, brightness, and shift are each one value to tune.
+- **Files changed:** `src/components/Starfield/Starfield.jsx`, `src/components/Starfield/Starfield.module.css`, `src/components/HeroCarousel/HeroCarousel.module.css`, `src/index.css`, `IMPLEMENTATION.md`
+- **Known gaps:** the team should compare the star direction, speed, and brightness, and the wordmark position, with the original. Not checked visually, only with a clean production build.

@@ -5,6 +5,37 @@
   pointer-events: none;
 }
 
+/* Twice the page height; sliding up by half brings the copy into the same spot = seamless loop. */
+.layer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 200%;
+  animation: drift linear infinite;
+}
+
+.far {
+  animation-duration: var(--star-drift-far);
+}
+
+.mid {
+  animation-duration: var(--star-drift-mid);
+}
+
+.near {
+  animation-duration: var(--star-drift-near);
+}
+
+@keyframes drift {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(-50%);
+  }
+}
+
 .star {
   position: absolute;
   border-radius: 50%;
@@ -12,18 +43,23 @@
   animation: twinkle ease-in-out infinite alternate;
 }
 
+/* Dim stars: they never get fully bright. */
 @keyframes twinkle {
   from {
-    opacity: 0.15;
+    opacity: var(--star-opacity-min);
   }
   to {
-    opacity: 0.9;
+    opacity: var(--star-opacity-max);
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .layer,
   .star {
     animation: none;
-    opacity: 0.6;
+  }
+
+  .star {
+    opacity: var(--star-opacity-max);
   }
 }
