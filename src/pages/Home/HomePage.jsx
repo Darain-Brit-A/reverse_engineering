@@ -1,4 +1,5 @@
 import BrandMarquee from '../../components/BrandMarquee/BrandMarquee';
+import Customers from '../../components/Customers/Customers';
 import Departments from '../../components/Departments/Departments';
 import HeroCarousel from '../../components/HeroCarousel/HeroCarousel';
 import LaunchBanner from '../../components/LaunchBanner/LaunchBanner';
@@ -40,6 +41,9 @@ export default function HomePage() {
 
       {/* "Authorized partner" band: outlined brand names scrolling right to left. */}
       <BrandMarquee />
+
+      {/* Three customers, each with an initial circle and a two-line review. */}
+      <Customers />
     </div>
   );
 }

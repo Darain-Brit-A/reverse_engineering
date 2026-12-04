@@ -69,6 +69,10 @@ src/
 │   │   ├── BrandMarquee.jsx  # "Authorized partner" band: outlined brand names scrolling right to left
 │   │   ├── brandData.js      # Label and brand names (placeholders for now)
 │   │   └── BrandMarquee.module.css
+│   ├── Customers/
+│   │   ├── Customers.jsx     # "customers": stacked initial circles + big review box
+│   │   ├── customersData.js  # Names and reviews (placeholders for now)
+│   │   └── Customers.module.css
 │   ├── ServiceColumns/
 │   │   ├── ServiceColumns.jsx # Four columns closed in by top/bottom lines and vertical dividers
 │   │   ├── serviceColumnsData.js # Column titles and text (placeholders for now)
@@ -886,3 +890,23 @@ npm run build    # production build into dist/
   - The scrolling code is a separate small copy of the text-rows scroller, with a different look, rather than a shared component.
 - **Files changed:** `src/components/BrandMarquee/*`, `src/pages/Home/HomePage.jsx`, `src/index.css`, `IMPLEMENTATION.md`
 - **Known gaps:** the real brand list. The team should compare the text size, scroll speed, and spacing with the original. Checked at 1440px in headless-Chrome screenshots only (the scrolling itself and phone width weren't checked).
+
+### 45. "customers": stacked circles and a big review box
+- **Date:** 2026-12-04
+- **What was built:** Below the "Authorized partner" band, a white section with a lavender **"— customers"** label (same style as the other labels) and, as in the team's sketch:
+  - **three circles stacked vertically on the left**, each with the **first letter of a customer's name** (A, M, R),
+  - a **big rounded box on the right** showing the chosen customer's **review in big text**.
+  The first customer is chosen at the start. Choosing a different circle swaps the review in the box.
+- **How it was implemented:**
+  - **Component:** new `Customers`, added to `HomePage` after `BrandMarquee`, just above the black footer. Names and reviews live in `customersData.js` (placeholders for now). A first version of this section (three customers side by side, each with a circle and a two-line review) was replaced before it was committed, after the team's sketch.
+  - **Circles:** three `<button>`s in a column, 72px round (`--avatar-size`), overlapping slightly (`margin-top: -8px`) with a white ring so they stay distinct. The chosen one is solid lavender with a white letter and sits on top. The others are pale lavender with a lavender letter. They grow a little on hover.
+  - **Box:** a rounded rectangle (`--radius-xl`) with a light grey fill and a faint border, at least 280px tall, with the review vertically centred in bold type at `--customer-review-size` (`clamp(1.75rem, 3.6vw, 3.25rem)`). The box has `key={active}`, so it is replaced on every change and a short fade-and-rise animation plays (`--transition-fade`). The animation stops with "reduce motion".
+  - **Accessibility:** the circles are a vertical ARIA tab list (`role="tablist"`, `aria-orientation="vertical"`, `aria-selected`, roving `tabIndex`), and the box is the tab panel. Each circle has the customer's full name as its `aria-label`, because the circle only shows an initial. **Up/Down (or Left/Right) arrow keys** move between customers and wrap around.
+  - **Phones (≤768px):** the circles go in a row above the box, overlapping sideways, and the box gets less padding.
+  - **Full-width white background:** the section has its own white band, because it sits outside the home page's white wrapper.
+- **Key decisions / assumptions:**
+  - The sketch was read as a **selector**: the three circles are the customers, and the big box shows the review of the one chosen. The team said "customers should be like this" and gave no behaviour, so choosing a circle to change the text is my interpretation. The customer's name is not shown on screen, only to screen readers, as the sketch shows only the big text.
+  - **Names and reviews are placeholders** (Aarav Sharma, Meera Iyer, Rohan Das, with short reviews about delivery, honest advice, and the PC builder). The real customers and reviews are needed.
+  - The circles have no automatic rotation, since it wasn't asked for.
+- **Files changed:** `src/components/Customers/*`, `src/pages/Home/HomePage.jsx`, `src/index.css`, `IMPLEMENTATION.md`
+- **Known gaps:** real customers and reviews. The team should compare the circle size, the box size, and the text size with the original. Checked in a real headless Chrome at 1440px: clicking a circle swaps the review, ArrowDown from the last circle wraps to the first, and there is no sideways overflow. A screenshot shows the layout. Phone width was not checked.
