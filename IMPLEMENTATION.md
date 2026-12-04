@@ -10,7 +10,8 @@ How the Nexora website was built and why. Every change is documented here (see R
 - **Styling:** CSS Modules (one `.module.css` per component) plus global design tokens in `src/index.css`
 - **Icons:** hand-written inline SVGs in `src/components/Icons/Icons.jsx` (no icon library)
 - **Routing:** `react-router-dom` 7 (`BrowserRouter` in `main.jsx`, routes in `App.jsx`)
-- **Extra libraries:** `react-router-dom` only
+- **3D:** `three` 0.170, `@react-three/fiber` 8 and `@react-three/drei` 9 (the React 18 line), used only on the PC Builder page, which is lazy-loaded
+- **Extra libraries:** `react-router-dom`, `three`, `@react-three/fiber`, `@react-three/drei`
 
 ### Folder structure
 
@@ -35,17 +36,31 @@ src/
 │   ├── ScrollProgress/
 │   │   ├── ScrollProgress.jsx        # Purple → orange scroll progress bar on top of the navbar
 │   │   └── ScrollProgress.module.css
-│   └── OfferCard/
-│       ├── OfferCard.jsx     # One promo-code card
-│       ├── CopyCodeButton.jsx# "Copy Code" button with "Copied!" feedback
-│       └── OfferCard.module.css
+│   ├── OfferCard/
+│   │   ├── OfferCard.jsx     # One promo-code card
+│   │   ├── CopyCodeButton.jsx# "Copy Code" button with "Copied!" feedback
+│   │   └── OfferCard.module.css
+│   └── PcBuilder/
+│       ├── PartSlot.jsx      # Sidebar slot (Processor, Motherboard, ...) with green tick
+│       ├── ProductCard.jsx   # Selectable product card in the middle grid
+│       ├── BuildViewer.jsx   # Grey 3D window + zoom in / zoom out / rotate buttons
+│       ├── BuildSummary.jsx  # White panel: Open up slider, power, prices, Add PC to Cart
+│       ├── PcBuilder.module.css
+│       └── models/
+│           ├── partModels.js # Which 3D model each slot uses
+│           ├── BuildPart.jsx # Positions a part (assembled ↔ exploded) and grows it in
+│           └── CpuModel.jsx  # Processor model built from simple shapes
 ├── hooks/
 │   └── useInView.js          # True while an element (by id) is visible on screen
 └── pages/
-    └── Offers/
-        ├── OffersPage.jsx    # /offers page
-        ├── offersData.js     # Offer content (titles, codes, minimum orders)
-        └── OffersPage.module.css
+    ├── Offers/
+    │   ├── OffersPage.jsx    # /offers page
+    │   ├── offersData.js     # Offer content (titles, codes, minimum orders)
+    │   └── OffersPage.module.css
+    └── PcBuilder/
+        ├── PcBuilderPage.jsx # /pc-builder page and all build state
+        ├── pcBuilderData.js  # Slots, products, 3D positions, rupee formatting
+        └── PcBuilderPage.module.css
 ```
 
 ### Routes
@@ -54,6 +69,7 @@ src/
 |-----------|-------------------------------|
 | `/`       | Home (empty for now)          |
 | `/offers` | Deals & Promotions (Offers)   |
+| `/pc-builder` | Build your PC (PC Builder) |
 
 ### How to run
 
@@ -254,3 +270,72 @@ npm run build    # production build into dist/
   - Hover for the black button wasn't described, so it fades slightly instead of changing colour.
 - **Files changed:** `src/hooks/useInView.js`, `src/components/Navbar/Navbar.jsx`, `src/components/Navbar/Navbar.module.css`, `src/components/Footer/Footer.jsx`, `src/index.css`, `IMPLEMENTATION.md`
 - **Known gaps:** the team should compare the slide speed (300ms) and the moment the navbar hides with the original. Not checked visually, only with a clean production build.
+
+### 12. PC Builder page
+- **Date:** 2026-12-04
+- **What was built:** The **PC Builder** page at `/pc-builder`, linked from **PC Builder** in the navbar.
+  - **Heading:** a small lavender line, then **"CUSTOM PC"** in lavender, then **"Build your PC"** in bold black.
+  - **Left sidebar:** 8 rounded slots, one below the other: Processor, Motherboard, Memory, Graphics card, Cooler, Power supply, Case, Storage. Each shows its name in bold black and "Not chosen" in smaller grey text. Once a part is chosen, the grey text shows the part's name and a green tick appears on the right.
+  - **Middle:** a 2×2 grid of product cards for the selected slot. Processor is selected by default. Each card has the brand in lavender, the name in bold black, small grey spec chips, the price in bold black, and "60 left" in green at the bottom left:
+    - Vertex V5 8600: 6 cores · Socket V7 · 65 W, ₹18,900
+    - Vertex V9 9900X: 12 cores · Socket V7 · 140 W · Unlocked, ₹44,900
+    - Corex C5 14500: 14 cores · Socket C17 · 80 W, ₹21,900
+    - Corex C9 14900K: 14 cores · Socket C17 · 180 W · Unlocked, ₹52,900
+  - **Right:** a grey 3D window, as tall as the four cards, with round **+ / − / rotate** buttons in its top-right. Below it is a white panel with:
+    - the **Open up** slider (fills lavender-blue)
+    - a yellow-outlined bolt with **Power use** in grey and the watts in bold black (default `0W`)
+    - a grey divider
+    - **Parts ₹0** in grey and **Price ₹0** in bold black
+    - "Choose a part for every slot" in small grey text
+    - **Add PC to Cart** with a cart icon: grey normally, light lavender on hover
+    - **Start again**
+- **How it was implemented:**
+  - **Data (`pcBuilderData.js`):**
+    - `SLOTS` lists the 8 slots. Each has a 3D `position` (where the part sits when assembled) and an `explode` direction (where it moves when opened up).
+    - `PRODUCTS` holds the options per slot. Only `processor` has products so far.
+    - Adding motherboards and other parts later means adding an array here and a model in `partModels.js`. The page doesn't need to change.
+  - **State (`PcBuilderPage`):** `activeSlotId` (which slot's cards are showing), `build` (chosen product id per slot, so **only one product per slot**), `explode` (0–1 from the slider), and `status` (for the cart message).
+    - Power use and Parts/Price are totals over the chosen parts. Parts and Price show the same value, as requested.
+    - Clicking a sidebar slot switches the middle grid. Slots with no products yet show "<Part> options are coming soon."
+    - Clicking a card chooses it. Clicking another card in the same slot replaces it, and clicking the chosen card again un-chooses it.
+    - **Start again** clears every part, puts the slider back to 0, and returns to Processor.
+  - **Add PC to Cart:** there is no cart yet. With slots still empty, the hint changes to "Choose a part for every slot before adding to cart". With every slot filled, it says "PC added to cart". The message is in an `aria-live` region so screen readers announce it.
+  - **3D (`BuildViewer`):**
+    - A react-three-fiber `Canvas` with hemisphere and directional lights and drei `ContactShadows`. No HDR environment, so nothing is fetched from a CDN.
+    - Every chosen part with a model is drawn in a `BuildPart`. It grows in when the part appears and eases between its assembled and exploded position as **Open up** moves.
+    - The view re-centres on the build, so exploded parts stay in frame.
+    - **+ / −** ease the camera zoom between 0.6× and 2.4×. **Rotate** turns the whole build 45° per click.
+    - You can also drag to orbit with drei `OrbitControls`. Wheel zoom and panning are off, so scrolling the page still works.
+  - **Processor model (`CpuModel`):** built in code from simple shapes:
+    - a green substrate
+    - a rounded metal lid
+    - a brand stripe (lavender for Vertex, dark for Corex)
+    - a gold badge on Unlocked chips
+    - a gold corner marker
+    - 196 gold pins drawn as one instanced mesh, so they cost a single draw call
+  - **Layout:** a CSS grid of `240px | 1fr | 320–400px`.
+    - The product grid uses `grid-auto-rows: 1fr; height: 100%`, so the cards, sidebar, and 3D window line up in height.
+    - At 1024px and below everything stacks. The slots become a horizontal scrolling row with scroll-snap, then the cards, then the 3D window.
+    - At 600px and below the cards are a single column.
+  - **Loading:** `App.jsx` loads the page with `React.lazy` + `Suspense`, so the ~230 KB (gzipped) 3D chunk only downloads when someone opens PC Builder. The rest of the site's bundle didn't grow.
+  - **Tokens:** added `--color-viewer-bg`, `--color-chip-bg`, `--color-success`, `--color-bolt`, `--color-button-muted` to `index.css`. Added `PlusIcon`, `MinusIcon`, `RotateIcon`, `BoltIcon` to `Icons.jsx`.
+- **Key decisions:**
+  - Team answers (Rule 3):
+    - **Layout:** sidebar on the left, cards in the middle, 3D window on the right. The team asked to **remove the 2 empty slots** under the sidebar and to put the **+ / − / rotate buttons in the top-right** of the grey window.
+    - **3D library:** react-three-fiber + drei. Fiber 8 / drei 9 are used because fiber 9 needs React 19.
+    - **Models:** simple models built in code, so there are no downloads or licences.
+    - **Open up:** an exploded view.
+  - Assumptions:
+    - The watts value sits on the right of the Power use row, opposite its label.
+    - "140 w" is written "140 W" to match the other cards.
+    - ₹52900 is shown as ₹52,900.
+    - Selected cards get a lavender border and the same green tick as the sidebar.
+    - Clicking a chosen card again un-chooses it.
+    - "Start again" is an underlined text button.
+- **Files changed:** `package.json`, `package-lock.json`, `src/App.jsx`, `src/index.css`, `src/components/Icons/Icons.jsx`, `src/components/Navbar/navData.js`, `src/components/PcBuilder/*`, `src/pages/PcBuilder/*`, `IMPLEMENTATION.md`
+- **Known gaps:**
+  - Only processors have products and a 3D model. Other slots show "coming soon", and the per-slot middle views are for later, as the team said.
+  - Because of that, **Add PC to Cart can't succeed yet**, and there is no real cart.
+  - On desktop the 8-slot sidebar is taller than four compact cards, so the cards stretch and have some empty space above "60 left".
+  - On mobile the 3D window is below the cards, so you scroll down to see the model.
+  - Checked locally with headless Chrome at 1440px, 768px, and 375px: choosing, switching, un-choosing, zoom, rotate, open up, the cart message, and start again all work, with no console errors and no sideways scrolling. It has not been compared with the original yet.

@@ -37,6 +37,13 @@
   --color-glass-border: rgb(255 255 255 / 0.9);
   --color-divider: rgb(0 0 0 / 0.08);
 
+  /* PC Builder */
+  --color-viewer-bg: #e3e3e8;
+  --color-chip-bg: rgb(0 0 0 / 0.05);
+  --color-success: #1f9d55;
+  --color-bolt: #f5b301;
+  --color-button-muted: #e5e5ea;
+
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   --font-size-lg: 1.375rem;
   --font-size-title: clamp(2rem, 5vw, 3rem);

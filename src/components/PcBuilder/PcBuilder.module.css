@@ -1,0 +1,324 @@
+/* ---------- Sidebar slots ---------- */
+
+.slot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  width: 100%;
+  padding: var(--space-3) var(--space-4);
+  background: var(--color-white);
+  border: 1px solid var(--color-nav-border);
+  border-radius: var(--radius-md);
+  text-align: left;
+  cursor: pointer;
+  transition: border-color var(--transition-fast);
+}
+
+.slot:hover,
+.slotActive {
+  border-color: var(--color-lavender);
+}
+
+.slotActive {
+  box-shadow: 0 0 0 1px var(--color-lavender);
+}
+
+.slotText {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.slotLabel {
+  font-size: var(--font-size-md);
+  font-weight: 700;
+  color: var(--color-black);
+}
+
+.slotStatus {
+  overflow: hidden;
+  font-size: var(--font-size-sm);
+  color: var(--color-page-muted);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+/* Green tick once a part is chosen for this slot. */
+.slotTick,
+.cardTick {
+  display: inline-grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--color-success);
+  color: var(--color-white);
+}
+
+/* ---------- Product cards ---------- */
+
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  width: 100%;
+  padding: var(--space-5);
+  background: var(--color-white);
+  border: 1px solid var(--color-nav-border);
+  border-radius: var(--radius-lg);
+  text-align: left;
+  cursor: pointer;
+  transition:
+    border-color var(--transition-fast),
+    box-shadow var(--transition-fast);
+}
+
+.card:hover {
+  border-color: var(--color-lavender);
+}
+
+.cardSelected {
+  border-color: var(--color-lavender);
+  box-shadow: 0 0 0 1px var(--color-lavender);
+}
+
+.cardTick {
+  position: absolute;
+  top: var(--space-4);
+  right: var(--space-4);
+}
+
+.cardBrand {
+  font-size: var(--font-size-sm);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--color-lavender);
+}
+
+.cardName {
+  margin-top: var(--space-1);
+  font-size: var(--font-size-lg);
+  font-weight: 700;
+  color: var(--color-black);
+}
+
+.specs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-top: var(--space-3);
+}
+
+.spec {
+  padding: 2px var(--space-2);
+  background: var(--color-chip-bg);
+  border-radius: 6px;
+  font-size: 0.75rem;
+  color: var(--color-page-muted);
+}
+
+.cardPrice {
+  margin-top: var(--space-4);
+  font-size: var(--font-size-lg);
+  font-weight: 700;
+  color: var(--color-black);
+}
+
+.cardStock {
+  margin-top: auto;
+  padding-top: var(--space-3);
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+  color: var(--color-success);
+}
+
+/* ---------- 3D viewer ---------- */
+
+.viewer {
+  position: relative;
+  flex: 1;
+  min-height: 300px;
+  background: var(--color-viewer-bg);
+}
+
+.viewerHint {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  margin: 0;
+  font-size: var(--font-size-md);
+  color: var(--color-page-muted);
+  pointer-events: none;
+}
+
+.viewerControls {
+  position: absolute;
+  top: var(--space-3);
+  right: var(--space-3);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.viewerButton {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  background: var(--color-white);
+  border: 0;
+  border-radius: 50%;
+  color: var(--color-black);
+  box-shadow: 0 2px 6px rgb(0 0 0 / 0.1);
+  cursor: pointer;
+  transition: transform var(--transition-fast);
+}
+
+.viewerButton:hover {
+  transform: scale(1.06);
+}
+
+/* ---------- Summary panel ---------- */
+
+.summary {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-5);
+  background: var(--color-white);
+}
+
+.summaryRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  font-size: var(--font-size-md);
+}
+
+.openUpLabel {
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* Track fills with lavender-blue up to the thumb (--fill is set inline). */
+.slider {
+  flex: 1;
+  height: 6px;
+  margin: 0;
+  appearance: none;
+  background: linear-gradient(
+    to right,
+    var(--color-lavender) var(--fill),
+    var(--color-nav-border) var(--fill)
+  );
+  border-radius: var(--radius-pill);
+  cursor: pointer;
+}
+
+.slider::-webkit-slider-thumb {
+  width: 18px;
+  height: 18px;
+  appearance: none;
+  background: var(--color-white);
+  border: 2px solid var(--color-lavender);
+  border-radius: 50%;
+}
+
+.slider::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  background: var(--color-white);
+  border: 2px solid var(--color-lavender);
+  border-radius: 50%;
+}
+
+.powerLabel {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--color-page-muted);
+}
+
+.bolt {
+  color: var(--color-bolt);
+}
+
+.summaryValue {
+  font-weight: 700;
+  color: var(--color-black);
+}
+
+.summaryDivider {
+  width: 100%;
+  margin: var(--space-1) 0;
+  border: 0;
+  border-top: 1px solid var(--color-nav-border);
+}
+
+.mutedRow {
+  color: var(--color-page-muted);
+}
+
+.summaryHint {
+  margin: 0;
+  font-size: var(--font-size-sm);
+  color: var(--color-page-muted);
+}
+
+.addToCart {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  width: 100%;
+  padding: var(--space-3) var(--space-4);
+  background: var(--color-button-muted);
+  border: 0;
+  border-radius: var(--radius-md);
+  font-size: var(--font-size-md);
+  font-weight: 600;
+  color: var(--color-black);
+  cursor: pointer;
+  transition:
+    background var(--transition-fast),
+    color var(--transition-fast);
+}
+
+.addToCart:hover {
+  background: var(--color-lavender-light);
+  color: var(--color-lavender);
+}
+
+.startAgain {
+  align-self: center;
+  padding: 0;
+  background: none;
+  border: 0;
+  font-size: var(--font-size-sm);
+  color: var(--color-page-muted);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  cursor: pointer;
+}
+
+.startAgain:hover {
+  color: var(--color-black);
+}
+
+.visuallyHidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}

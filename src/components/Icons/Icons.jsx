@@ -95,6 +95,39 @@ export function CloseIcon(props) {
   );
 }
 
+export function PlusIcon(props) {
+  return (
+    <Icon size={18} strokeWidth="2.2" {...props}>
+      <path d="M12 5v14M5 12h14" />
+    </Icon>
+  );
+}
+
+export function MinusIcon(props) {
+  return (
+    <Icon size={18} strokeWidth="2.2" {...props}>
+      <path d="M5 12h14" />
+    </Icon>
+  );
+}
+
+export function RotateIcon(props) {
+  return (
+    <Icon size={18} strokeWidth="2.2" {...props}>
+      <path d="M20 11a8 8 0 1 0-2.3 5.7" />
+      <path d="M20 4v7h-7" />
+    </Icon>
+  );
+}
+
+export function BoltIcon(props) {
+  return (
+    <Icon size={14} {...props}>
+      <path d="M13 2 4 14h7l-1 8 9-12h-7l1-8Z" />
+    </Icon>
+  );
+}
+
 export function MapPinIcon(props) {
   return (
     <Icon size={18} {...props}>
