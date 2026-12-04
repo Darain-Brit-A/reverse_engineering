@@ -81,7 +81,9 @@
 .box {
   display: flex;
   flex: 1;
-  align-items: center;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
   min-height: 280px;
   margin: 0;
   padding: var(--space-8);
@@ -90,6 +92,19 @@
   border-radius: var(--radius-xl);
   /* Fades in each time a different customer is chosen. */
   animation: customer-fade var(--transition-fade) both;
+}
+
+/* The big double quote above the comment, in lavender. */
+.quoteMark {
+  display: block;
+  margin-bottom: var(--space-2);
+  color: var(--color-lavender);
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: var(--customer-quote-size);
+  font-weight: 700;
+  /* A short line box, so the quote mark does not push the comment far down. */
+  line-height: 0.7;
+  height: 0.55em;
 }
 
 @keyframes customer-fade {

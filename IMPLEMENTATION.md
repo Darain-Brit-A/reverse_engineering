@@ -1539,3 +1539,15 @@ npm run build    # production build into dist/
 - **Files changed:** `src/components/BrandMarquee/BrandMarquee.module.css`, `src/components/BrandMarquee/BrandMarquee.jsx`, `src/index.css`, `IMPLEMENTATION.md`
 - **Known gaps:** the team should compare the border thickness (1.5px) with the original.
 - **Checked in a real headless Chrome at 1440px, with a real mouse position:** with the mouse away, a name has a clear fill (`rgba(0,0,0,0)`) and a `1.5px` `rgb(0,0,0)` border; with the mouse over Samsung, its fill is `rgb(0,0,0)` while the names beside it stay outlined; and once the mouse leaves, it goes back to outlined. There is no sideways overflow. A screenshot of the hover looks as intended.
+
+### 74. Double quote above each customer comment
+- **Date:** 2026-12-04
+- **What was built:** In the "customers" section (entries 45 and 50), a **big opening double quote (")** now sits **above each customer's comment**, in lavender, lined up with the left edge of the comment. It shows for all three customers.
+- **How it was implemented:**
+  - `Customers.jsx` puts a new `<span>` with the typographic opening quote mark before the comment inside the review box. It is `aria-hidden`, because it is only decoration and screen readers should read the comment on its own.
+  - In `Customers.module.css`, the box (`.box`) now stacks its content in a column, with the quote on top and the comment under it, vertically centred in the box, instead of centring one line of text. `.quoteMark` is lavender, bold, in a serif font (Georgia) so it looks like a real quotation mark, sized by the new `--customer-quote-size` token (`clamp(3.5rem, 6vw, 5.5rem)`, 86px at 1440px wide). It has a short line box (`line-height: 0.7`, `height: 0.55em`), so the big glyph does not push the comment down, with 8px between it and the comment.
+  - The box height, the comment size, the customer selector, and the fade-in are unchanged.
+- **Key decisions / assumptions:** "Double quotes above their comment" was read as one big opening quote mark above the text, which is the usual look for a testimonial, not a quote mark on each side of the sentence. The quote shows in lavender, the brand colour, because no colour was given. If both opening and closing quotes are wanted, tell us.
+- **Files changed:** `src/components/Customers/Customers.jsx`, `src/components/Customers/Customers.module.css`, `src/index.css`, `IMPLEMENTATION.md`
+- **Known gaps:** the team should compare the quote's size and colour with the original.
+- **Checked in a real headless Chrome at 1440px:** for each of the three customers, the quote mark is above the comment (8px gap), has the same left edge as the comment, is lavender (`rgb(90,112,240)`) at 86px, and fits inside the 280px box together with the comment; it is hidden from screen readers; and there is no sideways overflow. A screenshot looks as intended. Phone width was not checked.

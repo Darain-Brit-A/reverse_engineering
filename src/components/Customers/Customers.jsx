@@ -63,6 +63,10 @@ export default function Customers() {
             aria-labelledby={`customer-tab-${active}`}
             className={styles.box}
           >
+            {/* A big opening double quote above the comment. It is only decoration. */}
+            <span className={styles.quoteMark} aria-hidden="true">
+              {'“'}
+            </span>
             <blockquote className={styles.review}>{CUSTOMERS[active].review}</blockquote>
           </figure>
         </div>
