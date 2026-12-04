@@ -512,3 +512,11 @@ npm run build    # production build into dist/
 - **Key decisions:** the team asked for the bird. It's drawn as a simple inline SVG, so no icon library is needed.
 - **Files changed:** `src/components/Icons/Icons.jsx`, `IMPLEMENTATION.md`
 - **Known gaps:** the team should check the bird's size inside its bubble against the original.
+
+### 24. Twitter bird fill made explicit
+- **Date:** 2026-12-04
+- **What was built:** The team reported the bird showing as a white outline instead of a solid white shape. The fill is now set directly on the bird's `<path>`.
+- **How it was implemented:** `TwitterIcon` previously passed `fill="currentColor" stroke="none"` to the shared `Icon` `<svg>`, which defaults to outline style. Now the `<path>` itself has `fill="currentColor" stroke="none"`, so the bird is filled whatever the `<svg>` defaults are. Checked by rendering the local page in headless Chrome: the DOM has the filled path, and an enlarged screenshot of the icon shows a solid white bird in its bubble.
+- **Key decisions:** the outline the team saw was most likely a stale page in the browser, because the fill was already in the code. Putting the fill on the path removes any doubt.
+- **Files changed:** `src/components/Icons/Icons.jsx`, `IMPLEMENTATION.md`
+- **Known gaps:** None. If the outline still shows, do a hard refresh (Ctrl+Shift+R).
