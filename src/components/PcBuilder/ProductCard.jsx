@@ -1,5 +1,5 @@
 import { CheckIcon } from '../Icons/Icons';
-import { formatRupees } from '../../pages/PcBuilder/pcBuilderData';
+import formatRupees from '../../utils/formatRupees';
 import styles from './PcBuilder.module.css';
 
 // A product option in the middle grid. Clicking it chooses it; clicking again un-chooses it.

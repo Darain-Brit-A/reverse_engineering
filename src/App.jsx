@@ -4,6 +4,7 @@ import BubbleCursor from './components/BubbleCursor/BubbleCursor';
 import Footer from './components/Footer/Footer';
 import Navbar from './components/Navbar/Navbar';
 import HomePage from './pages/Home/HomePage';
+import NewInPage from './pages/NewIn/NewInPage';
 import OffersPage from './pages/Offers/OffersPage';
 
 // Lazy-loaded so the 3D library is only downloaded when someone opens the PC Builder.
@@ -19,6 +20,7 @@ export default function App() {
         <Suspense fallback={null}>
           <Routes>
             <Route path="/" element={<HomePage />} />
+            <Route path="/new-in" element={<NewInPage />} />
             <Route path="/offers" element={<OffersPage />} />
             <Route path="/pc-builder" element={<PcBuilderPage />} />
           </Routes>

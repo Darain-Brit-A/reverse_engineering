@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react';
-import { formatRupees } from '../../pages/PcBuilder/pcBuilderData';
+import formatRupees from '../../utils/formatRupees';
 import { SLIDES } from '../HeroCarousel/carouselData';
 import { SHOWCASE_ITEMS } from './spotlightData';
 import styles from './SpotlightShowcase.module.css';

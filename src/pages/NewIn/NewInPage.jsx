@@ -1,0 +1,87 @@
+import { useState } from 'react';
+import FilterSidebar from '../../components/NewIn/FilterSidebar';
+import ProductTile from '../../components/NewIn/ProductTile';
+import SortMenu from '../../components/NewIn/SortMenu';
+import { SearchIcon } from '../../components/Icons/Icons';
+import {
+  BRANDS,
+  CATEGORIES,
+  DEFAULT_FILTERS,
+  PRODUCTS,
+  RATINGS,
+  SORT_OPTIONS,
+  selectProducts,
+} from './newInData';
+import styles from './NewInPage.module.css';
+
+export default function NewInPage() {
+  // `draft` is what's ticked in the sidebar; `applied` is what the grid uses after "Apply Filters".
+  const [draft, setDraft] = useState(DEFAULT_FILTERS);
+  const [applied, setApplied] = useState(DEFAULT_FILTERS);
+  const [search, setSearch] = useState('');
+  const [sortId, setSortId] = useState(SORT_OPTIONS[0].id);
+
+  const visible = selectProducts(PRODUCTS, applied, search, sortId);
+
+  function resetFilters() {
+    setDraft(DEFAULT_FILTERS);
+    setApplied(DEFAULT_FILTERS);
+  }
+
+  return (
+    <section className={styles.page} aria-labelledby="new-in-title">
+      <header className={styles.header}>
+        <div>
+          <p className={styles.eyebrow}>All collections</p>
+          <h1 id="new-in-title" className={styles.title}>
+            Explore Catalogue
+          </h1>
+          <p className={styles.count} aria-live="polite">
+            Showing {visible.length} of {PRODUCTS.length} premium electronics
+          </p>
+        </div>
+
+        <div className={styles.tools}>
+          <label className={styles.search}>
+            <SearchIcon size={16} className={styles.searchIcon} />
+            <span className={styles.visuallyHidden}>Search in catalogue</span>
+            <input
+              type="search"
+              placeholder="Search in catalogue"
+              value={search}
+              onChange={(e) => setSearch(e.target.value)}
+              className={styles.searchInput}
+            />
+          </label>
+          <SortMenu options={SORT_OPTIONS} value={sortId} onChange={setSortId} />
+        </div>
+      </header>
+
+      <hr className={styles.rule} />
+
+      <div className={styles.layout}>
+        <FilterSidebar
+          draft={draft}
+          onChange={setDraft}
+          onApply={() => setApplied(draft)}
+          onReset={resetFilters}
+          categories={CATEGORIES}
+          brands={BRANDS}
+          ratings={RATINGS}
+        />
+
+        {visible.length > 0 ? (
+          <ul className={styles.grid}>
+            {visible.map((product) => (
+              <li key={product.id}>
+                <ProductTile product={product} />
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <p className={styles.empty}>No products match your filters.</p>
+        )}
+      </div>
+    </section>
+  );
+}

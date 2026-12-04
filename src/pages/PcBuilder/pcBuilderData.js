@@ -57,7 +57,3 @@ export const PRODUCTS = {
 export function findProduct(slotId, productId) {
   return PRODUCTS[slotId]?.find((product) => product.id === productId);
 }
-
-export function formatRupees(amount) {
-  return `₹${amount.toLocaleString('en-IN')}`;
-}

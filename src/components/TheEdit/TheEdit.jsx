@@ -1,5 +1,5 @@
 import { useRef, useState } from 'react';
-import { formatRupees } from '../../pages/PcBuilder/pcBuilderData';
+import formatRupees from '../../utils/formatRupees';
 import { SLIDES } from '../HeroCarousel/carouselData';
 import SectionLabel from '../SectionLabel/SectionLabel';
 import { EDIT_LABEL, EDIT_PRODUCTS, EDIT_TABS, EDIT_TITLE } from './editData';
