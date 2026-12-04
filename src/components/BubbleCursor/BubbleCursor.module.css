@@ -1,0 +1,44 @@
+.dot,
+.ring {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 9999;
+  border-radius: 50%;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity var(--transition-fast);
+  will-change: transform;
+}
+
+.dot[data-visible='true'],
+.ring[data-visible='true'] {
+  opacity: 1;
+}
+
+/* Small solid dot exactly on the pointer. */
+.dot {
+  width: var(--cursor-dot-size);
+  height: var(--cursor-dot-size);
+  background: var(--color-lavender);
+}
+
+/* Hollow ring that trails the pointer. */
+.ring {
+  width: var(--cursor-ring-size);
+  height: var(--cursor-ring-size);
+  border: 1.5px solid var(--color-lavender);
+  background: transparent;
+  transition:
+    opacity var(--transition-fast),
+    width var(--transition-slide),
+    height var(--transition-slide),
+    background var(--transition-slide);
+}
+
+/* Over links and buttons: the ring grows to about 2x and fills with a soft lavender tint. */
+.ring[data-hover='true'] {
+  width: var(--cursor-ring-size-hover);
+  height: var(--cursor-ring-size-hover);
+  background: color-mix(in srgb, var(--color-lavender) 15%, transparent);
+}

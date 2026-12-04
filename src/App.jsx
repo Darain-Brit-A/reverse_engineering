@@ -1,4 +1,5 @@
 import { Route, Routes, useLocation } from 'react-router-dom';
+import BubbleCursor from './components/BubbleCursor/BubbleCursor';
 import Footer from './components/Footer/Footer';
 import Navbar from './components/Navbar/Navbar';
 import OffersPage from './pages/Offers/OffersPage';
@@ -16,6 +17,7 @@ export default function App() {
         </Routes>
       </main>
       <Footer />
+      <BubbleCursor />
     </>
   );
 }

@@ -20,6 +20,9 @@ src/
 ├── App.jsx                   # Page layout: navbar + routed <main>
 ├── index.css                 # Design tokens (colours, spacing, fonts) and base styles
 ├── components/
+│   ├── BubbleCursor/
+│   │   ├── BubbleCursor.jsx  # Site-wide lavender dot + trailing ring cursor
+│   │   └── BubbleCursor.module.css
 │   ├── Icons/Icons.jsx       # Inline SVG icons
 │   ├── Navbar/
 │   │   ├── Navbar.jsx        # Top navigation bar + mobile hamburger panel
@@ -254,3 +257,21 @@ npm run build    # production build into dist/
   - Hover for the black button wasn't described, so it fades slightly instead of changing colour.
 - **Files changed:** `src/hooks/useInView.js`, `src/components/Navbar/Navbar.jsx`, `src/components/Navbar/Navbar.module.css`, `src/components/Footer/Footer.jsx`, `src/index.css`, `IMPLEMENTATION.md`
 - **Known gaps:** the team should compare the slide speed (300ms) and the moment the navbar hides with the original. Not checked visually, only with a clean production build.
+
+### 12. Site-wide bubble cursor
+- **Date:** 2026-12-04
+- **What was built:** A custom cursor on every page. A small **lavender dot** sits exactly on the pointer, and a **hollow lavender ring** follows it smoothly with a slight lag. Over anything clickable (links, buttons, inputs), the ring **grows to about 2x** and fills with a soft lavender tint. The normal arrow is hidden.
+- **How it was implemented:**
+  - **Component:** `BubbleCursor` is rendered once in `App.jsx`, after the footer, so it works on every route. It renders two `aria-hidden` `<div>`s (ring and dot) with `position: fixed`, `pointer-events: none` (they never block clicks), and `z-index: 9999` (above the navbar).
+  - **Movement:** a `mousemove` listener moves the dot straight to the pointer. A `requestAnimationFrame` loop moves the ring 18% of the remaining distance each frame (`RING_EASE = 0.18`), which creates the smooth trailing lag. Positions are written straight to `style.transform` (`translate3d(...) translate(-50%, -50%)`, so both stay centred on the pointer), not React state, so the mouse never causes re-renders.
+  - **Hover:** a `mouseover` listener checks `target.closest('a, button, [role="button"], input, select, textarea, label, summary')` and sets `data-hover` on the ring. The CSS animates its width and height from 36px to 72px and adds a tinted background, `color-mix(in srgb, var(--color-lavender) 15%, transparent)`, which keeps using the brand lavender token instead of a hard-coded shade.
+  - **Show/hide:** both circles start invisible and fade in on the first mouse move. They fade out when the mouse leaves the window. On the first move, the ring starts at the pointer instead of flying in from the corner.
+  - **Hiding the arrow:** while the cursor is active, the component adds a `has-bubble-cursor` class to `<html>`, and `index.css` sets `cursor: none !important` on it and its children. Removing the component removes the class, so the normal cursor comes back.
+  - **Tokens:** `--cursor-dot-size: 8px`, `--cursor-ring-size: 36px`, `--cursor-ring-size-hover: 72px`. Growth reuses `--transition-slide` (300ms).
+- **Key decisions:**
+  - Team answers (Rule 3): **dot + trailing ring**, **grows bigger over links and buttons**, **lavender `#5a70f0`**. Lavender stays visible on the white navbar, the grey page, and the black footer.
+  - **Mouse devices only:** the cursor is only enabled when `(hover: hover) and (pointer: fine)` matches, so phones and tablets keep their normal touch behaviour and never see a stuck dot. It re-checks if the device changes.
+  - **Reduced motion:** if the user has "reduce motion" turned on in their OS, the ring follows the pointer exactly with no lag.
+  - No library was added. It's plain React + CSS.
+- **Files changed:** `src/components/BubbleCursor/BubbleCursor.jsx`, `src/components/BubbleCursor/BubbleCursor.module.css`, `src/App.jsx`, `src/index.css`, `IMPLEMENTATION.md`
+- **Known gaps:** not checked visually, only with a clean production build. The team should compare the sizes, the lag, and the hover growth with the original. In text fields the I-beam cursor is hidden too, but the blinking text caret still shows where you're typing.

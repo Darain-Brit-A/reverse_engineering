@@ -66,6 +66,11 @@
   --transition-fast: 150ms ease;
   --transition-fill: 400ms ease;
   --transition-slide: 300ms ease;
+
+  /* Bubble cursor */
+  --cursor-dot-size: 8px;
+  --cursor-ring-size: 36px;
+  --cursor-ring-size-hover: 72px;
 }
 
 *,
@@ -107,6 +112,12 @@ input {
 :focus-visible {
   outline: 2px solid var(--color-accent);
   outline-offset: 2px;
+}
+
+/* The bubble cursor replaces the normal pointer on mouse devices. */
+html.has-bubble-cursor,
+html.has-bubble-cursor * {
+  cursor: none !important;
 }
 
 #main {
