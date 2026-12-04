@@ -128,6 +128,25 @@ export function BoltIcon(props) {
   );
 }
 
+export function FilterIcon(props) {
+  return (
+    <Icon size={16} {...props}>
+      <path d="M4 6h16M7 12h10M10 18h4" />
+    </Icon>
+  );
+}
+
+export function StarIcon(props) {
+  return (
+    <Icon size={14} {...props}>
+      <path
+        d="m12 3.5 2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.3-4.1 5.9-.9L12 3.5Z"
+        fill="currentColor"
+      />
+    </Icon>
+  );
+}
+
 export function MapPinIcon(props) {
   return (
     <Icon size={18} {...props}>

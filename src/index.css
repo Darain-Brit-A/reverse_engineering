@@ -50,6 +50,16 @@
   --color-bolt: #f5b301;
   --color-button-muted: #e5e5ea;
 
+  /* New in (catalogue) */
+  --color-star: #f5b301;
+  --color-field-bg: #ececf0;
+  --color-hover-bg: #f0f0f3;
+  --color-triangle: #48484a;
+  --color-scroll-track: #ececf0;
+  --color-scroll-thumb: #a1a1a6;
+  --color-placeholder-from: #e8eaf8;
+  --color-placeholder-to: #f6f6f9;
+
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   --font-size-lg: 1.375rem;
   --font-size-title: clamp(2rem, 5vw, 3rem);
