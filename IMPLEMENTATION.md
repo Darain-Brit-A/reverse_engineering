@@ -1027,3 +1027,17 @@ npm run build    # production build into dist/
   - The six category pictures match the six categories used by the home carousel, the Shop dropdown, the department boxes, and the Spotlight cards, which all read the images from the carousel's `SLIDES` data (`image` field). Setting `image` there would update all of them together.
 - **Files changed:** `pics/*`, `IMPLEMENTATION.md`
 - **Known gaps:** the pictures are not wired into any page yet. They also need a check that they are free to use, and the product pictures show real phone models, so the team should make sure the site's sample product names match them.
+
+### 50. Customer names beside the circles, smaller
+- **Date:** 2026-12-04
+- **What was built:** In the "customers" section, each circle now has the customer's **name beside it** in small text, and the circles are smaller. The three customers are **Rahul Varma**, **Arjun Sharma**, and **Priya Metha**, so the circles show R, A, and P. The big review box on the right is unchanged. This replaces the earlier placeholder names (entry 45).
+- **How it was implemented:**
+  - **Names:** updated in `customersData.js`. The reviews stayed the same and now belong to the new names in order.
+  - **Markup:** each customer is one button (`role="tab"`) holding the circle and a `<span>` with the name. The button's name for screen readers is now the visible name, so the `aria-label` from entry 45 was removed, and the circle is `aria-hidden`.
+  - **Styling:** the rows no longer overlap, because the names need space. They have a 12px gap between them. The name is `--font-size-sm`, semi-bold, muted grey, and turns dark for the chosen customer and on hover. The circles went from 72px to **52px** (`--avatar-size`), with a smaller letter, and the chosen circle is still solid lavender.
+  - **Phones (≤768px):** the customers sit in a row above the box and wrap onto a second line if they don't fit.
+- **Key decisions / assumptions:**
+  - "Make it smaller" was read as the circles and the names, not the big review text, which stays big as in the team's sketch. If the review text should also be smaller, change `--customer-review-size` in `src/index.css`.
+  - "Priya Metha" is written exactly as the team typed it. "Mehta" is the more common spelling, so it's worth checking that it isn't a typo.
+- **Files changed:** `src/components/Customers/Customers.jsx`, `src/components/Customers/Customers.module.css`, `src/components/Customers/customersData.js`, `src/index.css`, `IMPLEMENTATION.md`
+- **Known gaps:** real reviews for the three customers. The team should compare the circle and name sizes with the original. Checked in a real headless Chrome at 1440px: clicking each customer swaps the review, the arrow keys wrap, and there is no sideways overflow. Phone width was not checked.

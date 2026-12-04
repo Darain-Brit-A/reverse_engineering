@@ -4,9 +4,9 @@ import { CUSTOMERS, CUSTOMERS_LABEL } from './customersData';
 import styles from './Customers.module.css';
 
 /**
- * "— customers": three circles stacked on the left, each with the first letter of a customer's
- * name, and a big rounded box on the right that shows the chosen customer's review in big text.
- * The first customer is chosen to begin with.
+ * "— customers": three customers stacked on the left, each a circle with the first letter of
+ * their name and the name beside it. A big rounded box on the right shows the chosen customer's
+ * review in big text. The first customer is chosen to begin with.
  */
 export default function Customers() {
   const [active, setActive] = useState(0);
@@ -40,15 +40,17 @@ export default function Customers() {
                 type="button"
                 role="tab"
                 id={`customer-tab-${index}`}
-                aria-label={customer.name}
                 aria-selected={active === index}
                 aria-controls="customer-panel"
                 tabIndex={active === index ? 0 : -1}
-                className={styles.avatar}
+                className={styles.tab}
                 onClick={() => setActive(index)}
                 onKeyDown={(e) => handleKeyDown(e, index)}
               >
-                {customer.name.charAt(0)}
+                <span className={styles.avatar} aria-hidden="true">
+                  {customer.name.charAt(0)}
+                </span>
+                <span className={styles.name}>{customer.name}</span>
               </button>
             ))}
           </div>

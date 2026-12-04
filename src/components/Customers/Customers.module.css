@@ -18,49 +18,63 @@
   margin-top: var(--space-6);
 }
 
-/* The three circles, stacked one under another and slightly overlapping. */
+/* The three customers, one under another. */
 .tabs {
   display: flex;
   flex-shrink: 0;
   flex-direction: column;
+  gap: var(--space-3);
 }
 
+/* One customer: the circle with the name beside it. */
+.tab {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: 0;
+  background: none;
+  border: 0;
+  color: var(--color-light-muted);
+  text-align: left;
+  cursor: pointer;
+  transition: color var(--transition-fast);
+}
+
+.tab:hover,
+.tab[aria-selected='true'] {
+  color: var(--color-light-text);
+}
+
+/* Circle with the first letter of the customer's name. */
 .avatar {
-  position: relative;
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  flex-shrink: 0;
   width: var(--avatar-size);
   height: var(--avatar-size);
-  padding: 0;
   background: var(--color-lavender-light);
-  /* The white ring keeps overlapping circles apart. */
-  border: 4px solid var(--color-light-bg);
   border-radius: 50%;
   color: var(--color-lavender);
-  font-size: 1.75rem;
+  font-size: 1.25rem;
   font-weight: 700;
   line-height: 1;
-  cursor: pointer;
   transition:
     background var(--transition-fast),
-    color var(--transition-fast),
-    transform var(--transition-slide);
+    color var(--transition-fast);
 }
 
-.avatar + .avatar {
-  margin-top: -8px;
-}
-
-.avatar:hover {
-  transform: scale(1.06);
-}
-
-/* The chosen customer is a solid lavender circle on top of the others. */
-.avatar[aria-selected='true'] {
-  z-index: 1;
+/* The chosen customer's circle is solid lavender. */
+.tab[aria-selected='true'] .avatar {
   background: var(--color-lavender);
   color: var(--color-white);
+}
+
+/* Small name beside the circle. */
+.name {
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+  white-space: nowrap;
 }
 
 /* The big rounded box with the review in big text. */
@@ -110,12 +124,8 @@
   }
 
   .tabs {
-    flex-direction: row;
-  }
-
-  .avatar + .avatar {
-    margin-top: 0;
-    margin-left: -8px;
+    flex-flow: row wrap;
+    gap: var(--space-4) var(--space-5);
   }
 
   .box {
@@ -128,9 +138,5 @@
 @media (prefers-reduced-motion: reduce) {
   .box {
     animation: none;
-  }
-
-  .avatar:hover {
-    transform: none;
   }
 }
