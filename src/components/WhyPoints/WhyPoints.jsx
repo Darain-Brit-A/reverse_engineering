@@ -3,7 +3,7 @@ import styles from './WhyPoints.module.css';
 
 /**
  * Sits in the right 3/4 of the page, under the "why nexora" heading: a faint line across
- * the top, then four divisions, each separated by another faint line.
+ * the top, and four side-by-side columns hanging from it, separated by faint vertical lines.
  */
 export default function WhyPoints() {
   return (
