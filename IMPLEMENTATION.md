@@ -181,4 +181,4 @@ npm run build    # production build into dist/
   - Added a **Brand colours** section to `AGENTS.md` saying that "lavender" always means `#5a70f0`, through the `--color-lavender` variable.
 - **Key decisions:** the team asked for this colour as the site-wide default. The white button text and the new light tint are my own choices to keep things readable and in the same hue.
 - **Files changed:** `src/index.css`, `src/components/OfferCard/OfferCard.module.css`, `AGENTS.md`, `IMPLEMENTATION.md`
-- **Known gaps:** the team should compare the badge tint and the button text colour with the original. The badge text contrast is about 4.5:1 on its tint, just around WCAG AA for small bold text.
+- **Known gaps:** the team should compare the badge tint and the button text colour with the original. The badge text contrast is about 3.7:1 on its tint, below WCAG AA (4.5:1) for small text. It is still much better than the old `#c4bff7`.
