@@ -1083,3 +1083,24 @@ npm run build    # production build into dist/
 - **Files changed:** `src/index.css`, `IMPLEMENTATION.md`
 - **Known gaps:** the team should compare the size and the number of lines with the original.
 - **Checked:** in a real headless Chrome at 1440px: the text measured 60px, wraps to six lines, and the colours were grey at the start, partly dark in the middle at the halfway point, and all black at the end, with no sideways overflow. A screenshot of the halfway point looks as intended. Phone width was not checked.
+
+### 54. Real text for the scrolling rows, smaller, with a grey bottom row
+- **Date:** 2026-12-04
+- **What was built:** The two scrolling rows under the outlined "nexora" on the home page now carry the team's real text, in smaller type, with a grey bottom row:
+  - the six phrases: **"7 day replacement"**, **"Ships in 24 hours"**, **"No-cost EMI on cards"**, **"Sealed manufacturer warranty"**, **"Free express delivery over ₹5,000"**, **"Genuine serial numbers"**, with a lavender sparkle between every two,
+  - **smaller text**: 40px at 1440px wide, instead of 72px,
+  - the **bottom row is grey**, and still moves **left to right**, opposite to the black top row, so text that leaves the top row at the left seems to come back in from below.
+  This replaces the placeholder words from entries 32 and 51.
+- **How it was implemented:**
+  - **Text:** `marqueeData.js` now has one `PHRASES` list. The team wrote "rupees 5,000", which is shown as "₹5,000", the same way prices are shown elsewhere on the site. The first letters were capitalised, since the team typed them in lower case.
+  - **Both rows hold all six phrases.** Each row holds the same group twice and slides by one group's width, so each group must be wider than the screen or a gap would show. At 40px, six phrases are about 2,800px wide, which is plenty. (Three phrases per row would be too short.)
+  - **Top row:** black, right to left. **Bottom row:** the same phrases in **reverse order**, grey, left to right, at the same speed (45s per loop for both). With the order reversed and the speeds equal, phrases leaving one row and entering the other follow each other in sequence.
+  - **Grey:** a new `muted` setting on a row adds a `.muted` class, which sets its text colour to `--color-light-muted` (`#6e6e73`). The sparkles stay lavender.
+  - **Size:** `--marquee-font-size` went from `clamp(2rem, 5vw, 4.5rem)` to `clamp(1.5rem, 2.8vw, 2.5rem)`.
+  - **Accessibility:** because the bottom row repeats the same phrases, it is marked `decorative: true` in the data and gets `aria-hidden`, so screen readers read each phrase once, from the top row. Checked in the page: they read the six phrases in order.
+- **Key decisions / assumptions:**
+  - "The bottom one is grey and when the text goes out it comes in from below" was read as: the second row is grey, and text leaving one row re-enters through the other, like one loop, going right to left on top and left to right below. The two rows aren't exactly timed to hand text over at the same moment, which would need the loop speeds and start points to be matched. If the team means something else (for example, text that moves up and down), more detail is needed.
+  - The phrases were shared across both rows, rather than split three and three, so each row is wide enough.
+- **Files changed:** `src/components/TextMarquee/marqueeData.js`, `src/components/TextMarquee/TextMarquee.jsx`, `src/components/TextMarquee/TextMarquee.module.css`, `src/index.css`, `IMPLEMENTATION.md`
+- **Known gaps:** the team should compare the text size, grey shade, and speed with the original, and confirm the "comes in from below" reading.
+- **Checked:** in a real headless Chrome at 1440px: the top row is black (`rgb(10,10,10)`) and moved right to left, the bottom row is grey (`rgb(110,110,115)`) and moved left to right, the text measured 40px, and there is no sideways overflow. A screenshot looks as intended. Phone width was not checked.

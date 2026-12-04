@@ -51,6 +51,11 @@
   white-space: nowrap;
 }
 
+/* A grey row: its text is muted, the sparkles stay lavender. */
+.muted .item {
+  color: var(--color-light-muted);
+}
+
 /* Sparkle sized relative to the text, in lavender. */
 .spark {
   flex-shrink: 0;

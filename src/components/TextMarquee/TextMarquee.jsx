@@ -26,7 +26,11 @@ export default function TextMarquee() {
   return (
     <section className={styles.marquee} aria-label="Highlights">
       {MARQUEE_ROWS.map((row) => (
-        <div key={row.words[0]} className={styles.viewport}>
+        <div
+          key={row.words[0]}
+          className={`${styles.viewport} ${row.muted ? styles.muted : ''}`}
+          aria-hidden={row.decorative || undefined}
+        >
           <div
             className={`${styles.track} ${row.reverse ? styles.reverse : ''}`}
             style={{ '--marquee-duration': `${row.duration}s` }}
