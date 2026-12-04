@@ -13,15 +13,15 @@ export const MARQUEE_ROWS = [
   {
     // Top row: black text, moving right to left.
     words: PHRASES,
-    // Seconds for one full loop: bigger = slower.
-    duration: 45,
+    // Seconds for one full loop: bigger = slower. (Both rows use the same value, so they move at the same speed.)
+    duration: 90,
   },
   {
     // Bottom row: grey text, moving left to right, so text that leaves the top row at the left
     // seems to come back in from below. It repeats the same phrases in reverse order, so it is hidden
     // from screen readers (they read each phrase once, from the top row).
     words: [...PHRASES].reverse(),
-    duration: 45,
+    duration: 90,
     reverse: true,
     muted: true,
     decorative: true,

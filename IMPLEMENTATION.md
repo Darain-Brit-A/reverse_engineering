@@ -1104,3 +1104,12 @@ npm run build    # production build into dist/
 - **Files changed:** `src/components/TextMarquee/marqueeData.js`, `src/components/TextMarquee/TextMarquee.jsx`, `src/components/TextMarquee/TextMarquee.module.css`, `src/index.css`, `IMPLEMENTATION.md`
 - **Known gaps:** the team should compare the text size, grey shade, and speed with the original, and confirm the "comes in from below" reading.
 - **Checked:** in a real headless Chrome at 1440px: the top row is black (`rgb(10,10,10)`) and moved right to left, the bottom row is grey (`rgb(110,110,115)`) and moved left to right, the text measured 40px, and there is no sideways overflow. A screenshot looks as intended. Phone width was not checked.
+
+### 55. Slower scrolling rows
+- **Date:** 2026-12-04
+- **What was built:** The two scrolling text rows under the outlined "nexora" move **slower**, at half their previous speed.
+- **How it was implemented:** in `marqueeData.js`, each row's `duration` (the seconds for one full loop) went from 45 to **90**. Both rows use the same value, so they still move at the same speed, in opposite directions, and the text still loops without a jump. Measured in the browser, the rows move about **32 pixels a second**, down from about 64.
+- **Key decisions:** "slower" was read as roughly half the speed. If it should be slower or faster still, change the two `duration` numbers in that file: 120 would be about 23 px/s and 60 about 47 px/s.
+- **Files changed:** `src/components/TextMarquee/marqueeData.js`, `IMPLEMENTATION.md`
+- **Known gaps:** the team should compare the speed with the original.
+- **Checked:** in a real headless Chrome at 1440px, comparing the rows' positions two seconds apart: they moved about 64 pixels in 2 seconds, and row 1 still moved right to left while row 2 moved left to right.
