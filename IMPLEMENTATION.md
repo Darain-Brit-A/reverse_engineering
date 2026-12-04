@@ -74,3 +74,11 @@ npm run build    # production build into dist/
   - The new cart icon's shape wasn't specified, so a shopping bag was chosen. Easy to swap if the original uses something else.
 - **Files changed:** `src/components/Navbar/Navbar.jsx`, `src/components/Navbar/SearchBar.jsx`, `src/components/Navbar/Navbar.module.css`, `src/components/Icons/Icons.jsx`, `IMPLEMENTATION.md`
 - **Known gaps:** the team needs to compare the logo box size, the search bar width, and the cart icon with the original.
+
+### 3. Logo hover colour
+- **Date:** 2026-12-04
+- **What was built:** Hovering over the Nexora logo turns the N box lavender (`#6d7fea`).
+- **How it was implemented:** added a `--color-lavender: #6d7fea` design token in `src/index.css`. In `Navbar.module.css`, `.logo:hover .logoMark` (and `:focus-visible`, so keyboard users see it too) sets the box background and border to lavender and the N to white, with a 150ms colour transition. It works the same for the white (home) and black (other pages) versions of the box.
+- **Key decisions:** the description said the icon turns lavender, so the box background changes colour. The N turns white so it stays readable on lavender. The "Nexora" text stays white.
+- **Files changed:** `src/index.css`, `src/components/Navbar/Navbar.module.css`, `IMPLEMENTATION.md`
+- **Known gaps:** the team should confirm that only the box (not the "Nexora" text) changes colour on hover, and that the N should be white.

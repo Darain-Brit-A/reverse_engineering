@@ -39,6 +39,10 @@
   font-weight: 800;
   letter-spacing: 0;
   line-height: 1;
+  transition:
+    background var(--transition-fast),
+    color var(--transition-fast),
+    border-color var(--transition-fast);
 }
 
 .logoMarkLight {
@@ -51,6 +55,14 @@
   background: var(--color-nav-bg);
   color: var(--color-nav-text);
   border: 1px solid var(--color-nav-border);
+}
+
+/* Hovering the logo turns the box lavender (both home and other pages). */
+.logo:hover .logoMark,
+.logo:focus-visible .logoMark {
+  background: var(--color-lavender);
+  border-color: var(--color-lavender);
+  color: #ffffff;
 }
 
 /* ---------- Left links ---------- */
