@@ -6,7 +6,8 @@ const FINE_POINTER_QUERY = '(hover: hover) and (pointer: fine)';
 const REDUCED_MOTION_QUERY = '(prefers-reduced-motion: reduce)';
 const INTERACTIVE_SELECTOR = 'a, button, [role="button"], input, select, textarea, label, summary';
 // Products opt in with data-cursor="view": the ring fills lavender and shows a label.
-// The label defaults to "View" and can be changed per element with data-cursor-label="...".
+// The label defaults to "View" and can be changed per element with data-cursor-label="...";
+// data-cursor-size="large" makes the bubble bigger.
 const VIEW_SELECTOR = '[data-cursor="view"]';
 // How quickly the ring catches up with the pointer each frame (0–1, higher = less lag).
 const RING_EASE = 0.18;
@@ -79,6 +80,8 @@ export default function BubbleCursor() {
 
       ring.dataset.mode = mode;
       dot.dataset.mode = mode;
+      // data-cursor-size="large" makes the bubble bigger (e.g. "ZOOM" on the product photo).
+      ring.dataset.size = viewTarget?.dataset.cursorSize ?? '';
       if (viewTarget) labelRef.current.textContent = viewTarget.dataset.cursorLabel || 'View';
     }
 

@@ -190,6 +190,45 @@ export function ArrowRightIcon(props) {
   );
 }
 
+/* ---------- Product page service boxes ---------- */
+
+export function TruckIcon(props) {
+  return (
+    <Icon {...props}>
+      <path d="M2.5 6.5h11v9h-11zM13.5 9.5h4l3 3v3h-7" />
+      <circle cx="6.5" cy="17.5" r="1.8" />
+      <circle cx="16.5" cy="17.5" r="1.8" />
+    </Icon>
+  );
+}
+
+export function ShieldIcon(props) {
+  return (
+    <Icon {...props}>
+      <path d="M12 2.5 4.5 5.5v6c0 4.5 3.2 8.2 7.5 10 4.3-1.8 7.5-5.5 7.5-10v-6L12 2.5Z" />
+      <path d="m8.8 12 2.2 2.2 4.2-4.4" />
+    </Icon>
+  );
+}
+
+export function ReturnIcon(props) {
+  return (
+    <Icon {...props}>
+      <path d="M9 7 4.5 11.5 9 16" />
+      <path d="M4.5 11.5H15a4.5 4.5 0 0 1 0 9h-2" />
+    </Icon>
+  );
+}
+
+// Arrow pointing up and to the right (north-east).
+export function ArrowUpRightIcon(props) {
+  return (
+    <Icon size={16} strokeWidth="2.2" {...props}>
+      <path d="M7 17 17 7M8.5 7H17v8.5" />
+    </Icon>
+  );
+}
+
 export function InstagramIcon(props) {
   return (
     <Icon size={18} {...props}>

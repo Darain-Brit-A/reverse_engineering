@@ -62,8 +62,6 @@
   --color-triangle: #48484a;
   --color-scroll-track: #ececf0;
   --color-scroll-thumb: #a1a1a6;
-  --color-placeholder-from: #e8eaf8;
-  --color-placeholder-to: #f6f6f9;
 
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   --font-size-lg: 1.375rem;
@@ -160,6 +158,7 @@
   --cursor-ring-size: 36px;
   --cursor-ring-size-hover: 72px;
   --cursor-ring-size-view: 84px;
+  --cursor-ring-size-large: 120px;
 }
 
 *,

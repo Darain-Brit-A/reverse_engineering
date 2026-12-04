@@ -3,7 +3,9 @@ export const SHOP_PATH = '/new-in';
 export const categoryLink = (category) => `${SHOP_PATH}?category=${encodeURIComponent(category)}`;
 export const brandLink = (brand) => `${SHOP_PATH}?brand=${encodeURIComponent(brand)}`;
 
-// Each category links to the shop, showing only that category.
+// Shop categories, in carousel order. The Shop dropdown takes each one's colour, description,
+// photo and catalogue link from the matching home carousel slide; `icon` picks its outline icon.
+// `to` (the shop filtered to that category) is used by the department boxes and the footer.
 export const SHOP_CATEGORIES = [
   { label: 'Smartphones', to: categoryLink('Smartphones'), icon: 'smartphone' },
   { label: 'Laptops', to: categoryLink('Laptops'), icon: 'laptop' },
