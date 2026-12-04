@@ -49,7 +49,7 @@ src/
 │   │   ├── whyNexoraData.js  # Label and heading text (heading is a placeholder for now)
 │   │   └── WhyNexora.module.css
 │   ├── WhyPoints/
-│   │   ├── WhyPoints.jsx     # Faint 3/4 line + four divisions separated by faint lines
+│   │   ├── WhyPoints.jsx     # Faint 3/4 line + four columns hanging from it, split by faint vertical lines
 │   │   ├── whyPointsData.js  # Title and text of each division (placeholders for now)
 │   │   └── WhyPoints.module.css
 │   ├── Starfield/
@@ -670,3 +670,15 @@ npm run build    # production build into dist/
   - "Entire page becomes white" was read as everything below the outlined "nexora". The footer stays black, and the navbar stays black on the home page.
 - **Files changed:** `src/components/WhyPoints/*`, `src/pages/Home/HomePage.jsx`, `src/pages/Home/HomePage.module.css`, `src/components/TextMarquee/TextMarquee.module.css`, `src/components/WhyNexora/WhyNexora.module.css`, `src/index.css`, `IMPLEMENTATION.md`
 - **Known gaps:** real text for the four divisions, and confirmation of rows vs columns. The team should compare the line fade, row spacing, and number style with the original. Checked in a 1440px headless-Chrome screenshot only (the top three rows are visible in it), not at phone width.
+
+### 35. Four divisions as columns hanging from the line
+- **Date:** 2026-12-04
+- **What was built:** The four divisions under the "why nexora" heading are now **four side-by-side columns**, as in the team's sketch: a faint horizontal line across the top of the right 3/4, with **three faint vertical lines hanging down from it**, one between each pair of columns. This replaces the stacked rows from entry 34. The white page, the line itself, and the placeholder text are unchanged.
+- **How it was implemented:**
+  - `.list` in `WhyPoints.module.css` is now a 4-column grid (`repeat(4, 1fr)`) instead of stacked rows with bottom borders.
+  - The vertical lines are a `border-left` on every column except the first (`.item + .item`), in the same faint `--color-light-line`. They start exactly at the top line, so they hang from it like in the sketch, and they run the full height of the columns (`min-height: 300px`).
+  - Each column stacks its lavender number, bold title, and grey description. The first column has no left padding and the last has no right padding, so their text lines up with the ends of the top line.
+  - **Tablets (≤1000px):** two columns, with a faint vertical line between them and a faint horizontal line between the two rows. **Phones (≤768px):** one column, split by faint horizontal lines instead.
+- **Key decisions:** the sketch showed 3 vertical lines (so 4 columns) hanging from a line that stretches across the right of the page, so the columns span the same right 3/4 as the line and the heading above it. The sketch's lines are hand-drawn and slightly wobbly. They're drawn straight here.
+- **Files changed:** `src/components/WhyPoints/WhyPoints.module.css`, `src/components/WhyPoints/WhyPoints.jsx`, `IMPLEMENTATION.md`
+- **Known gaps:** real text for the four columns. The team should compare the column heights and spacing with the original. Checked in a 1440px headless-Chrome screenshot only, so the tablet and phone layouts haven't been checked.
