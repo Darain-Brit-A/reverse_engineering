@@ -55,3 +55,22 @@ npm run build    # production build into dist/
   - Links point to `#` anchors for now, since the pages don't exist yet.
 - **Files changed:** `package.json`, `vite.config.js`, `index.html`, `.gitignore`, `src/main.jsx`, `src/App.jsx`, `src/index.css`, `src/components/Icons/Icons.jsx`, `src/components/Navbar/*`, `README.md`, `IMPLEMENTATION.md`
 - **Known gaps:** not compared with the original site yet. The team needs to check spacing, font sizes, the search bar width, and the dropdown style against it. The search doesn't do anything yet, and there's no cart count badge.
+
+### 2. Navbar refinements: logo mark, bigger search, icons
+- **Date:** 2026-12-04
+- **What was built:** Changes to the navbar based on the team's feedback:
+  - A rounded box with a capital **N** to the left of "Nexora". The box is **white with a black N on the home page** and **black with a white N on other pages**.
+  - A bigger search bar with the placeholder **"Search devices, brands..."** and a small rounded **"/"** key box at the end.
+  - The word "Wishlist" removed. The wishlist is now just the heart icon.
+  - A different cart icon: a shopping bag instead of a trolley.
+- **How it was implemented:**
+  - **Logo mark:** a `<span>` inside the logo link, 34×34px with an 8px radius. `Navbar` takes an `isHome` prop (default `true`) that switches between the `logoMarkLight` and `logoMarkDark` classes. The mark is `aria-hidden` because the link text "Nexora" already names it.
+  - **Search:** on desktop the search form now grows to fill the free space in the actions group (`flex: 1`, between 200px and 420px wide), and the input is 40px tall with a larger font. The "/" box is a `<kbd>` element positioned at the right edge of the input. It hides while the input is focused, and the browser's built-in clear "×" is hidden so they don't overlap. `SearchBar` takes a `shortcut` prop: when it's on, pressing **/** anywhere on the page (except while typing in a field) focuses the search bar. That's what the "/" hint suggests. The mobile search bar doesn't show the hint, since phones have no keyboard shortcut.
+  - **Wishlist:** icon-only link with `aria-label="Wishlist"` for screen readers. In the mobile menu panel it still shows the word "Wishlist" next to the heart, because that panel is a text list.
+  - **Cart:** replaced the `CartIcon` SVG with a shopping-bag outline.
+- **Key decisions:**
+  - There's no routing yet, so "home page vs other pages" is controlled by the `isHome` prop. Once pages are added, set it from the current route. Choosing a router is a major choice to ask the team about (Rule 3).
+  - The black logo box gets a thin dark-grey border, because otherwise it would be invisible on the black navbar.
+  - The new cart icon's shape wasn't specified, so a shopping bag was chosen. Easy to swap if the original uses something else.
+- **Files changed:** `src/components/Navbar/Navbar.jsx`, `src/components/Navbar/SearchBar.jsx`, `src/components/Navbar/Navbar.module.css`, `src/components/Icons/Icons.jsx`, `IMPLEMENTATION.md`
+- **Known gaps:** the team needs to compare the logo box size, the search bar width, and the cart icon with the original.

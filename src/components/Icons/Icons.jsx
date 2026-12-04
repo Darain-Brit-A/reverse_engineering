@@ -39,9 +39,8 @@ export function HeartIcon(props) {
 export function CartIcon(props) {
   return (
     <Icon {...props}>
-      <path d="M3 4h2l2.4 11.2a1.5 1.5 0 0 0 1.5 1.2h8.6a1.5 1.5 0 0 0 1.5-1.1L21 8H6.2" />
-      <circle cx="9.5" cy="20" r="1.2" />
-      <circle cx="17.5" cy="20" r="1.2" />
+      <path d="M5 8h14l-1 12.2a1 1 0 0 1-1 .8H7a1 1 0 0 1-1-.8L5 8Z" />
+      <path d="M9 10V6.5a3 3 0 0 1 6 0V10" />
     </Icon>
   );
 }
