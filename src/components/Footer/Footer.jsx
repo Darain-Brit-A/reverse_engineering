@@ -38,31 +38,36 @@ export default function Footer() {
 
           <div className={styles.newsletterRow}>
             <p className={styles.subhead}>Only when it&apos;s worth it.</p>
-            <form className={styles.emailForm} onSubmit={(e) => e.preventDefault()}>
-              <label htmlFor="footer-email" className={styles.visuallyHidden}>
-                Email address
-              </label>
-              <input
-                id="footer-email"
-                type="email"
-                name="email"
-                required
-                autoComplete="email"
-                placeholder="you@domain.com"
-                className={styles.emailInput}
-              />
-              <button type="submit" className={styles.arrowButton} aria-label="Subscribe">
-                <ArrowRightIcon />
-              </button>
-            </form>
+
+            {/* Right side: email field with a line under it, then the fine print. */}
+            <div className={styles.signup}>
+              <form className={styles.emailForm} onSubmit={(e) => e.preventDefault()}>
+                <label htmlFor="footer-email" className={styles.visuallyHidden}>
+                  Email address
+                </label>
+                <input
+                  id="footer-email"
+                  type="email"
+                  name="email"
+                  required
+                  autoComplete="email"
+                  placeholder="you@domain.com"
+                  className={styles.emailInput}
+                />
+                <button type="submit" className={styles.arrowButton} aria-label="Subscribe">
+                  <ArrowRightIcon />
+                </button>
+              </form>
+
+              <p className={styles.finePrint}>
+                New launches, restocks and the occasional honest &ldquo;skip this one&rdquo;. Unsubscribe at any time.
+              </p>
+            </div>
           </div>
-
-          <hr className={styles.divider} />
-
-          <p className={styles.finePrint}>
-            New launches, restocks and the occasional honest &ldquo;skip this one&rdquo;. Unsubscribe at any time.
-          </p>
         </section>
+
+        {/* Large divider between the newsletter and the four columns. */}
+        <hr className={styles.divider} />
 
         {/* ---------- Four columns: contact + 3 link lists ---------- */}
         <div className={styles.columns}>

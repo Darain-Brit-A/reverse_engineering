@@ -17,8 +17,8 @@
   align-items: center;
   gap: var(--space-3);
   margin: 0;
-  color: var(--color-footer-text);
-  font-size: var(--font-size-sm);
+  color: var(--color-lavender);
+  font-size: var(--font-size-xs);
   font-weight: 600;
   letter-spacing: 0.16em;
 }
@@ -27,7 +27,7 @@
 .dash {
   display: inline-block;
   width: 1cm;
-  height: 2px;
+  height: 1.5px;
   background: currentColor;
 }
 
@@ -42,35 +42,49 @@
 
 .newsletterRow {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   gap: var(--space-6);
-  margin-top: var(--space-3);
+  margin-top: var(--space-2);
 }
 
+/* Same size as the "One email a week." headline, but grey. */
 .subhead {
   margin: 0;
-  font-size: var(--font-size-lg);
+  font-size: var(--font-size-title);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
   white-space: nowrap;
 }
 
+/* Right column: email field (with its line underneath) and the fine print below it. */
+.signup {
+  flex: 1;
+  max-width: 600px;
+  margin-left: auto;
+}
+
+/* The line under "you@domain.com". */
 .emailForm {
   display: flex;
   align-items: center;
   gap: var(--space-4);
-  flex: 1;
-  max-width: 560px;
-  margin-left: auto;
+  padding-bottom: var(--space-3);
+  border-bottom: 1px solid var(--color-footer-border);
 }
 
+/* Same size as the headline too. */
 .emailInput {
   flex: 1;
   min-width: 0;
-  height: 48px;
   padding: 0;
   background: transparent;
   border: 0;
   color: var(--color-footer-text);
-  font-size: var(--font-size-lg);
+  font-size: var(--font-size-title);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
 }
 
 .emailInput::placeholder {
@@ -91,8 +105,8 @@
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  width: 48px;
-  height: 48px;
+  width: 56px;
+  height: 56px;
   padding: 0;
   background: var(--color-footer-text);
   color: var(--color-footer-bg);
@@ -109,13 +123,13 @@
 }
 
 .divider {
-  margin: var(--space-8) 0 var(--space-5);
+  margin: var(--space-10) 0;
   border: 0;
   border-top: 1px solid var(--color-footer-border);
 }
 
 .finePrint {
-  margin: 0;
+  margin: var(--space-4) 0 0;
   font-size: var(--font-size-md);
   line-height: 1.6;
 }
@@ -126,7 +140,6 @@
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: var(--space-6);
-  margin-top: var(--space-10);
 }
 
 .contact {
@@ -211,7 +224,9 @@ a.contactItem:hover {
 /* ---------- Giant wordmark (~3/4 of the page width) ---------- */
 
 .wordmark {
-  margin: var(--space-10) 0 0;
+  /* Centred, with some space left below it. */
+  margin: var(--space-10) 0 var(--space-8);
+  text-align: center;
   color: var(--color-footer-text);
   font-size: var(--footer-wordmark-size);
   font-weight: 800;
@@ -256,7 +271,7 @@ a.contactItem:hover {
     white-space: normal;
   }
 
-  .emailForm {
+  .signup {
     max-width: none;
     margin-left: 0;
   }

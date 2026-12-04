@@ -467,3 +467,24 @@ npm run build    # production build into dist/
 - **Key decisions:** merged instead of rebasing, so shared history isn't rewritten (Rule 2), same as entry 7.
 - **Files changed:** `src/App.jsx`, `IMPLEMENTATION.md`
 - **Known gaps:** the bubble cursor now also shows over the PC Builder's 3D viewer. The team should check that it doesn't get in the way of rotating the model.
+
+### 20. Footer newsletter layout and centred wordmark
+- **Date:** 2026-12-04
+- **What was built:** Footer changes from the team:
+  - **"THE DROP"** is smaller and **lavender**.
+  - **"Only when it's worth it."** is the **same size as "One email a week."** (still grey).
+  - **"you@domain.com"** is the same size too, with a **line directly under it**.
+  - **Under that line, on the right:** "New launches, restocks and the occasional honest "skip this one". Unsubscribe at any time."
+  - A **large divider** is kept just before the four columns.
+  - The giant **"nexora"** at the very bottom is **centred**, with **some space below it**.
+- **How it was implemented:**
+  - **Eyebrow:** `color: var(--color-lavender)` and a new smaller `--font-size-xs` (0.6875rem) token. The 1cm dash uses `currentColor`, so it's lavender too, and slightly thinner (1.5px).
+  - **Row layout:** the newsletter row is a flex row. On the left is the subhead, and on the right a new `.signup` column (`max-width: 600px`, pushed right with `margin-left: auto`) holds the email form and the fine print. The row aligns to the top, so the subhead and the email text line up.
+  - **Same sizes:** the subhead and the email input use the headline's styles: `--font-size-title`, weight 700, `-0.02em` tracking. The arrow bubble grew from 48px to 56px to suit the bigger text.
+  - **Line under the email:** the form now has `border-bottom: 1px solid var(--color-footer-border)`, so the line sits right under "you@domain.com" and the arrow, only on the right side. The fine print follows below it inside `.signup`.
+  - **Large divider:** the full-width `<hr>` moved out of the newsletter section to sit between the newsletter and the four columns, with 64px of space above and below. The columns lost their own top margin, since the divider provides the space.
+  - **Wordmark:** `text-align: center` and a 48px bottom margin, so there's space after it before the end of the page.
+  - **Mobile (≤768px):** the right column (`.signup`) drops under the subhead and goes full width, as before.
+- **Key decisions:** "on the right" was read as the fine print sitting under the email line in the right-hand column, left-aligned within it. The input's typed text is white and the placeholder grey, the same as before.
+- **Files changed:** `src/components/Footer/Footer.jsx`, `src/components/Footer/Footer.module.css`, `src/index.css`, `IMPLEMENTATION.md`
+- **Known gaps:** the team should compare the eyebrow size, the email line length, and the spacing around the dividers and wordmark with the original. Not checked visually, only with a clean production build.
