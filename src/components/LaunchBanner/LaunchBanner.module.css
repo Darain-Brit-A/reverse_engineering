@@ -1,30 +1,25 @@
-/* A rectangular box across the entire width of the page (no side margins, no rounded corners). */
-.banner {
-  background: var(--color-lavender);
-  color: var(--color-white);
+/* A white band; the lavender box sits in the middle of it, with rounded edges. */
+.band {
+  padding: var(--space-10) var(--space-6) 0;
+  background: var(--color-light-bg);
 }
 
-.inner {
+.box {
   display: flex;
   align-items: flex-end;
   justify-content: space-between;
   gap: var(--space-8);
   max-width: var(--content-max-width);
   margin: 0 auto;
-  padding: var(--space-10) var(--space-6);
-}
-
-.eyebrow {
-  margin: 0;
-  font-size: var(--font-size-sm);
-  font-weight: 600;
-  letter-spacing: 0.04em;
-  opacity: 0.9;
+  padding: var(--space-10) var(--space-8);
+  background: var(--color-lavender);
+  border-radius: var(--radius-xl);
+  color: var(--color-white);
 }
 
 .title {
   max-width: 16ch;
-  margin: var(--space-3) 0 0;
+  margin: var(--space-2) 0 0;
   font-size: var(--launch-title-size);
   font-weight: 700;
   letter-spacing: -0.04em;
@@ -72,11 +67,15 @@
 }
 
 @media (max-width: 768px) {
-  .inner {
+  .band {
+    padding: var(--space-8) var(--space-4) 0;
+  }
+
+  .box {
     flex-direction: column;
     align-items: flex-start;
     gap: var(--space-5);
-    padding: var(--space-8) var(--space-4);
+    padding: var(--space-8) var(--space-6);
   }
 
   .title {

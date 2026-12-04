@@ -1,17 +1,21 @@
 import { Link } from 'react-router-dom';
 import { OFFERS } from '../../pages/Offers/offersData';
+import SectionLabel from '../SectionLabel/SectionLabel';
 import styles from './LaunchBanner.module.css';
 
 // The banner shows the same launch offer as the Offers page, so the two never disagree.
 const LAUNCH_OFFER = OFFERS.find((offer) => offer.id === 'launch');
 
-/** Full-width lavender box under the Spotlight section: "Nexora launch special" and its discount. */
+/**
+ * A lavender box with rounded edges in the middle of the page, under the Spotlight section:
+ * the label "— nexora launch special" (written as the team typed it) and the discount.
+ */
 export default function LaunchBanner() {
   return (
-    <section className={styles.banner} aria-labelledby="launch-banner-title">
-      <div className={styles.inner}>
+    <section className={styles.band} aria-labelledby="launch-banner-title">
+      <div className={styles.box}>
         <div className={styles.copy}>
-          <p className={styles.eyebrow}>Nexora launch special</p>
+          <SectionLabel tone="white">nexora launch special</SectionLabel>
           <h2 id="launch-banner-title" className={styles.title}>
             {LAUNCH_OFFER.description}
           </h2>

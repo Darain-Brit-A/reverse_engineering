@@ -1459,3 +1459,19 @@ npm run build    # production build into dist/
 - **Files changed:** `src/components/Spotlight/Spotlight.jsx`, `src/components/Spotlight/Spotlight.module.css`, `src/components/Spotlight/SpotlightShowcase.jsx`, `src/components/Spotlight/SpotlightShowcase.module.css`, `src/index.css`, `IMPLEMENTATION.md`
 - **Known gaps:** the team should compare the title size and the fade with the original.
 - **Checked in a real headless Chrome at 1440px:** the title measures 51.84px and reads "Built to be held"; at the start it is in the left half and the first two cards are side by side on the right with no overlap; at 120, 300, and 420px of scrolling its opacity is 0.69, 0.21, and 0 while it slides left; the row still moves the full 1,406px, so the last cards still reach the panel; and there is no sideways overflow. Screenshots of the start and the fading state look as intended. Phone width was not checked.
+
+### 69. Launch special as a rounded box in the middle, with a "— nexora launch special" label
+- **Date:** 2026-12-04
+- **What was built:** The launch special (entry 42) changed in two ways:
+  - its label is now **"— nexora launch special"**, written as the team typed it (lowercase, with a short dash in front), in the same style as the other section labels but in white, because it sits on lavender,
+  - the lavender area is **a box in the middle of the page, with rounded edges**, instead of a strip across the full width. The box is on a white band, between the black Spotlight section and the four columns.
+- **How it was implemented:**
+  - **Box:** `LaunchBanner` now has a white band (`.band`) with the lavender box (`.box`) inside it. The box is as wide as the page content (1361px at 1440px wide), with equal 32px gaps on both sides, **28px rounded corners** (`--radius-xl`), and more padding than before. The text inside is the same as before: the headline "Get 10% off on your first order", the code NEXORA10 with the minimum order, and the "See all offers" button. They still come from the Offers data. On phones the box's content stacks.
+  - **Label:** `SectionLabel` (entry 36b) got a `tone` option: the default is lavender, and `tone="white"` makes the label and its dash white. The banner uses it with the text "nexora launch special". This replaces the plain "Nexora launch special" line from entry 42.
+  - **Spacing:** the band only has padding above the box. The four columns below keep their own spacing.
+- **Key decisions / assumptions:**
+  - "A middle box" was read as a box in the centre of the page, inside the normal page width, not a narrower box with big gaps on both sides. If it should be narrower, change the `max-width` of `.box`.
+  - The white band behind the box was needed, because the banner now sits between a black section above and a white one below.
+- **Files changed:** `src/components/LaunchBanner/LaunchBanner.jsx`, `src/components/LaunchBanner/LaunchBanner.module.css`, `src/components/SectionLabel/SectionLabel.jsx`, `src/components/SectionLabel/SectionLabel.module.css`, `IMPLEMENTATION.md`
+- **Known gaps:** the team should compare the box width and padding with the original.
+- **Checked in a real headless Chrome at 1440px:** the label reads "nexora launch special", is white (`rgb(255,255,255)`), and has a dash; the box is 1361px wide with 32px on each side (so it is centred and not full width), has a 28px radius, is lavender (`rgb(90,112,240)`) on a white band, and shows the headline and code; and there is no sideways overflow. A screenshot looks as intended. Phone width was not checked.
