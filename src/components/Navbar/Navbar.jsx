@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { useAuth } from '../../auth/AuthContext';
 import { useCart } from '../../cart/CartContext';
+import { useWishlist } from '../../wishlist/WishlistContext';
 import { CartIcon, CloseIcon, HeartIcon, MenuIcon, OrdersIcon, ProfileIcon, SignOutIcon } from '../Icons/Icons';
 import { NAV_LINKS } from './navData';
 import useInView from '../../hooks/useInView';
@@ -25,6 +26,7 @@ export default function Navbar({ isHome = true }) {
   const closeMobile = () => setMobileOpen(false);
   const { user, signOut } = useAuth();
   const { count: cartCount } = useCart();
+  const { count: wishlistCount } = useWishlist();
   // Remember the page we are on, so signing in can send people back to it.
   const { pathname } = useLocation();
   // Slide the navbar up out of view while the footer is on screen, but only after the page has been
@@ -79,9 +81,18 @@ export default function Navbar({ isHome = true }) {
         <div className={styles.actions}>
           <SearchBar className={`${styles.desktopSearch} ${styles.desktopOnly}`} shortcut />
 
-          <a href="#wishlist" className={`${styles.iconLink} ${styles.desktopOnly}`} aria-label="Wishlist">
+          <Link
+            to="/wishlist"
+            className={`${styles.iconLink} ${styles.cartLink} ${styles.desktopOnly}`}
+            aria-label={wishlistCount > 0 ? `Wishlist, ${wishlistCount} ${wishlistCount === 1 ? 'item' : 'items'}` : 'Wishlist'}
+          >
             <HeartIcon />
-          </a>
+            {wishlistCount > 0 && (
+              <span className={styles.cartBadge} aria-hidden="true">
+                {wishlistCount > 99 ? '99+' : wishlistCount}
+              </span>
+            )}
+          </Link>
 
           <Link
             to="/cart"
@@ -128,10 +139,10 @@ export default function Navbar({ isHome = true }) {
             </li>
           ))}
           <li>
-            <a href="#wishlist" className={styles.mobileLink} onClick={closeMobile}>
+            <Link to="/wishlist" className={styles.mobileLink} onClick={closeMobile}>
               <HeartIcon />
               Wishlist
-            </a>
+            </Link>
           </li>
           {user ? (
             <>

@@ -10,6 +10,7 @@ import CheckoutPage from './pages/Checkout/CheckoutPage';
 import HomePage from './pages/Home/HomePage';
 import NewInPage from './pages/NewIn/NewInPage';
 import OffersPage from './pages/Offers/OffersPage';
+import WishlistPage from './pages/Wishlist/WishlistPage';
 
 // Lazy-loaded so the 3D library is only downloaded when someone opens the PC Builder.
 const PcBuilderPage = lazy(() => import('./pages/PcBuilder/PcBuilderPage'));
@@ -29,6 +30,7 @@ export default function App() {
             <Route path="/pc-builder" element={<PcBuilderPage />} />
             <Route path="/cart" element={<CartPage />} />
             <Route path="/checkout" element={<CheckoutPage />} />
+            <Route path="/wishlist" element={<WishlistPage />} />
             <Route path="/login" element={<LoginPage />} />
             <Route path="/create-account" element={<CreateAccountPage />} />
           </Routes>

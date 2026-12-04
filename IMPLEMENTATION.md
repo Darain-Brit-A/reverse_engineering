@@ -129,6 +129,8 @@ src/
 │           ├── partModels.js # Which 3D model each slot uses
 │           ├── BuildPart.jsx # Positions a part (assembled ↔ exploded) and grows it in
 │           └── CpuModel.jsx  # Processor model built from simple shapes
+├── wishlist/
+│   └── WishlistContext.jsx   # The wishlist kept in the browser: items, toggle, remove
 ├── cart/
 │   ├── CartContext.jsx       # The cart kept in the browser: items, quantities, promo code
 │   └── pricing.js            # Promo code rules, delivery methods, subtotal / discount / total
@@ -173,6 +175,9 @@ src/
     │   ├── OffersPage.jsx    # /offers page
     │   ├── offersData.js     # Offer content (titles, codes, minimum orders)
     │   └── OffersPage.module.css
+    ├── Wishlist/
+    │   ├── WishlistPage.jsx  # /wishlist: saved items on the left, summary on the right, empty state
+    │   └── Wishlist.module.css
     └── PcBuilder/
         ├── PcBuilderPage.jsx # /pc-builder page and all build state
         ├── pcBuilderData.js  # Slots, products, 3D positions
@@ -189,6 +194,7 @@ src/
 | `/pc-builder` | Build your PC (PC Builder) |
 | `/cart` | Your cart (items + order summary) |
 | `/checkout` | Checkout: 4 steps (customer details, shipping address, delivery method, simulated payment) |
+| `/wishlist` | Your wishlist (saved products, like the cart) |
 | `/login` | Sign in (demo login) |
 | `/create-account` | Create account (demo login) |
 
@@ -1502,3 +1508,23 @@ npm run build    # production build into dist/
 - **Files changed:** `src/components/BrandMarquee/BrandMarquee.module.css`, `src/components/BrandMarquee/BrandMarquee.jsx`, `src/index.css`, `IMPLEMENTATION.md`
 - **Known gaps:** the team should compare the weight and size of the names with the original.
 - **Checked in a real headless Chrome at 1440px:** the five names (Sony, Samsung, Bose, Dell, OnePlus) all have the colour `rgb(0,0,0)` and a text outline width of 0; the hover rule still sets lavender; and there is no sideways overflow. A screenshot looks as intended.
+
+### 72. Wishlist page, laid out like the cart
+- **Date:** 2026-12-04
+- **What was built:** A **wishlist page** at `/wishlist`, laid out like the cart (the team said it should show "like cart and all"), with a real wishlist behind it:
+  - **Boxes on the left**, one per saved product, in the same style as the cart's item boxes: the photo, the brand in lavender, the name, the category, the price, a **Move to cart** button, and a **Remove** button.
+  - **A summary box on the right**, in the same style as the cart's order summary: **Saved items** (the number), **Total value**, a **Move all to cart** button, and a **Keep shopping** link.
+  - **An empty state** when nothing is saved: "Your wishlist is empty", "Tap the heart on a product to save it here for later.", and a **Browse new arrivals** link to the shop.
+  - **The heart on each New in product now saves it**: it fills in lavender when the product is saved, and clicking it again takes it out.
+  - **The navbar heart** goes to the page and shows a **lavender count badge** like the cart icon. The "Wishlist" item in the signed-in dropdown, the one in the phone menu, and the footer's "Wishlist" link all go to the page.
+- **How it was implemented:**
+  - **The wishlist (`src/wishlist/WishlistContext.jsx`):** a React context, `WishlistProvider`, around the app, with `useWishlist()` giving `items`, `count`, `has(id)`, `toggleItem`, `removeItem`, and `clearWishlist`. It is kept in `localStorage` (`nexora-wishlist`), so it survives a reload, like the cart.
+  - **Hearts:** in `ProductTile`, the heart was a link to a details page that doesn't exist (`#product-<id>`). It is now a real `<button>` with `aria-pressed` and the label "Add X to wishlist" or "Remove X from wishlist", and it draws a filled heart (`fill="currentColor"`, in lavender) when the product is saved.
+  - **The page (`src/pages/Wishlist/WishlistPage.jsx`):** it reuses the cart page's styles for its boxes, picture, title, and empty state (importing `Cart.module.css`), so the two stay alike. Its own `Wishlist.module.css` has the summary box, the dark "Move to cart" pill, and the lavender "Move all to cart" button. **Move to cart** adds the product to the cart and takes it off the wishlist; **Move all to cart** does that for every saved product. On narrow screens the summary goes under the boxes.
+- **Key decisions / assumptions:**
+  - "Wishlist is showing like cart and all" was read as: build the wishlist page in the layout of the cart. The team didn't say how items get into it, so the heart on the New in products does it, as proposed earlier. This replaces the heart's old link to a details page that didn't exist yet. If a details link is still wanted, it needs its own button.
+  - Only the New in products have a heart so far, so only they can be saved. The home page's sample products (The edit, Spotlight) have no wishlist button yet.
+  - "Move to cart" removes the product from the wishlist (a move, not a copy). If the product is already in the cart, its quantity goes up by one.
+- **Files changed:** `src/wishlist/WishlistContext.jsx`, `src/pages/Wishlist/*`, `src/components/NewIn/ProductTile.jsx`, `src/components/NewIn/NewIn.module.css`, `src/components/Navbar/Navbar.jsx`, `src/components/Navbar/UserMenu.jsx`, `src/components/Footer/footerData.js`, `src/App.jsx`, `src/main.jsx`, `IMPLEMENTATION.md`
+- **Known gaps:** the team should compare the wishlist page with the original. The wishlist is only in this browser (no accounts or backend), like the cart.
+- **Checked in a real headless Chrome at 1440px:** an empty wishlist shows its message and the navbar label is just "Wishlist"; hearting OnePlus Buds Pro 2 and Apple iPhone 16 on New in sets `aria-pressed`, fills the hearts, and makes the navbar say "Wishlist, 2 items"; the navbar heart opens `/wishlist` with both boxes (₹9,999 and ₹79,900) and a summary of 2 saved items and ₹89,899; Move to cart on the first leaves 1 item in the wishlist and 1 in the cart; the wishlist survives a reload; Remove brings back the empty state; clicking a filled heart again takes the product out; Move all to cart empties the wishlist and leaves the three products in the cart; the dropdown's Wishlist item opens `/wishlist`; the footer has a link to it; and there is no sideways overflow. Screenshots of the items and the empty state look as intended. Phone width was not checked.

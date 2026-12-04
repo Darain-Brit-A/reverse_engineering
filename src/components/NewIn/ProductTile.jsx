@@ -8,6 +8,7 @@ import {
   StarIcon,
   TabletIcon,
 } from '../Icons/Icons';
+import { useWishlist } from '../../wishlist/WishlistContext';
 import formatRupees from '../../utils/formatRupees';
 import AddButton from './AddButton';
 import styles from './NewIn.module.css';
@@ -24,6 +25,8 @@ const CATEGORY_ICONS = {
 
 export default function ProductTile({ product }) {
   const PlaceholderIcon = CATEGORY_ICONS[product.category] ?? SmartphoneIcon;
+  const { has, toggleItem } = useWishlist();
+  const saved = has(product.id);
 
   return (
     <article className={styles.tile}>
@@ -32,10 +35,16 @@ export default function ProductTile({ product }) {
           <PlaceholderIcon size={72} strokeWidth="1.2" />
         </div>
         {product.isNew && <span className={styles.newBadge}>NEW</span>}
-        {/* Will open the product's specifications page once it exists. */}
-        <a href={`#product-${product.id}`} className={styles.heartButton} aria-label={`View ${product.name} details`}>
-          <HeartIcon size={16} />
-        </a>
+        {/* The heart saves the product to the wishlist, or takes it out again. */}
+        <button
+          type="button"
+          className={`${styles.heartButton} ${saved ? styles.heartButtonSaved : ''}`}
+          aria-pressed={saved}
+          aria-label={saved ? `Remove ${product.name} from wishlist` : `Add ${product.name} to wishlist`}
+          onClick={() => toggleItem(product)}
+        >
+          <HeartIcon size={16} fill={saved ? 'currentColor' : 'none'} />
+        </button>
       </div>
 
       <div className={styles.tileBody}>
