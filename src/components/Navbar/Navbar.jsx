@@ -43,7 +43,9 @@ export default function Navbar({ isHome = true }) {
   }, [mobileOpen]);
 
   return (
-    <header className={`${styles.header} ${footerInView ? styles.headerHidden : ''}`}>
+    <header
+      className={`${styles.header} ${isHome ? styles.headerDark : ''} ${footerInView ? styles.headerHidden : ''}`}
+    >
       <ScrollProgress />
       <nav className={styles.nav} aria-label="Main">
         <Link to="/" className={styles.logo}>

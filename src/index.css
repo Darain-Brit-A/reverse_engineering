@@ -6,6 +6,12 @@
   --color-nav-muted: #6e6e73;
   --color-nav-surface: #f5f5f7;
   --color-nav-border: #e5e5ea;
+  /* Black navbar used on the home page. */
+  --color-nav-dark-bg: #000000;
+  --color-nav-dark-text: #f5f5f7;
+  --color-nav-dark-muted: #a1a1a6;
+  --color-nav-dark-surface: #1c1c1e;
+  --color-nav-dark-border: #2c2c2e;
   --color-page-bg: #f2f2f5;
   --color-page-text: #1d1d1f;
   --color-page-muted: #6e6e73;

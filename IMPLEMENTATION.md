@@ -332,3 +332,15 @@ npm run build    # production build into dist/
   - No library. Stars, floating, glow, and outline text are all plain CSS.
 - **Files changed:** `src/components/Starfield/*`, `src/pages/Home/HomePage.jsx`, `src/pages/Home/HomePage.module.css`, `src/components/HeroCarousel/HeroCarousel.jsx`, `src/components/HeroCarousel/HeroCarousel.module.css`, `src/index.css`, `IMPLEMENTATION.md`
 - **Known gaps:** not checked visually, only with a clean production build. The team should compare the star density, card size, glow strength, float speed and height, floor ring size and position, and the wordmark's position and size with the original.
+
+### 15. Black navbar on the home page
+- **Date:** 2026-12-04
+- **What was built:** On the home page the navbar is now **black**, matching the black space background. On every other page, such as `/offers`, it stays white. This replaces the "navbar stays white" assumption in entry 14.
+- **How it was implemented:**
+  - New dark navbar tokens in `src/index.css`: `--color-nav-dark-bg #000`, `--color-nav-dark-text #f5f5f7`, `--color-nav-dark-muted #a1a1a6`, `--color-nav-dark-surface #1c1c1e`, and `--color-nav-dark-border #2c2c2e`. These are the original black-navbar colours from entry 1.
+  - `Navbar` already gets `isHome` from `App.jsx` (from the current route). When it's true, the `<header>` gets a `headerDark` class. That class **redefines the `--color-nav-*` variables** to the dark values for everything inside the header. Every navbar style already reads those variables, so the bar, links, Shop dropdown, search field, icons, mobile menu panel, and bottom border all switch to dark at once, with no duplicated CSS.
+  - The logo box uses the navbar colours, so on the black bar it's white with a black N again, as in entry 2.
+  - **Sign in:** a black button would vanish on the black bar, so on the home page it flips to a **white button with bold black text**. It stays black with white text on the white navbar.
+- **Key decisions:** scoping the variables to one class keeps one set of navbar styles for both themes. The white Sign in on the black navbar is my own choice, since a black button wouldn't be visible.
+- **Files changed:** `src/index.css`, `src/components/Navbar/Navbar.jsx`, `src/components/Navbar/Navbar.module.css`, `IMPLEMENTATION.md`
+- **Known gaps:** the team should check the Sign in button colour on the home page against the original. Not checked visually, only with a clean production build.

@@ -8,6 +8,25 @@
   transition: transform var(--transition-slide);
 }
 
+/*
+ * Home page: black navbar. Every navbar style reads these variables, so swapping
+ * them here recolours the bar, links, dropdown, search and mobile panel together.
+ */
+.headerDark {
+  --color-nav-bg: var(--color-nav-dark-bg);
+  --color-nav-text: var(--color-nav-dark-text);
+  --color-nav-muted: var(--color-nav-dark-muted);
+  --color-nav-surface: var(--color-nav-dark-surface);
+  --color-nav-border: var(--color-nav-dark-border);
+}
+
+/* The black Sign in button would vanish on the black bar, so it flips to white with black text. */
+.headerDark .signIn {
+  background: var(--color-white);
+  color: var(--color-black);
+  border-color: var(--color-white);
+}
+
 /* Slid up above the screen while the footer is visible. */
 .headerHidden {
   transform: translateY(-100%);
