@@ -1,126 +1,122 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
+import CarouselWheel from './CarouselWheel';
+import HeroPanel from './HeroPanel';
 import { SLIDES } from './carouselData';
 import styles from './HeroCarousel.module.css';
 
 const COUNT = SLIDES.length;
-
-// Renders a headline made of plain strings and `{ italic }` parts.
-function Headline({ parts }) {
-  return parts.map((part, i) =>
-    typeof part === 'string' ? part : <em key={i}>{part.italic}</em>,
-  );
-}
 const ANGLE = 360 / COUNT;
-const AUTO_ADVANCE_MS = 3000;
+const AUTO_ADVANCE_MS = 12000;
+// Maximum tilt towards the cursor, in degrees.
+const TILT_X = 4;
+const TILT_Y = 3;
+const REDUCED_MOTION_QUERY = '(prefers-reduced-motion: reduce)';
 
-// Wraps any integer into 0..COUNT-1 (works for negatives too).
 const wrap = (n) => ((n % COUNT) + COUNT) % COUNT;
+// Which slide faces the front for a given wheel angle.
+const stepFor = (rotation) => Math.round(-rotation / ANGLE);
 
 /**
- * Home page hero: a column of texts on the left that cycles upward, and a 3D ring
- * of images on the right. Both are driven by one `step` counter, so they always match.
- * `step` keeps counting past 5 (instead of wrapping) so the ring always spins forward.
+ * Home hero: info panel on the left, big 3D wheel of category slides on the right.
+ * - The wheel turns to a new slide every 12s (paused while hovering or dragging).
+ * - Dragging the floor ring turns the wheel; letting go snaps to the nearest slide.
+ * - The wheel tilts slightly towards the cursor.
+ * - Scrolling down shrinks the wheel away and fades the panel out.
+ * Tilt and scroll values are written straight to CSS variables, so they never re-render React.
  */
 export default function HeroCarousel() {
-  const [step, setStep] = useState(0);
-  const [paused, setPaused] = useState(false);
-  const active = wrap(step);
+  // Wheel angle in degrees. Keeps counting past 360 so the wheel always turns the short way.
+  const [rotation, setRotation] = useState(0);
+  const [dragging, setDragging] = useState(false);
+  const [hovering, setHovering] = useState(false);
+  const heroRef = useRef(null);
+  const active = wrap(stepFor(rotation));
 
-  // Auto-advance every few seconds, unless the user is hovering or focused inside.
+  // Auto-advance. Restarts whenever the slide changes, so every slide gets a full 12s.
   useEffect(() => {
-    if (paused) return undefined;
-    const timer = setInterval(() => setStep((s) => s + 1), AUTO_ADVANCE_MS);
-    return () => clearInterval(timer);
-  }, [paused]);
+    if (dragging || hovering) return undefined;
+    const timer = setTimeout(() => setRotation((r) => -(stepFor(r) + 1) * ANGLE), AUTO_ADVANCE_MS);
+    return () => clearTimeout(timer);
+  }, [active, dragging, hovering]);
 
-  // Bring slide `index` to the front, spinning the shortest way round.
+  // Scroll-out: 0 at the top of the page, 1 once most of the hero has scrolled away.
+  useEffect(() => {
+    const hero = heroRef.current;
+    let frame = 0;
+    function update() {
+      frame = 0;
+      const progress = Math.min(1, Math.max(0, window.scrollY / (hero.offsetHeight * 0.7)));
+      hero.style.setProperty('--scroll-p', progress.toFixed(3));
+    }
+    function handleScroll() {
+      if (!frame) frame = requestAnimationFrame(update);
+    }
+    update();
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    return () => {
+      window.removeEventListener('scroll', handleScroll);
+      cancelAnimationFrame(frame);
+    };
+  }, []);
+
+  function handlePointerMove(e) {
+    if (e.pointerType !== 'mouse' || window.matchMedia(REDUCED_MOTION_QUERY).matches) return;
+    const rect = heroRef.current.getBoundingClientRect();
+    const x = ((e.clientX - rect.left) / rect.width) * 2 - 1; // -1 (left) .. 1 (right)
+    const y = ((e.clientY - rect.top) / rect.height) * 2 - 1; // -1 (top) .. 1 (bottom)
+    heroRef.current.style.setProperty('--tilt-x', `${(x * TILT_Y).toFixed(2)}deg`);
+    heroRef.current.style.setProperty('--tilt-y', `${(-y * TILT_X).toFixed(2)}deg`);
+  }
+
+  function handlePointerLeave() {
+    setHovering(false);
+    heroRef.current.style.setProperty('--tilt-x', '0deg');
+    heroRef.current.style.setProperty('--tilt-y', '0deg');
+  }
+
+  // Turn to slide `index` the shortest way round.
   function goTo(index) {
-    setStep((s) => {
-      const diff = wrap(index - s + 3) - 3; // -3..2
-      return s + diff;
+    setRotation((r) => {
+      const step = stepFor(r);
+      const diff = wrap(index - step + 3) - 3; // -3..2
+      return -(step + diff) * ANGLE;
     });
   }
 
   return (
     <section
+      ref={heroRef}
       className={styles.hero}
+      style={{ '--active-color': SLIDES[active].color }}
       aria-roledescription="carousel"
       aria-label="Featured categories"
-      onMouseEnter={() => setPaused(true)}
-      onMouseLeave={() => setPaused(false)}
-      onFocus={() => setPaused(true)}
-      onBlur={(e) => {
-        if (!e.currentTarget.contains(e.relatedTarget)) setPaused(false);
-      }}
+      onPointerEnter={(e) => e.pointerType === 'mouse' && setHovering(true)}
+      onPointerMove={handlePointerMove}
+      onPointerLeave={handlePointerLeave}
     >
       {/* Big outlined "nexora" behind everything: transparent inside, lavender edge. */}
       <p className={styles.wordmark} aria-hidden="true">
         nexora
       </p>
 
-      {/* ---------- Left: texts cycling upward ---------- */}
-      <div className={styles.textColumn}>
-        <ul className={styles.textWheel} aria-live="polite">
-          {SLIDES.map((slide, i) => {
-            // Position relative to the active text: 0 = centre, 1 = below, -1 = above.
-            const offset = wrap(i - active + 2) - 2; // -2..3
-            return (
-              <li
-                key={slide.label}
-                className={styles.textItem}
-                style={{ '--offset': offset }}
-                data-active={offset === 0}
-                data-near={Math.abs(offset) === 1}
-                aria-hidden={offset !== 0}
-              >
-                <button
-                  type="button"
-                  className={styles.textButton}
-                  onClick={() => goTo(i)}
-                  tabIndex={offset === 0 ? 0 : -1}
-                >
-                  {slide.headline ? <Headline parts={slide.headline} /> : slide.label}
-                </button>
-              </li>
-            );
-          })}
-        </ul>
-      </div>
-
-      {/* ---------- Right: 3D ring of images ---------- */}
-      <div className={styles.stage}>
-        {/* Glowing lavender ring on the "floor" under the carousel. */}
-        <div className={styles.floorRing} aria-hidden="true" />
-
-        {/* The float wrapper bobs up and down like it's drifting in space; the ring inside spins. */}
-        <div className={styles.float}>
-          <div className={styles.ring} style={{ '--ring-rotation': `${-step * ANGLE}deg` }}>
-            {SLIDES.map((slide, i) => (
-              <button
-                key={slide.label}
-                type="button"
-                className={styles.card}
-                style={{
-                  '--card-angle': `${i * ANGLE}deg`,
-                  '--card-from': slide.gradient[0],
-                  '--card-to': slide.gradient[1],
-                }}
-                data-active={i === active}
-                data-cursor="view"
-                aria-label={`Show ${slide.label}`}
-                aria-current={i === active ? 'true' : undefined}
-                onClick={() => goTo(i)}
-              >
-                {slide.image ? (
-                  <img src={slide.image} alt="" className={styles.cardImage} />
-                ) : (
-                  <span className={styles.cardLabel}>{slide.label}</span>
-                )}
-              </button>
-            ))}
-          </div>
+      <div className={styles.wheelLayer}>
+        <div className={styles.tilt}>
+          <CarouselWheel
+            slides={SLIDES}
+            rotation={rotation}
+            active={active}
+            onDragStart={() => setDragging(true)}
+            onDrag={setRotation}
+            onRelease={() => {
+              setDragging(false);
+              setRotation((r) => -stepFor(r) * ANGLE);
+            }}
+            onSelect={goTo}
+          />
         </div>
       </div>
+
+      <HeroPanel slides={SLIDES} active={active} />
     </section>
   );
 }

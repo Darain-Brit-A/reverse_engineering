@@ -1,25 +1,37 @@
-/* Hero on the black space background: texts (left), floating 3D ring (right). */
+/*
+ * Registered so they animate: the wheel angle (cards counter-rotate with it to always face
+ * the viewer) and the active colour (the ring light cross-fades between categories).
+ */
+@property --ring-rotation {
+  syntax: '<angle>';
+  inherits: true;
+  initial-value: 0deg;
+}
+
+@property --active-color {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #5a70f0;
+}
+
+/* Hero on the black space background: info panel (left), big 3D wheel (centre-right). */
 .hero {
-  /* Tall "long" portrait cards. */
   --card-width: 260px;
-  --card-height: 440px;
-  /* Distance from the ring's centre to each card: wide enough that 6 cards don't overlap. */
-  --ring-radius: 340px;
-  /* How far the ring is tipped towards us: more = looking down from higher above. */
-  --ring-tilt-angle: 24deg;
-  --text-line: 4.5rem;
+  --card-height: 370px;
+  /* Distance from the wheel's centre to each slide. */
+  --ring-radius: 380px;
+  /* How far the wheel is tipped towards us (we look down on it from slightly above). */
+  --ring-tilt: 14deg;
+  /* Where the wheel's centre sits in the hero. */
+  --wheel-x: 60%;
+  --wheel-y: 40%;
 
   position: relative;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
-  align-items: center;
-  gap: var(--space-6);
-  height: 50vh;
-  min-height: 800px;
-  max-width: var(--content-max-width);
-  margin: 0 auto;
-  padding: 0 var(--space-6);
+  height: calc(100vh - var(--nav-height));
+  min-height: 760px;
+  max-height: 1000px;
   overflow: hidden;
+  transition: --active-color 900ms ease;
 }
 
 /* ---------- Big outlined "nexora" ---------- */
@@ -45,141 +57,177 @@
   user-select: none;
 }
 
-/* ---------- Text wheel ---------- */
+/* ---------- Wheel layer: shrinks away on scroll, fades into the panel on the left ---------- */
 
-.textColumn {
-  position: relative;
-  z-index: 1;
-  height: calc(var(--text-line) * 3);
-  /* Fade the texts out towards the top and bottom edges. */
-  mask-image: linear-gradient(transparent, #000 30%, #000 70%, transparent);
-}
-
-.textWheel {
-  position: relative;
-  height: 100%;
-}
-
-.textItem {
+.wheelLayer {
   position: absolute;
-  top: 50%;
-  left: 0;
-  height: var(--text-line);
-  display: flex;
-  align-items: center;
-  /* Each text sits one line above/below the centre according to its offset. */
-  transform: translateY(calc(-50% + var(--offset) * var(--text-line)));
-  opacity: 0;
-  transition:
-    transform var(--transition-carousel),
-    opacity var(--transition-carousel);
-}
-
-.textItem[data-near='true'] {
-  opacity: 0.3;
-}
-
-.textItem[data-active='true'] {
-  opacity: 1;
-}
-
-.textButton {
-  padding: 0;
-  background: none;
-  border: 0;
-  color: var(--color-white);
-  /* Sized so a full headline (e.g. "Silicon that thinks faster") fits on one line. */
-  font-size: clamp(1.5rem, 3vw, 2.75rem);
-  font-weight: 700;
-  letter-spacing: -0.03em;
-  white-space: nowrap;
-  cursor: pointer;
-}
-
-.textItem[data-active='true'] .textButton {
-  color: var(--color-lavender);
-}
-
-/* ---------- 3D ring ---------- */
-
-.stage {
-  position: relative;
+  inset: 0;
   z-index: 1;
-  height: 100%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  /* A longer perspective magnifies the front card less, so the big ring fits its column. */
-  perspective: 1800px;
+  perspective: 2400px;
+  perspective-origin: var(--wheel-x) var(--wheel-y);
+  /* Slides moving left fade into the panel; slides moving right emerge from it. */
+  mask-image: linear-gradient(to right, transparent 22%, #000 48%);
+  transform-origin: var(--wheel-x) var(--wheel-y);
+  transform: translateY(calc(var(--scroll-p, 0) * -12%)) scale(calc(1 - var(--scroll-p, 0) * 0.55));
+  opacity: calc(1 - var(--scroll-p, 0) * 1.4);
 }
 
-/*
- * Glowing lavender ellipse on the "floor" under the cards. Seen from above, a circle looks like an
- * ellipse whose height is its width x sin(tilt), centred at the cards' bottom edge.
- */
-.floorRing {
+/* Tips the wheel towards us, plus a slight lean towards the cursor (--tilt-x / --tilt-y). */
+.tilt {
   position: absolute;
-  left: 50%;
-  top: calc(50% + var(--card-height) / 2 * cos(var(--ring-tilt-angle)));
-  width: calc(var(--ring-radius) * 2.2);
-  height: calc(var(--ring-radius) * 2.2 * sin(var(--ring-tilt-angle)));
-  transform: translate(-50%, -50%);
-  border: 2px solid var(--color-lavender);
+  left: var(--wheel-x);
+  top: var(--wheel-y);
+  transform-style: preserve-3d;
+  transform: rotateX(calc(var(--ring-tilt) * -1 + var(--tilt-y, 0deg))) rotateY(var(--tilt-x, 0deg));
+  transition: transform 700ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.wheel {
+  position: absolute;
+  transform-style: preserve-3d;
+}
+
+/* ---------- Ring light and floor ring ---------- */
+
+/* Soft coloured pool of light on the floor at the centre of the ring. */
+.floorGlow {
+  position: absolute;
+  left: calc(var(--ring-radius) * -0.9);
+  top: calc(var(--ring-radius) * -0.9);
+  width: calc(var(--ring-radius) * 1.8);
+  height: calc(var(--ring-radius) * 1.8);
   border-radius: 50%;
-  box-shadow:
-    0 0 24px color-mix(in srgb, var(--color-lavender) 70%, transparent),
-    inset 0 0 24px color-mix(in srgb, var(--color-lavender) 50%, transparent);
+  background: radial-gradient(
+    circle,
+    color-mix(in srgb, var(--active-color) 60%, transparent) 0%,
+    color-mix(in srgb, var(--active-color) 18%, transparent) 40%,
+    transparent 70%
+  );
+  transform: translateY(calc(var(--card-height) / 2)) rotateX(90deg);
   pointer-events: none;
 }
 
+/* Light rising from the ring's centre behind the slides. */
+.beam {
+  position: absolute;
+  left: calc(var(--ring-radius) * -0.7);
+  top: calc(var(--card-height) / 2 - var(--card-height) * 1.4);
+  width: calc(var(--ring-radius) * 1.4);
+  height: calc(var(--card-height) * 1.4);
+  background: radial-gradient(
+    ellipse 50% 70% at 50% 100%,
+    color-mix(in srgb, var(--active-color) 45%, transparent),
+    transparent 75%
+  );
+  /* No mix-blend-mode here: blending would flatten the 3D wheel into 2D. */
+  pointer-events: none;
+}
+
+/* The big ring the slides stand on. It's the drag handle. */
+.floorRing {
+  position: absolute;
+  left: calc(var(--ring-radius) * -1.2);
+  top: calc(var(--ring-radius) * -1.2);
+  width: calc(var(--ring-radius) * 2.4);
+  height: calc(var(--ring-radius) * 2.4);
+  border: 3px solid var(--active-color);
+  border-radius: 50%;
+  box-shadow:
+    0 0 36px color-mix(in srgb, var(--active-color) 70%, transparent),
+    inset 0 0 36px color-mix(in srgb, var(--active-color) 45%, transparent);
+  transform: translateY(calc(var(--card-height) / 2 + 6px)) rotateX(90deg);
+  cursor: grab;
+  touch-action: pan-y;
+}
+
+.wheel[data-dragging='true'] .floorRing {
+  cursor: grabbing;
+}
+
+.floorRing:focus-visible {
+  outline: 3px solid var(--color-white);
+  outline-offset: 6px;
+}
+
+/* "Drag the ring" hint, on the floor just in front of the ring. */
+.dragHint {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin: 0;
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--color-nav-dark-muted);
+  transform: translate(-50%, calc(var(--card-height) / 2 + 28px)) translateZ(calc(var(--ring-radius) * 1.32));
+  pointer-events: none;
+}
+
+/* ---------- Slides ---------- */
+
 /* Bobs gently up and down, like floating in space. */
 .float {
+  position: absolute;
   transform-style: preserve-3d;
-  animation: float 4s ease-in-out infinite;
+  animation: float 5s ease-in-out infinite;
 }
 
 @keyframes float {
   0%,
   100% {
-    transform: translateY(-14px);
+    transform: translateY(-10px);
   }
   50% {
-    transform: translateY(14px);
+    transform: translateY(10px);
   }
 }
 
 .ring {
-  position: relative;
+  position: absolute;
+  left: calc(var(--card-width) / -2);
+  top: calc(var(--card-height) / -2);
   width: var(--card-width);
   height: var(--card-height);
   transform-style: preserve-3d;
-  /* Tilted towards the viewer so we look down on the ring from above (2.5D), then spin to the active card. */
-  transform: rotateX(calc(var(--ring-tilt-angle) * -1)) rotateY(var(--ring-rotation));
-  transition: transform var(--transition-carousel);
+  transform: rotateY(var(--ring-rotation));
+  transition: --ring-rotation 1100ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.wheel[data-dragging='true'] .ring {
+  transition: none;
 }
 
 .card {
   position: absolute;
   inset: 0;
-  display: flex;
-  align-items: flex-end;
-  padding: var(--space-4);
+  padding: 0;
   overflow: hidden;
-  background: linear-gradient(150deg, var(--card-from), var(--card-to));
-  /* Lavender edges with a soft glow. */
-  border: 2px solid var(--color-lavender);
+  background: #111114;
+  border: 2px solid color-mix(in srgb, var(--slide-color) 70%, transparent);
   border-radius: var(--radius-lg);
-  box-shadow: 0 0 24px color-mix(in srgb, var(--color-lavender) 45%, transparent);
   color: var(--color-white);
   cursor: pointer;
-  /* Place each card around the circle. */
-  transform: rotateY(var(--card-angle)) translateZ(var(--ring-radius));
-  opacity: 0.55;
-  transition: opacity var(--transition-carousel);
+  /* Place each slide around the circle, then turn it back to face the viewer. */
+  transform: rotateY(var(--card-angle)) translateZ(var(--ring-radius))
+    rotateY(calc((var(--card-angle) + var(--ring-rotation)) * -1));
+  opacity: 0.45;
+  transition:
+    opacity 700ms ease,
+    box-shadow 700ms ease;
 }
 
 .card[data-active='true'] {
   opacity: 1;
+  box-shadow: 0 0 48px color-mix(in srgb, var(--slide-color) 55%, transparent);
+}
+
+/* The slide directly opposite the active one is hidden. */
+.card[data-hidden='true'] {
+  opacity: 0;
+  pointer-events: none;
 }
 
 .cardImage {
@@ -188,62 +236,173 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
+  user-select: none;
 }
 
 .cardLabel {
-  position: relative;
-  font-size: var(--card-label-size, var(--font-size-lg));
+  position: absolute;
+  inset: auto 0 0;
+  padding: var(--space-6) var(--space-4) var(--space-4);
+  background: linear-gradient(transparent, rgb(0 0 0 / 0.75));
+  font-size: var(--font-size-lg);
   font-weight: 700;
   letter-spacing: -0.01em;
+  text-align: left;
 }
 
-/* ---------- Responsive ---------- */
+/* ---------- Info panel ---------- */
 
-@media (max-width: 900px) {
+.panel {
+  position: absolute;
+  top: 50%;
+  left: max(var(--space-6), calc((100% - var(--content-max-width)) / 2 + var(--space-6)));
+  z-index: 2;
+  display: grid;
+  width: min(36vw, 500px);
+  transform: translateY(calc(-50% - var(--scroll-p, 0) * 60px));
+  opacity: calc(1 - var(--scroll-p, 0) * 1.6);
+}
+
+/* All six blocks share one grid cell; the active one fades in, the others fade out. */
+.panelBlock {
+  grid-area: 1 / 1;
+  align-self: center;
+  opacity: 0;
+  transform: translateY(18px);
+  transition:
+    opacity 500ms ease,
+    transform 700ms cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+.panelBlock[data-active='true'] {
+  opacity: 1;
+  transform: none;
+  transition-delay: 200ms;
+  pointer-events: auto;
+}
+
+.panelEyebrow {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  margin: 0 0 var(--space-4);
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.panelIndex {
+  color: var(--color-nav-dark-muted);
+}
+
+.panelLabel {
+  color: var(--slide-color);
+}
+
+.panelTitle {
+  margin: 0;
+  font-size: clamp(2.5rem, 4.6vw, 4.25rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.02;
+  color: var(--color-white);
+}
+
+.panelTitleLine {
+  display: block;
+}
+
+.panelTitle em {
+  font-weight: 400;
+}
+
+.panelText {
+  max-width: 400px;
+  margin: var(--space-4) 0 var(--space-6);
+  font-size: 1.0625rem;
+  line-height: 1.5;
+  color: var(--color-nav-dark-muted);
+}
+
+.panelActions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-5);
+}
+
+.panelCta {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-5);
+  background: var(--color-white);
+  border-radius: var(--radius-pill);
+  font-size: var(--font-size-md);
+  font-weight: 600;
+  color: var(--color-black);
+  transition: transform var(--transition-fast);
+}
+
+.panelCta:hover {
+  transform: translateX(2px);
+}
+
+.panelCtaArrow {
+  color: var(--slide-color);
+}
+
+.panelBrowse {
+  font-size: var(--font-size-md);
+  color: var(--color-nav-dark-muted);
+  transition: color var(--transition-fast);
+}
+
+.panelBrowse:hover {
+  color: var(--color-white);
+}
+
+/* ---------- Smaller screens (the design targets laptops) ---------- */
+
+@media (max-width: 1100px) {
   .hero {
-    --card-width: 190px;
-    --card-height: 330px;
-    --ring-radius: 250px;
+    --card-width: 210px;
+    --card-height: 300px;
+    --ring-radius: 300px;
   }
 }
 
 @media (max-width: 768px) {
   .hero {
-    /* Ring diameter (2 x radius + card width) stays under ~520px so it fits phone widths. */
     --card-width: 150px;
-    --card-height: 260px;
-    --ring-radius: 185px;
-    --text-line: 3rem;
-    --card-label-size: 1.0625rem;
-    grid-template-columns: minmax(0, 1fr);
-    grid-template-rows: auto 1fr;
-    gap: var(--space-4);
+    --card-height: 220px;
+    --ring-radius: 190px;
+    --wheel-x: 50%;
+    --wheel-y: 66%;
     height: auto;
-    min-height: 0;
-    padding: var(--space-6) var(--space-4);
+    min-height: 820px;
   }
 
-  .stage {
-    height: 480px;
-  }
-}
-
-@media (max-width: 480px) {
-  .hero {
-    --card-width: 105px;
-    --card-height: 185px;
-    --ring-radius: 120px;
+  .wheelLayer {
+    mask-image: none;
   }
 
-  .stage {
-    height: 370px;
+  .panel {
+    top: var(--space-6);
+    right: var(--space-4);
+    left: var(--space-4);
+    width: auto;
+    transform: translateY(calc(var(--scroll-p, 0) * -60px));
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .textItem,
   .ring,
-  .card {
+  .tilt,
+  .panelBlock,
+  .hero {
     transition: none;
   }
 

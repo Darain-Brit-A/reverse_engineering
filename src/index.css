@@ -136,6 +136,14 @@
   --star-drift-mid: 120s;
   --star-drift-near: 75s;
 
+  /* Category colours (home carousel light, labels and arrows) */
+  --color-cat-smartphones: var(--color-lavender);
+  --color-cat-laptops: #2f7bff;
+  --color-cat-headphones: #ff8a1f;
+  --color-cat-smartwatches: #39ff14;
+  --color-cat-tablets: #ff4fa3;
+  --color-cat-accessories: #22d3ee;
+
   /* Bubble cursor */
   --cursor-dot-size: 8px;
   --cursor-ring-size: 36px;
