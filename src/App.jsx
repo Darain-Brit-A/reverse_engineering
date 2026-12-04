@@ -1,9 +1,13 @@
+import { lazy, Suspense } from 'react';
 import { Route, Routes, useLocation } from 'react-router-dom';
 import BubbleCursor from './components/BubbleCursor/BubbleCursor';
 import Footer from './components/Footer/Footer';
 import Navbar from './components/Navbar/Navbar';
 import HomePage from './pages/Home/HomePage';
 import OffersPage from './pages/Offers/OffersPage';
+
+// Lazy-loaded so the 3D library is only downloaded when someone opens the PC Builder.
+const PcBuilderPage = lazy(() => import('./pages/PcBuilder/PcBuilderPage'));
 
 export default function App() {
   const { pathname } = useLocation();
@@ -12,10 +16,13 @@ export default function App() {
     <>
       <Navbar isHome={pathname === '/'} />
       <main id="main">
-        <Routes>
-          <Route path="/" element={<HomePage />} />
-          <Route path="/offers" element={<OffersPage />} />
-        </Routes>
+        <Suspense fallback={null}>
+          <Routes>
+            <Route path="/" element={<HomePage />} />
+            <Route path="/offers" element={<OffersPage />} />
+            <Route path="/pc-builder" element={<PcBuilderPage />} />
+          </Routes>
+        </Suspense>
       </main>
       <Footer />
       <BubbleCursor />

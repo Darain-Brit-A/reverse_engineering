@@ -11,6 +11,6 @@ export const SHOP_CATEGORIES = [
 // `to` is a React Router page; `href` is a placeholder until that page exists.
 export const NAV_LINKS = [
   { label: 'New in', href: '#new-in' },
-  { label: 'PC Builder', href: '#pc-builder' },
+  { label: 'PC Builder', to: '/pc-builder' },
   { label: 'Offers', to: '/offers' },
 ];
