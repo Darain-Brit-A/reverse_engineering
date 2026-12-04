@@ -593,3 +593,11 @@ npm run build    # production build into dist/
 - **Key decisions:** 24° was picked as a clear "from above" view that still keeps the front card readable. It's a single value to tune, and the floor ring follows it automatically.
 - **Files changed:** `src/components/HeroCarousel/HeroCarousel.module.css`, `IMPLEMENTATION.md`
 - **Known gaps:** checked with headless-Chrome screenshots at 1440×900 and 500×900. Headless Chrome can't go narrower than about 500px, so the ≤480px sizes were calculated but not seen. The team should compare the tilt angle with the original.
+
+### 31. Fainter outlined "nexora" on the home page
+- **Date:** 2026-12-04
+- **What was built:** The big outlined "nexora" below the 3D carousel is **a little fainter**.
+- **How it was implemented:** its `opacity` was a fixed `0.6` in `HeroCarousel.module.css`. It now reads a new `--hero-wordmark-opacity` token in `src/index.css`, set to **0.3**, so it can be tuned in one place. The size, position, and lavender outline are unchanged.
+- **Key decisions:** "a little fainter" was read as roughly halving the opacity (0.6 to 0.3), so the change is easy to see. If that's too faint, 0.4 is a gentler step.
+- **Files changed:** `src/components/HeroCarousel/HeroCarousel.module.css`, `src/index.css`, `IMPLEMENTATION.md`
+- **Known gaps:** the team should compare the brightness with the original.
