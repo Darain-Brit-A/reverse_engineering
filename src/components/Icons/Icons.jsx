@@ -172,11 +172,11 @@ export function InstagramIcon(props) {
   );
 }
 
-// Twitter is now X, so this uses the X mark.
+// Classic Twitter bird, drawn as a filled shape.
 export function TwitterIcon(props) {
   return (
-    <Icon size={16} {...props}>
-      <path d="M4 4l16 16M20 4 4 20" />
+    <Icon size={18} fill="currentColor" stroke="none" {...props}>
+      <path d="M22 5.8c-.7.3-1.5.6-2.3.7.8-.5 1.5-1.3 1.8-2.2-.8.5-1.7.8-2.6 1A4.1 4.1 0 0 0 12 8.9 11.6 11.6 0 0 1 3.6 4.6a4.1 4.1 0 0 0 1.3 5.5c-.7 0-1.3-.2-1.9-.5 0 2 1.4 3.7 3.3 4.1-.6.2-1.2.2-1.9.1.5 1.6 2.1 2.8 3.9 2.9A8.2 8.2 0 0 1 2 18.3a11.6 11.6 0 0 0 6.3 1.8c7.5 0 11.7-6.3 11.7-11.7v-.5c.8-.6 1.5-1.3 2-2.1Z" />
     </Icon>
   );
 }

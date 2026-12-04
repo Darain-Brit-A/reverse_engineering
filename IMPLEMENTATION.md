@@ -504,3 +504,11 @@ npm run build    # production build into dist/
 - **Key decisions:** none beyond the team's request.
 - **Files changed:** `src/components/Footer/Footer.module.css`, `IMPLEMENTATION.md`
 - **Known gaps:** None.
+
+### 23. Twitter bird icon in the footer
+- **Date:** 2026-12-04
+- **What was built:** The footer's Twitter social icon now shows the **classic Twitter bird** instead of the X mark. This replaces the assumption in entry 10.
+- **How it was implemented:** `TwitterIcon` in `Icons.jsx` now draws a hand-written bird path. Unlike the other outline icons, it's a **filled** shape (`fill="currentColor"`, `stroke="none"`), because the bird is a solid silhouette. It inherits white from the social bubble, like the other icons, and is 18px to match Instagram, YouTube, and LinkedIn.
+- **Key decisions:** the team asked for the bird. It's drawn as a simple inline SVG, so no icon library is needed.
+- **Files changed:** `src/components/Icons/Icons.jsx`, `IMPLEMENTATION.md`
+- **Known gaps:** the team should check the bird's size inside its bubble against the original.
