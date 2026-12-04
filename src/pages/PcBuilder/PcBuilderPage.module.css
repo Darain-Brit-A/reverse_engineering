@@ -1,0 +1,128 @@
+.page {
+  max-width: var(--content-max-width);
+  margin: 0 auto;
+  padding: var(--space-8) var(--space-6) var(--space-10);
+}
+
+.intro {
+  margin-bottom: var(--space-6);
+}
+
+/* Small line, then "CUSTOM PC" in lavender. */
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  margin: 0 0 var(--space-2);
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-lavender);
+}
+
+.eyebrow::before {
+  content: '';
+  width: 28px;
+  height: 2px;
+  background: var(--color-lavender);
+  border-radius: var(--radius-pill);
+}
+
+.title {
+  margin: 0;
+  font-size: var(--font-size-title);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+  color: var(--color-black);
+}
+
+/* Sidebar | product grid | 3D preview. The preview stretches to the height of the row. */
+.layout {
+  display: grid;
+  grid-template-columns: 240px minmax(0, 1fr) minmax(320px, 400px);
+  gap: var(--space-5);
+  align-items: stretch;
+}
+
+.slotList {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.products {
+  min-width: 0;
+}
+
+/* The 2×2 grid fills the row, so the 3D window is exactly as tall as the four cards. */
+.productGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-auto-rows: 1fr;
+  gap: var(--space-4);
+  height: 100%;
+}
+
+.productGrid > li {
+  display: flex;
+}
+
+.empty {
+  display: grid;
+  place-items: center;
+  min-height: 240px;
+  margin: 0;
+  padding: var(--space-6);
+  border: 1px dashed var(--color-nav-border);
+  border-radius: var(--radius-lg);
+  color: var(--color-page-muted);
+  text-align: center;
+}
+
+.preview {
+  display: flex;
+  flex-direction: column;
+  min-height: 560px;
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+  background: var(--color-viewer-bg);
+}
+
+/* Tablet: the slots become a horizontal scrolling row above the products and preview. */
+@media (max-width: 1024px) {
+  .layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .slotList {
+    flex-direction: row;
+    overflow-x: auto;
+    padding-bottom: var(--space-2);
+    scroll-snap-type: x proximity;
+  }
+
+  .slotList > li {
+    flex: 0 0 180px;
+    scroll-snap-align: start;
+  }
+
+  .productGrid {
+    height: auto;
+  }
+
+  .preview {
+    min-height: 0;
+  }
+}
+
+@media (max-width: 600px) {
+  .page {
+    padding: var(--space-6) var(--space-4) var(--space-8);
+  }
+
+  .productGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
