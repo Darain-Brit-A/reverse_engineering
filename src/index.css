@@ -83,6 +83,7 @@
   --radius-sm: 8px;
   --radius-md: 12px;
   --radius-lg: 20px;
+  --radius-xl: 28px;
   --radius-pill: 999px;
 
   --nav-height: 64px;
@@ -95,7 +96,30 @@
 
   /* Home page: black space with stars */
   --color-space-bg: #000000;
+  /* White part of the home page, below the outlined nexora */
+  --color-light-bg: #ffffff;
+  --color-light-text: #0a0a0a;
+  --color-light-muted: #6e6e73;
+  --color-light-line: rgb(0 0 0 / 0.12);
+  --color-light-surface: #f4f4f6;
   --hero-wordmark-size: 22vw;
+  /* Scrolling text rows under the hero */
+  --marquee-font-size: clamp(3rem, 8vw, 7rem);
+  --marquee-gap: 0.4em;
+  /* "why nexora" heading */
+  --why-heading-size: clamp(1.75rem, 4.2vw, 3.75rem);
+  --why-stat-size: clamp(2.75rem, 5vw, 4.5rem);
+  --departments-title-size: clamp(2.5rem, 6vw, 5.5rem);
+  /* Department boxes: two 240px rows on the left/right, a shorter bottom row */
+  --dept-row-height: 240px;
+  --dept-bottom-height: 280px;
+  --dept-large-name-size: clamp(1.75rem, 3.2vw, 3rem);
+  --edit-title-size: clamp(2.25rem, 4.8vw, 4.25rem);
+  --spotlight-title-size: clamp(3rem, 9vw, 8.5rem);
+  --color-spotlight-panel: #0e0e11;
+  --spotlight-card-width: clamp(220px, 23vw, 340px);
+  /* Fainter than the carousel so it stays a background detail (was 0.6). */
+  --hero-wordmark-opacity: 0.3;
   /* Stars: dim, and drifting upward (seconds for one full loop; far stars are slowest). */
   --star-opacity-min: 0.05;
   --star-opacity-max: 0.45;
@@ -107,6 +131,7 @@
   --cursor-dot-size: 8px;
   --cursor-ring-size: 36px;
   --cursor-ring-size-hover: 72px;
+  --cursor-ring-size-view: 84px;
 }
 
 *,

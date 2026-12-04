@@ -1,0 +1,53 @@
+.departments {
+  max-width: var(--content-max-width);
+  margin: 0 auto;
+  padding: 0 var(--space-6) calc(var(--space-10) * 2);
+}
+
+/* Title on the left, paragraph pushed to the right and lined up with the title's bottom. */
+.intro {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-8);
+  margin-top: var(--space-6);
+}
+
+.title {
+  margin: 0;
+  color: var(--color-light-text);
+  font-size: var(--departments-title-size);
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  line-height: 1.05;
+}
+
+.titleLine {
+  display: block;
+}
+
+.lead {
+  flex-shrink: 0;
+  width: min(100%, 360px);
+  margin: 0 0 0.4em;
+  color: var(--color-light-muted);
+  font-size: var(--font-size-lg);
+  line-height: 1.5;
+}
+
+@media (max-width: 768px) {
+  .departments {
+    padding: 0 var(--space-4) var(--space-10);
+  }
+
+  .intro {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-4);
+  }
+
+  .lead {
+    width: 100%;
+    font-size: var(--font-size-md);
+  }
+}

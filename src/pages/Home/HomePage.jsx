@@ -1,12 +1,33 @@
+import Departments from '../../components/Departments/Departments';
 import HeroCarousel from '../../components/HeroCarousel/HeroCarousel';
 import Starfield from '../../components/Starfield/Starfield';
+import Spotlight from '../../components/Spotlight/Spotlight';
+import TextMarquee from '../../components/TextMarquee/TextMarquee';
+import TheEdit from '../../components/TheEdit/TheEdit';
+import WhyNexora from '../../components/WhyNexora/WhyNexora';
+import WhyPoints from '../../components/WhyPoints/WhyPoints';
 import styles from './HomePage.module.css';
 
 export default function HomePage() {
   return (
     <div className={styles.home}>
-      <Starfield />
-      <HeroCarousel />
+      {/* Black "space" with stars: the hero with the 3D carousel and the outlined nexora. */}
+      <div className={styles.space}>
+        <Starfield />
+        <HeroCarousel />
+      </div>
+
+      {/* From just below the outlined nexora, the page is white. */}
+      <div className={styles.light}>
+        <TextMarquee />
+        <WhyNexora />
+        <WhyPoints />
+        <Departments />
+        <TheEdit />
+      </div>
+
+      {/* Black again from the Spotlight section down to the footer. */}
+      <Spotlight />
     </div>
   );
 }

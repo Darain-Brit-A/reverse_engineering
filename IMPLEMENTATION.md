@@ -40,6 +40,38 @@ src/
 │   │   ├── Footer.jsx        # Black site-wide footer: newsletter, contact, link columns, wordmark
 │   │   ├── footerData.js     # Footer link columns, contact details, social links
 │   │   └── Footer.module.css
+│   ├── TextMarquee/
+│   │   ├── TextMarquee.jsx   # Two big rows of text scrolling right to left, sparkle between words
+│   │   ├── marqueeData.js    # The words for each row and its speed (placeholders for now)
+│   │   └── TextMarquee.module.css
+│   ├── WhyNexora/
+│   │   ├── WhyNexora.jsx     # "— why nexora" label (left 1/4) + big heading (right 3/4)
+│   │   ├── whyNexoraData.js  # Label and heading text (heading is a placeholder for now)
+│   │   └── WhyNexora.module.css
+│   ├── SectionLabel/
+│   │   ├── SectionLabel.jsx  # Small lavender "— label" with a dash, shared by home sections
+│   │   └── SectionLabel.module.css
+│   ├── Departments/
+│   │   ├── Departments.jsx   # "— The departments" label + big title (left) and paragraph (right)
+│   │   ├── departmentsData.js# Label, two-line title and intro paragraph
+│   │   └── Departments.module.css
+│   ├── DepartmentGrid/
+│   │   ├── DepartmentGrid.jsx # Six rounded boxes in a bento layout, one per category
+│   │   └── DepartmentGrid.module.css
+│   ├── TheEdit/
+│   │   ├── TheEdit.jsx       # Title, pill of 3 tabs, four products that change per tab
+│   │   ├── editData.js       # Label, title, tabs and sample products
+│   │   └── TheEdit.module.css
+│   ├── Spotlight/
+│   │   ├── Spotlight.jsx     # Black band: "- Spotlight" label + big headline + scroll showcase
+│   │   ├── SpotlightShowcase.jsx # Pinned rounded panel; product cards roll right to left on scroll
+│   │   ├── SpotlightShowcase.module.css
+│   │   ├── spotlightData.js
+│   │   └── Spotlight.module.css
+│   ├── WhyPoints/
+│   │   ├── WhyPoints.jsx     # Faint 3/4 line + four columns hanging from it, split by faint vertical lines
+│   │   ├── whyPointsData.js  # Title and paragraph of each column (first one given, rest are samples)
+│   │   └── WhyPoints.module.css
 │   ├── Starfield/
 │   │   ├── Starfield.jsx     # Black space background with twinkling stars
 │   │   └── Starfield.module.css
@@ -574,7 +606,238 @@ npm run build    # production build into dist/
 - **Files changed:** `src/components/Navbar/ShopMenu.jsx`, `src/components/Navbar/Navbar.module.css`, `src/index.css`, `IMPLEMENTATION.md`
 - **Known gaps:** the team should compare the fade speed with the original.
 
-### 28. New in page (Explore Catalogue)
+### 28. Bubble cursor "View" mode over products
+- **Date:** 2026-12-04
+- **What was built:** Hovering something you can buy turns the cursor's ring into a **solid lavender bubble** (a bit bigger, 84px) with the word **"View"** in white in the middle. Over other links and buttons it still grows with a light tint (entry 12), and elsewhere it's the normal dot and ring.
+- **How it was implemented:**
+  - **Opt-in attribute:** product elements get `data-cursor="view"`. The label defaults to "View" and can be changed per element with `data-cursor-label="..."`. Added to the **home carousel cards** (`HeroCarousel.jsx`) and the **PC Builder product cards** (`ProductCard.jsx`).
+  - **Cursor logic:** the `mouseover` handler in `BubbleCursor.jsx` now works out a single `mode`: `view` if the pointer is inside a `[data-cursor="view"]` element, `hover` if inside a link or button, otherwise `default`. It sets `data-mode` on both the ring and the dot, replacing the old `data-hover` attribute. In view mode it writes the label text into a `<span>` inside the ring.
+  - **Styles:** `.ring[data-mode='view']` grows to `--cursor-ring-size-view` (84px, new token) and fills solid `--color-lavender`. The ring is now a flex box, so the label sits dead centre. The label is white, bold, and small, and scales up from 60% while fading in. The little dot fades out in view mode, so it doesn't show on top of the text.
+- **Key decisions:** "buying things" was read as product cards: the home carousel's product images and the PC Builder's product options. Offer cards and nav links keep the normal hover style. The attribute approach means any future product card only needs `data-cursor="view"`.
+- **Files changed:** `src/components/BubbleCursor/BubbleCursor.jsx`, `src/components/BubbleCursor/BubbleCursor.module.css`, `src/components/HeroCarousel/HeroCarousel.jsx`, `src/components/PcBuilder/ProductCard.jsx`, `src/index.css`, `IMPLEMENTATION.md`
+- **Known gaps:** the team should confirm which items count as "buying things" on the original, and compare the bubble size and label style. Not checked visually, only with a clean production build.
+
+### 29. Bigger 3D carousel cards
+- **Date:** 2026-12-04
+- **What was built:** The home page's floating 3D carousel images are **bigger**.
+- **How it was implemented:** only the size variables in `HeroCarousel.module.css` changed:
+  - Desktop: cards went from 210×360 to **260×440px**, and the ring radius from 280 to **340px**, so the six cards still sit around the circle without overlapping. The hero's minimum height went from 600 to **720px** to fit the taller cards, the float, and the floor ring.
+  - Tablet (≤900px): 190×330px cards, 250px radius. Phone stage (≤768px): 480px tall.
+  - Small phones (≤480px): 140×245px cards, 180px radius, 370px stage.
+  - The lavender floor ring is sized from `--ring-radius`, so it grew automatically.
+  - **Making it fit:** a 1440×900 headless-Chrome screenshot showed the bigger ring was cut off at the right edge. To fix that, the hero grid changed from `1fr / 1.2fr` to `1fr / 1.4fr` (more room for the carousel), the stage `perspective` went from 1200px to **1800px** (the front card is magnified less), and the floor ring went from 2.2× to 2.1× the radius. A second screenshot confirmed the whole ring, floor ring included, fits inside the window with space on both sides.
+- **Key decisions:** cards were scaled up about 22% in both directions, keeping their tall portrait shape.
+- **Files changed:** `src/components/HeroCarousel/HeroCarousel.module.css`, `IMPLEMENTATION.md`
+- **Known gaps:** the team should compare the card size with the original. Checked at 1440×900 only, not yet at tablet or phone widths.
+
+### 30. Carousel viewed from above (2.5D)
+- **Date:** 2026-12-04
+- **What was built:** The home page's 3D ring now looks **2.5D, as if we're watching it from above**. The back cards sit higher on screen, the front card lower, and the glowing lavender ring on the floor wraps around the bases of the cards like an ellipse.
+- **How it was implemented:**
+  - **Tilt:** the ring's tilt went from a fixed `rotateX(-6deg)` to `rotateX(calc(var(--ring-tilt-angle) * -1))` with a new `--ring-tilt-angle: 24deg` variable in `HeroCarousel.module.css`. A negative `rotateX` tips the top of the ring towards the viewer, which is the same as raising the camera and looking down. A bigger angle means looking from higher up.
+  - **Floor ring geometry:** a circle seen from above is an ellipse, with height = width × sin(tilt). `.floorRing` now computes its size with CSS `sin()` and its position with `cos()` from the same variable: width = 2.2 × radius, height = width × `sin(tilt)`, centred at the cards' bottom edge (`50% + card-height / 2 × cos(tilt)`). Changing `--ring-tilt-angle` keeps the floor ring and the cards in step.
+  - **Hero height:** `min-height` went from 720px to **800px**, because the tilt makes the front card extend lower. The first try (28° tilt, 720px) clipped the front card at the bottom, so it went down to 24°.
+  - **Smaller screens:** while checking, the enlarged ring from entry 29 turned out too wide for phones. At ≤768px the cards are now 150×260px with a 185px radius, and at ≤480px they're 105×185px with a 120px radius, so the whole ring (diameter = 2 × radius + card width) fits inside the screen. The card labels are slightly smaller there (`--card-label-size`), so "Smartphones" fits inside its card.
+- **Key decisions:** 24° was picked as a clear "from above" view that still keeps the front card readable. It's a single value to tune, and the floor ring follows it automatically.
+- **Files changed:** `src/components/HeroCarousel/HeroCarousel.module.css`, `IMPLEMENTATION.md`
+- **Known gaps:** checked with headless-Chrome screenshots at 1440×900 and 500×900. Headless Chrome can't go narrower than about 500px, so the ≤480px sizes were calculated but not seen. The team should compare the tilt angle with the original.
+
+### 31. Fainter outlined "nexora" on the home page
+- **Date:** 2026-12-04
+- **What was built:** The big outlined "nexora" below the 3D carousel is **a little fainter**.
+- **How it was implemented:** its `opacity` was a fixed `0.6` in `HeroCarousel.module.css`. It now reads a new `--hero-wordmark-opacity` token in `src/index.css`, set to **0.3**, so it can be tuned in one place. The size, position, and lavender outline are unchanged.
+- **Key decisions:** "a little fainter" was read as roughly halving the opacity (0.6 to 0.3), so the change is easy to see. If that's too faint, 0.4 is a gentler step.
+- **Files changed:** `src/components/HeroCarousel/HeroCarousel.module.css`, `src/index.css`, `IMPLEMENTATION.md`
+- **Known gaps:** the team should compare the brightness with the original.
+
+### 32. Scrolling text rows with sparkle symbols
+- **Date:** 2026-12-04
+- **What was built:** Below the outlined "nexora" on the home page, **two rows of big text scroll from right to left**, forever. A **Gemini-style sparkle symbol** (a four-pointed star with curved sides) sits between every two words. Both rows move right to left, as described.
+- **How it was implemented:**
+  - **Component:** new `TextMarquee`, added to `HomePage` right after the hero carousel. Each row is a full-width `overflow: hidden` window around a `.track` that holds the **same group of words twice**, side by side. The track slides left with a CSS `translateX(0 → -50%)` animation (`linear infinite`). Because the track moves by exactly one group's width, the end frame looks identical to the start frame, so the loop has no jump. Only `transform` is animated, so it stays smooth.
+  - **Even spacing:** each word is followed by its sparkle, with a gap on both sides (`--marquee-gap: 0.4em`), so the sparkle falls between every two words, including at the point where the second copy starts.
+  - **Sparkle:** a new `GeminiSparkIcon` in `Icons.jsx`, a solid four-pointed star drawn as an inline SVG, in lavender (`--color-lavender`). It's sized at `0.6em`, so it scales with the text.
+  - **Big text:** white, bold (700), tight tracking, with a fluid size of `clamp(3rem, 8vw, 7rem)` in the new `--marquee-font-size` token.
+  - **Words and speed:** both live in `marqueeData.js`. Each row has its own `duration`: 45s for row 1 and 55s for row 2, so the rows drift slightly out of step.
+  - **Accessibility:** the duplicate group is `aria-hidden`, so screen readers read each word once. With "reduce motion" turned on in the OS, the rows stop moving.
+  - **Reverse support:** `TextMarquee` takes a `reverse` prop that flips the direction (left to right). It isn't used.
+- **Key decisions / assumptions:**
+  - **The words are placeholders.** Row 1 uses the shop categories (Smartphones, Laptops, Headphones, Smartwatches, Tablets, Accessories). Row 2 uses New launches, Restocks, Exclusive offers, Build your PC, Honest picks. The real text is needed from the team.
+  - "Gemini symbol" was read as the four-pointed sparkle star associated with Gemini. It's lavender here, not the multi-colour gradient version.
+  - Both rows were described as moving right to left, so both do. The `reverse` prop makes it a one-word change if the second row should go the other way.
+  - The text is solid white. It wasn't said whether it should be outlined or coloured.
+- **Files changed:** `src/components/TextMarquee/*`, `src/components/Icons/Icons.jsx`, `src/pages/Home/HomePage.jsx`, `src/index.css`, `IMPLEMENTATION.md`
+- **Known gaps:** real words, and the team should compare the text size, scroll speed, sparkle size and colour, and the gap between the two rows with the original. Checked in a 1440px-wide headless-Chrome screenshot, which shows both rows and the sparkles. The scrolling itself and phone widths haven't been checked.
+
+### 33. "Why nexora" section
+- **Date:** 2026-12-04
+- **What was built:** Below the scrolling text rows on the home page, a new section with:
+  - a **small lavender "— why nexora" label** in the left quarter, and
+  - a **big heading of about four lines**, indented to the right so it fills the right three quarters of the width.
+- **How it was implemented:**
+  - **Component:** new `WhyNexora`, added to `HomePage` after `TextMarquee`. It's a `<section aria-labelledby>` with a `<p>` label and an `<h2>` heading.
+  - **Layout:** a CSS grid with `grid-template-columns: 1fr 3fr`, so exactly 1/4 of the width is left for the label and 3/4 for the heading, inside the same max width and side padding as the rest of the site. The label's top padding lines it up with the first line of the big heading.
+  - **Label:** `--font-size-sm`, semi-bold, `--color-lavender`, with a short 24px dash in front (the same `currentColor` dash approach as the footer's "THE DROP"). It reads "why nexora" in lowercase, as the team typed it.
+  - **Heading:** white, bold, tight tracking, line height 1.12, with a fluid size of `clamp(1.75rem, 4.2vw, 3.75rem)` in the new `--why-heading-size` token. At 1440px wide the placeholder text wraps to exactly four lines.
+  - **Phones (≤768px):** the grid becomes one column, with the label above the heading.
+  - **Text:** the label and heading live in `whyNexoraData.js`.
+- **Key decisions / assumptions:**
+  - **The heading text is a placeholder** ("One shop for every device worth owning. Phones, laptops and more from every brand, with honest advice and fair prices."). The team said it will be custom text. The real text is needed, ideally about the same length so it stays at about four lines.
+  - "3/4 of the vertical page" was read as three quarters of the page width, with the label in the remaining quarter. "Right indexed" was read as the heading block starting at the right-hand column.
+  - The extra space under the section (`padding-bottom` of 128px) separates it from the footer.
+- **Files changed:** `src/components/WhyNexora/*`, `src/pages/Home/HomePage.jsx`, `src/index.css`, `IMPLEMENTATION.md`
+- **Known gaps:** real heading text. The team should compare the heading size, the label's position, and the spacing with the original. Checked in a 1440px headless-Chrome screenshot only, not at phone width.
+
+### 34. White page below the hero, faint 3/4 line and four divisions
+- **Date:** 2026-12-04
+- **What was built:**
+  - **From just below the outlined "nexora", the whole home page is white.** The black starfield now covers only the hero (the 3D carousel and the outlined "nexora").
+  - Under the "why nexora" section, a **faint line across the right 3/4** of the page.
+  - Under that line, **four divisions**, each separated from the next by a faint line.
+- **How it was implemented:**
+  - **White section:** `HomePage` is now split in two. A `.space` wrapper (black, white text, `overflow: hidden`) holds `Starfield` and `HeroCarousel`. A `.light` wrapper (`--color-light-bg: #fff`, dark text) holds `TextMarquee`, `WhyNexora`, and `WhyPoints`. The starfield is positioned inside `.space`, so the stars stop at the bottom of the hero instead of covering the whole page. New tokens in `src/index.css`: `--color-light-bg`, `--color-light-text` (`#0a0a0a`), `--color-light-muted` (`#6e6e73`), and `--color-light-line` (a faint `rgb(0 0 0 / 0.12)`).
+  - **Colours that flipped:** the scrolling marquee text and the "why nexora" heading went from white to `--color-light-text`, so they read on white. The lavender sparkles and the lavender "why nexora" label are unchanged. The "why nexora" section's bottom padding was trimmed, since the line below now sets the spacing.
+  - **`WhyPoints` component:** uses the same `1fr / 3fr` grid as the "why nexora" section, with the content in the right column (`grid-column: 2`), so the line and the divisions line up exactly with the heading above. A `<hr>` draws the faint line across the top. Below it, an `<ol>` has four `<li>` rows, each with `border-bottom` of the same faint line, so there's a line above every division and one under each. Each row has a lavender number (01–04), a bold title, and a grey description, in a three-column grid (`72px / 1fr / 1.2fr`).
+  - **Phones (≤768px):** one column. The number and title sit side by side, and the description goes underneath.
+  - **Content:** the rows' titles and descriptions live in `whyPointsData.js`.
+- **Key decisions / assumptions:**
+  - **"4 divisions" was read as four stacked rows**, separated by horizontal lines, matching the other line breakers on the site. If the original has four side-by-side columns separated by vertical lines, this needs changing.
+  - **The content is placeholder.** Titles: Every brand, one shop / Honest picks / Fair prices / Build your own PC, each with a one-line description. The real text is needed from the team.
+  - "Entire page becomes white" was read as everything below the outlined "nexora". The footer stays black, and the navbar stays black on the home page.
+- **Files changed:** `src/components/WhyPoints/*`, `src/pages/Home/HomePage.jsx`, `src/pages/Home/HomePage.module.css`, `src/components/TextMarquee/TextMarquee.module.css`, `src/components/WhyNexora/WhyNexora.module.css`, `src/index.css`, `IMPLEMENTATION.md`
+- **Known gaps:** real text for the four divisions, and confirmation of rows vs columns. The team should compare the line fade, row spacing, and number style with the original. Checked in a 1440px headless-Chrome screenshot only (the top three rows are visible in it), not at phone width.
+
+### 35. Four divisions as columns hanging from the line
+- **Date:** 2026-12-04
+- **What was built:** The four divisions under the "why nexora" heading are now **four side-by-side columns**, as in the team's sketch: a faint horizontal line across the top of the right 3/4, with **three faint vertical lines hanging down from it**, one between each pair of columns. This replaces the stacked rows from entry 34. The white page, the line itself, and the placeholder text are unchanged.
+- **How it was implemented:**
+  - `.list` in `WhyPoints.module.css` is now a 4-column grid (`repeat(4, 1fr)`) instead of stacked rows with bottom borders.
+  - The vertical lines are a `border-left` on every column except the first (`.item + .item`), in the same faint `--color-light-line`. They start exactly at the top line, so they hang from it like in the sketch, and they run the full height of the columns (`min-height: 300px`).
+  - Each column stacks its lavender number, bold title, and grey description. The first column has no left padding and the last has no right padding, so their text lines up with the ends of the top line.
+  - **Tablets (≤1000px):** two columns, with a faint vertical line between them and a faint horizontal line between the two rows. **Phones (≤768px):** one column, split by faint horizontal lines instead.
+- **Key decisions:** the sketch showed 3 vertical lines (so 4 columns) hanging from a line that stretches across the right of the page, so the columns span the same right 3/4 as the line and the heading above it. The sketch's lines are hand-drawn and slightly wobbly. They're drawn straight here.
+- **Files changed:** `src/components/WhyPoints/WhyPoints.module.css`, `src/components/WhyPoints/WhyPoints.jsx`, `IMPLEMENTATION.md`
+- **Known gaps:** real text for the four columns. The team should compare the column heights and spacing with the original. Checked in a 1440px headless-Chrome screenshot only, so the tablet and phone layouts haven't been checked.
+
+### 36. Stat-style content for the four columns
+- **Date:** 2026-12-04
+- **What was built:** Each of the four columns now has a **big bold title** with a **paragraph** below it. The first column reads **"24"** with **"Flagship devices in stock"** under it, as the team asked. The other three have sample content in the same style:
+  - **30+**: Brands under one roof, from phones to laptops and more
+  - **48h**: Average delivery time to most cities across India
+  - **7 days**: Easy returns on every order, no questions asked
+- **How it was implemented:** `whyPointsData.js` now has `{ title, text }` entries with these values. In `WhyPoints.jsx`, the small lavender index numbers (01–04) from entry 34 were removed, because they'd sit confusingly above the new numbers like "24". The `.title` style in `WhyPoints.module.css` is now a large, extra-bold stat (`font-weight: 800`, tight tracking, line height 1) sized by a new `--why-stat-size` token (`clamp(2.75rem, 5vw, 4.5rem)`) in `src/index.css`. The paragraph under it keeps the grey `--font-size-md` style. The faint vertical lines between the columns are unchanged.
+- **Key decisions / assumptions:** "24" and "Flagship devices in stock" were given. The other three are **samples to be replaced**, and their numbers aren't real shop facts. The title was made big because a stat like "24" reads best that way. Removing the index numbers is my own call.
+- **Files changed:** `src/components/WhyPoints/whyPointsData.js`, `src/components/WhyPoints/WhyPoints.jsx`, `src/components/WhyPoints/WhyPoints.module.css`, `src/index.css`, `IMPLEMENTATION.md`
+- **Known gaps:** real content for columns 2–4. The team should compare the title size and the spacing between the title and paragraph with the original.
+
+### 36b. "The departments" label
+- **Date:** 2026-12-04
+- **What was built:** Below the four columns on the home page, a small lavender **"— The departments"** label, in the same style as "— why nexora": lowercase-weight semi-bold small text, lavender, with a short dash in front, in the left quarter. The right 3/4 of this section is empty for now, because its content hasn't been described yet.
+- **How it was implemented:**
+  - The label's style was moved out of `WhyNexora.module.css` into a shared **`SectionLabel`** component (`SectionLabel.jsx` + `.module.css`), so both sections use exactly the same code. `WhyNexora` now renders `<SectionLabel>`, and its own `.label` and `.dash` styles were removed.
+  - `SectionLabel` renders a `<p>` by default and takes an `as` prop, so "The departments" renders as an `<h2>`, since that section has no other heading. This gives screen readers a proper heading for the section.
+  - New `Departments` component with the same `1fr / 3fr` grid as the sections above it, added to `HomePage` after `WhyPoints`. At ≤768px it's a single column.
+  - The text is written as the team typed it: "The departments" with a capital T. "why nexora" is lowercase, as typed.
+- **Key decisions:** reusing one `SectionLabel` component follows Rule 5 (reuse patterns) and keeps the two labels identical if the style is changed later.
+- **Files changed:** `src/components/SectionLabel/*`, `src/components/Departments/*`, `src/components/WhyNexora/WhyNexora.jsx`, `src/components/WhyNexora/WhyNexora.module.css`, `src/pages/Home/HomePage.jsx`, `IMPLEMENTATION.md`
+- **Known gaps:** the departments content is still needed (what goes in the right 3/4). Checked in a 1440px headless-Chrome screenshot only.
+
+### 37. Departments title and paragraph
+- **Date:** 2026-12-04
+- **What was built:** Under the "— The departments" label, a row with:
+  - a big **left-aligned title on two lines: "Six aisles." / "Nothing filler."**, and
+  - a short grey **paragraph pushed to the right: "Pick a department and see every device we have in stock."**
+- **How it was implemented:**
+  - **Text:** the label, the two title lines, and the paragraph live in the new `departmentsData.js`, so they can be edited without touching the layout.
+  - **Layout:** `Departments` is now a normal block (the old `1fr / 3fr` grid was dropped, because the title starts at the left edge). The label comes first, then an `.intro` flex row (`justify-content: space-between`, `align-items: flex-end`). The title is on the left and the paragraph on the right, with its bottom lined up to the bottom of the title. The paragraph is a fixed-width column (`min(100%, 360px)`) so it wraps into two lines and stays tucked against the right edge.
+  - **Title:** an `<h3>` (under the label's `<h2>`), bold 700, tight tracking, line height 1.05, sized by the new `--departments-title-size: clamp(2.5rem, 6vw, 5.5rem)` token. Each line is its own `display: block` `<span>`, so the line break is fixed.
+  - **Paragraph:** grey `--color-light-muted`, `--font-size-lg`, line height 1.5.
+  - `SectionLabel` now accepts an `id`, so the section can point `aria-labelledby` straight at its label heading, replacing a wrapper `<div>` used before.
+  - **Phones (≤768px):** the title and paragraph stack, left aligned, with a slightly smaller paragraph.
+- **Key decisions / assumptions:** "left indexed" and "right index" were read as the title hugging the left edge and the paragraph hugging the right edge of the row. The punctuation and capitalisation follow the team's text: "Six aisles. Nothing filler." and "Pick a department and see every device we have in stock."
+- **Files changed:** `src/components/Departments/*`, `src/components/SectionLabel/SectionLabel.jsx`, `src/index.css`, `IMPLEMENTATION.md`
+- **Known gaps:** the six department aisles themselves (what goes below this row) are still to come. The team should compare the title size and how far apart the title and paragraph are with the original. Checked in a 1440px headless-Chrome screenshot only, not at phone width.
+
+### 38. Department boxes in a bento layout
+- **Date:** 2026-12-04
+- **What was built:** Under the departments title and paragraph, **six rounded boxes** laid out like the team's sketch:
+  - one **large box on the left: Smartphones**,
+  - **two wide boxes stacked on the right: Laptops, then Headphones**,
+  - **three boxes along the bottom: Smartwatches, Tablets, Accessories**.
+  That's the requested order: largest is Smartphones, followed by Laptops, Headphones, Smartwatches, Tablets, Accessories.
+- **How it was implemented:**
+  - **Component:** new `DepartmentGrid`, rendered by `Departments` below the title row. It maps over `SHOP_CATEGORIES` (the same list that feeds the Shop dropdown and the footer), which is already in exactly the requested order, so the labels, links, and order have one source. Each box is a real `<a>` to the category's placeholder link.
+  - **Layout:** a CSS grid of **12 columns and 3 rows**. Smartphones takes columns 1–6 across rows 1–2. Laptops (row 1) and Headphones (row 2) each take columns 7–12. The bottom row (row 3) holds Smartwatches, Tablets, and Accessories in columns 1–4, 5–8, and 9–12. Positions are set with `:nth-child` in the CSS, so the order in the data decides which box goes where. Gap is 16px, rows are 240px, 240px and 280px (`--dept-row-height`, `--dept-bottom-height` tokens), so the large box is 496px tall, level with the two stacked boxes beside it.
+  - **Rounded boxes:** a new `--radius-xl: 28px` token. Each box has the category's image, or its placeholder gradient, as its background, reusing the matching slide from the home carousel (`SLIDES`), the same way the Shop dropdown preview does. So adding a real image for a category updates the carousel, the dropdown, and this box together. The name is bold white at the bottom left, and bigger in the largest box (`--dept-large-name-size`).
+  - **Behaviour:** boxes lift 4px with a shadow on hover and focus, and have `data-cursor="view"`, so the bubble cursor turns into the lavender "View" bubble over them. The lift is disabled with "reduce motion".
+  - **Phones (≤768px):** one column. Each box is 160px tall, and Smartphones is double height.
+- **Key decisions / assumptions:**
+  - The sketch's bottom row looks roughly equal in width, so it's three equal thirds.
+  - The boxes show only the category name for now, since the sketch has no text. The images are the carousel's placeholders.
+  - Reading order for "followed by": large left box, top right, middle right, then the bottom row left to right.
+- **Files changed:** `src/components/DepartmentGrid/*`, `src/components/Departments/Departments.jsx`, `src/index.css`, `IMPLEMENTATION.md`
+- **Known gaps:** real images, and whether the boxes need more content (a count, an arrow, a short text). The team should compare the box sizes and gaps with the original. Checked in a 1440px headless-Chrome screenshot only, not at phone width.
+
+### 39. "The edit": title, tab pill, and four switching products
+- **Date:** 2026-12-04
+- **What was built:** Below the department boxes, a new section:
+  - a small lavender **"— The edit"** label, in the same style as the other section labels,
+  - a big left-aligned title, **"What people are actually buying"**,
+  - on the right, a **rounded pill container** (from the team's sketch) holding three tabs: **Editor's picks**, **Trending**, and **Just landed**,
+  - below, **four shopping items** that **change when a tab is clicked**.
+- **How it was implemented:**
+  - **Component:** new `TheEdit`, added to the white part of `HomePage` after `Departments`. Its text and sample products live in `editData.js`.
+  - **Tabs:** `activeTab` state, starting on Editor's picks. The pill is a flex container with a light grey fill, a faint border, and fully rounded ends (`--radius-pill`). The chosen tab is a solid dark pill inside it. They're built as a real ARIA tab list: `role="tablist"`, `role="tab"`, `aria-selected`, `aria-controls`, and a roving `tabIndex`, so only the chosen tab is in the Tab order. **Left and Right arrow keys** move between tabs and wrap around, like a native tab list. The product list is a `role="tabpanel"` labelled by the chosen tab.
+  - **Switching:** the product list has `key={activeTab}`, so React replaces it on every change, which replays a short CSS fade-and-rise animation (`--transition-fade`). With "reduce motion" on, the swap is instant.
+  - **Products:** four per tab in a 4-column grid (2 columns at ≤1000px). Each card is a link with a rounded picture box, the brand in lavender, the name in bold, and the price in grey. Prices use the existing `formatRupees` from the PC Builder data (e.g. ₹54,999). The picture box is the matching category's placeholder gradient from the home carousel's `SLIDES`, so real images added later show here too. Cards lift slightly on hover and use `data-cursor="view"`, so the cursor turns into the lavender "View" bubble.
+  - **Phones (≤768px):** the title sits above the pill, and the pill can scroll sideways inside itself if it doesn't fit.
+  - New tokens: `--edit-title-size` and `--color-light-surface`.
+- **Key decisions / assumptions:**
+  - **All product names, brands, and prices are samples** (invented brand names, such as Vertex, Aero, Nova, Horizon). The real products are needed from the team.
+  - "Right index a container like this" was read as the sketched pill, placed on the right of the title row, lined up with the title's bottom, like the departments row.
+  - The "4 shopping things" were read as simple product cards (picture, brand, name, price), since no design was given.
+  - Which products belong to which tab is up to the team.
+- **Files changed:** `src/components/TheEdit/*`, `src/pages/Home/HomePage.jsx`, `src/index.css`, `IMPLEMENTATION.md`
+- **Known gaps:** real products and images. The team should compare the pill, card sizes, and spacing with the original.
+- **Checked:** by driving a real headless Chrome: clicking Trending and Just landed each swapped in the right four products, ArrowRight from the last tab wrapped to the first, and the page had no sideways overflow at 1440px. A screenshot shows the layout. Phone width was not checked.
+
+### 40. Black "Spotlight" section: "Built to be held"
+- **Date:** 2026-12-04
+- **What was built:** Below "The edit", the **background becomes full black** again, with a lavender **"— Spotlight"** label (same style as the others) and the big white headline **"Built to be held"** below it. The black runs into the black footer.
+- **How it was implemented:**
+  - New `Spotlight` component with its text in `spotlightData.js`. It's rendered by `HomePage` after the white `.light` wrapper, as a full-width black band (`--color-space-bg`), with its content kept inside the normal page width.
+  - The headline is white, bold, tightly spaced, and one line at desktop width, with a fluid size of `clamp(3rem, 9vw, 8.5rem)` in the new `--spotlight-title-size` token. Generous padding (128px) above and below.
+  - The label reuses `SectionLabel` (an `<h2>` here), and its lavender shows well on black.
+- **Key decisions / assumptions:** the team wrote **"build to be held"**. This was read as a typo for **"Built to be held"**. If the original really says "Build to be held", change the one line in `spotlightData.js`. The section has only a label and a headline for now, because nothing else was described.
+- **Files changed:** `src/components/Spotlight/*`, `src/pages/Home/HomePage.jsx`, `src/index.css`, `IMPLEMENTATION.md`
+- **Known gaps:** the rest of the Spotlight content, if any. The team should compare the headline size and the spacing with the original. Checked in a 1440px headless-Chrome screenshot only.
+
+### 41. Spotlight showcase: product cards that roll right to left as you scroll
+- **Date:** 2026-12-04
+- **What was built:** Under "Built to be held", a **big rounded panel** that stays fixed on the screen while you scroll through it, following the team's two sketches:
+  - **At first** the left half of the panel is empty and **two product cards** sit on the right half.
+  - **As you scroll down, the cards roll from right to left**, so all the categories pass by. At the end, the last three or four cards fill the panel.
+  - Each card is a **full-bleed picture with only the name and price on it**. There are six cards, one per category: Smartphones, Laptops, Headphones, Smartwatches, Tablets, Accessories.
+- **How it was implemented:**
+  - **Component:** new `SpotlightShowcase`, rendered inside `Spotlight` below the headline.
+  - **Pinned panel:** the outer `.area` is a tall block, and the `.stage` inside it is `position: sticky` just under the navbar. So the panel stays on screen while the page scrolls through the tall area, then scrolls away at the end.
+  - **Right to left, 1:1:** inside the panel, a `.track` is a flex row of cards, as wide as all six cards. `SpotlightShowcase` measures how far the row has to travel (`track width − panel width`) and sets the area's height to exactly `stage height + that distance`. While the stage is stuck, every pixel scrolled moves the row one pixel left via `translate3d(-Npx, 0, 0)`. So the cards move at the pace of the scrolling, and scrolling back moves them back. The row stops at its end, when the stage unsticks.
+  - **Empty left half:** the track has `padding-left: 48%` (a percentage of the panel's width), so at the start only the first two cards show on the right, as in sketch 1.
+  - **Performance:** the transform is written straight to the DOM in a `requestAnimationFrame` throttled `scroll` handler, so scrolling never re-renders React. A `ResizeObserver` re-measures when the window or content changes.
+  - **Cards:** each `.card` is a gradient (the category's placeholder colours from the carousel's `SLIDES`, so real images added later show here too), 23vw wide (`--spotlight-card-width`, 220–340px), with a soft dark fade at the bottom so the white name and price stay readable. The name is bold and the price is slightly dimmer. Cards have `data-cursor="view"`, so the cursor turns into the lavender "View" bubble.
+  - **Panel look:** `--color-spotlight-panel` (`#0e0e11`), a faint border, and `--radius-xl` corners, so it reads as a rounded container on the black background.
+  - **Phones (≤768px):** no empty left half, and cards are `min(72vw, 300px)` wide.
+  - **Data:** `spotlightData.js` picks one sample product per category from the sample products in `editData.js`.
+- **Key decisions / assumptions:**
+  - The sketches were read as one **scroll-driven** gallery: the panel pins while the cards slide (like a horizontal scroll inside a vertical page), not an automatic or draggable carousel. The team said "when we scroll", "after scrolling", and "rolling from right to left".
+  - **"All the categories"** = the six categories in the Shop menu, one card each. Product names and prices are samples, reused from "The edit".
+  - The empty left half was kept empty, as in the sketch. If it's meant to hold text, tell us what.
+  - The cards have no keyboard tab stop (`tabIndex={-1}`), because they repeat the category links in the department boxes above, and focusing a card that is clipped off-screen would scroll the panel sideways and break the effect.
+- **Files changed:** `src/components/Spotlight/SpotlightShowcase.jsx`, `src/components/Spotlight/SpotlightShowcase.module.css`, `src/components/Spotlight/Spotlight.jsx`, `src/components/Spotlight/Spotlight.module.css`, `src/components/Spotlight/spotlightData.js`, `src/index.css`, `IMPLEMENTATION.md`
+- **Known gaps:** real images, names, and prices. The team should compare the panel size, card size, and scroll feel with the original.
+- **Checked:** with a real headless Chrome at 1440×900: the panel stays pinned at the navbar while scrolling, the row moves by exactly the distance scrolled (0, 346, 692, then 1384px at the end), only cards 1 and 2 show at the start, the last cards fill the panel at the end, the panel unsticks afterwards, and there is no sideways page scrolling. Screenshots at the start, middle, and end look as intended. Phone width was not checked.
+
+### 42. New in page (Explore Catalogue)
 - **Date:** 2026-12-04
 - **What was built:** The **New in** page at `/new-in`, linked from **New in** in the navbar.
   - **Header:** a small lavender line with **"ALL COLLECTIONS"** in lavender, **"Explore Catalogue"** in bold black, and "Showing 5 of 5 premium electronics" in grey. The count updates as products are filtered.

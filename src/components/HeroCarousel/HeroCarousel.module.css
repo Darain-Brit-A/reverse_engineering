@@ -1,19 +1,21 @@
 /* Hero on the black space background: texts (left), floating 3D ring (right). */
 .hero {
   /* Tall "long" portrait cards. */
-  --card-width: 210px;
-  --card-height: 360px;
+  --card-width: 260px;
+  --card-height: 440px;
   /* Distance from the ring's centre to each card: wide enough that 6 cards don't overlap. */
-  --ring-radius: 280px;
+  --ring-radius: 340px;
+  /* How far the ring is tipped towards us: more = looking down from higher above. */
+  --ring-tilt-angle: 24deg;
   --text-line: 4.5rem;
 
   position: relative;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
   align-items: center;
   gap: var(--space-6);
   height: 50vh;
-  min-height: 600px;
+  min-height: 800px;
   max-width: var(--content-max-width);
   margin: 0 auto;
   padding: 0 var(--space-6);
@@ -38,7 +40,7 @@
   letter-spacing: -0.04em;
   line-height: 0.8;
   white-space: nowrap;
-  opacity: 0.6;
+  opacity: var(--hero-wordmark-opacity);
   pointer-events: none;
   user-select: none;
 }
@@ -107,17 +109,21 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  perspective: 1200px;
+  /* A longer perspective magnifies the front card less, so the big ring fits its column. */
+  perspective: 1800px;
 }
 
-/* Glowing lavender ellipse on the "floor" below the floating ring. */
+/*
+ * Glowing lavender ellipse on the "floor" under the cards. Seen from above, a circle looks like an
+ * ellipse whose height is its width x sin(tilt), centred at the cards' bottom edge.
+ */
 .floorRing {
   position: absolute;
   left: 50%;
-  bottom: 6%;
+  top: calc(50% + var(--card-height) / 2 * cos(var(--ring-tilt-angle)));
   width: calc(var(--ring-radius) * 2.2);
-  height: calc(var(--ring-radius) * 0.45);
-  transform: translateX(-50%);
+  height: calc(var(--ring-radius) * 2.2 * sin(var(--ring-tilt-angle)));
+  transform: translate(-50%, -50%);
   border: 2px solid var(--color-lavender);
   border-radius: 50%;
   box-shadow:
@@ -147,8 +153,8 @@
   width: var(--card-width);
   height: var(--card-height);
   transform-style: preserve-3d;
-  /* Slight downward tilt so it reads as a ring, then spin to the active card. */
-  transform: rotateX(-6deg) rotateY(var(--ring-rotation));
+  /* Tilted towards the viewer so we look down on the ring from above (2.5D), then spin to the active card. */
+  transform: rotateX(calc(var(--ring-tilt-angle) * -1)) rotateY(var(--ring-rotation));
   transition: transform var(--transition-carousel);
 }
 
@@ -186,7 +192,7 @@
 
 .cardLabel {
   position: relative;
-  font-size: var(--font-size-lg);
+  font-size: var(--card-label-size, var(--font-size-lg));
   font-weight: 700;
   letter-spacing: -0.01em;
 }
@@ -195,15 +201,20 @@
 
 @media (max-width: 900px) {
   .hero {
-    --card-width: 160px;
-    --card-height: 280px;
-    --ring-radius: 210px;
+    --card-width: 190px;
+    --card-height: 330px;
+    --ring-radius: 250px;
   }
 }
 
 @media (max-width: 768px) {
   .hero {
+    /* Ring diameter (2 x radius + card width) stays under ~520px so it fits phone widths. */
+    --card-width: 150px;
+    --card-height: 260px;
+    --ring-radius: 185px;
     --text-line: 3rem;
+    --card-label-size: 1.0625rem;
     grid-template-columns: minmax(0, 1fr);
     grid-template-rows: auto 1fr;
     gap: var(--space-4);
@@ -213,19 +224,19 @@
   }
 
   .stage {
-    height: 400px;
+    height: 480px;
   }
 }
 
 @media (max-width: 480px) {
   .hero {
-    --card-width: 120px;
-    --card-height: 210px;
-    --ring-radius: 155px;
+    --card-width: 105px;
+    --card-height: 185px;
+    --ring-radius: 120px;
   }
 
   .stage {
-    height: 320px;
+    height: 370px;
   }
 }
 

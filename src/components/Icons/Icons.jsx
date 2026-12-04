@@ -274,3 +274,16 @@ export function AccessoriesIcon(props) {
     </Icon>
   );
 }
+
+// Gemini-style sparkle: a four-pointed star with curved (concave) sides. Solid shape.
+export function GeminiSparkIcon(props) {
+  return (
+    <Icon size={24} {...props}>
+      <path
+        fill="currentColor"
+        stroke="none"
+        d="M12 1.5C12 7.6 16.4 12 22.5 12 16.4 12 12 16.4 12 22.5 12 16.4 7.6 12 1.5 12 7.6 12 12 7.6 12 1.5Z"
+      />
+    </Icon>
+  );
+}
