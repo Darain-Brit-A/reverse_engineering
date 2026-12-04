@@ -8,5 +8,5 @@ Any AI assistant used in this project (Claude, ChatGPT, Copilot, Cursor, Gemini,
 
 The two most important rules:
 
-1. **Document every prompt** in `PROMPTS.md`.
+1. **Document how everything was implemented** in `IMPLEMENTATION.md`.
 2. **Make a git commit after every change.**

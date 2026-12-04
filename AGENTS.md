@@ -8,37 +8,40 @@ This is a hackathon project. The goal is to **recreate an existing website by lo
 
 ---
 
-## Rule 1: Document every prompt (mandatory)
+## Rule 1: Document how everything was implemented (mandatory)
 
-Every prompt given to an AI must be recorded in `PROMPTS.md` at the root of the repository. If the file doesn't exist yet, create it.
+Every change must be documented in `IMPLEMENTATION.md` at the root of the repository. If the file doesn't exist yet, create it. The goal is that anyone (a judge, a teammate, or another AI) can read it and understand **how the website was built and why**.
 
-After finishing each task, **add a new entry at the bottom** of `PROMPTS.md` in this format:
+After finishing each task, **add a new section at the bottom** of `IMPLEMENTATION.md` in this format:
 
 ```markdown
-### <N>. <Short title>
+### <N>. <Feature or section name>
 - **Date:** YYYY-MM-DD
-- **AI / Tool:** <e.g. Claude Code, ChatGPT, Cursor>
-- **Prompt:**
-  > <the exact prompt, copied word for word>
-- **Result:** <1–3 sentences on what was done>
+- **What was built:** <which part of the original site this recreates, e.g. navbar, hero, pricing cards>
+- **How it was implemented:**
+  - <structure: HTML elements / components used>
+  - <styling: layout technique (flexbox, grid), key colours, fonts, spacing>
+  - <behaviour: JavaScript, animations, interactions, responsive breakpoints>
+- **Key decisions:** <why it was done this way, and any assumptions made where the original site was unclear>
 - **Files changed:** <list of files>
+- **Known gaps:** <anything that doesn't match the original yet, or "None">
 ```
 
-- Copy the prompt **exactly** as it was given. Don't rephrase it or fix its spelling.
-- Number the entries in order. Never edit or delete earlier entries.
-- Log prompts that failed or were abandoned too, and say so in **Result**.
+- Write in plain language, explaining the approach, not just listing code.
+- Number the sections in order. If a later change replaces an earlier approach, add a new section explaining what changed and why instead of deleting the old one.
+- Keep an **Overview** section at the top of the file describing the tech stack, folder structure, and how to run the project, and update it whenever these change.
 
 ## Rule 2: Commit after every change (mandatory)
 
 After **every** change, make a git commit. Never finish a task with uncommitted work.
 
-1. Update `PROMPTS.md` first (Rule 1), so the log entry goes into the same commit.
+1. Update `IMPLEMENTATION.md` first (Rule 1), so the documentation goes into the same commit.
 2. Stage only the files related to the change: `git add <files>`.
 3. Write a clear commit message, for example:
    - `feat: add navbar`
    - `style: match hero spacing to original`
    - `fix: mobile menu not closing`
-   - `docs: update prompt log`
+   - `docs: update implementation notes`
 4. Keep one logical change per commit.
 5. Never commit secrets, API keys, `.env` files, `node_modules/`, or build output.
 6. Never force-push or rewrite history unless the team asks for it.
@@ -74,5 +77,5 @@ After **every** change, make a git commit. Never finish a task with uncommitted 
 - [ ] The change matches the original website as closely as possible
 - [ ] Checked at desktop, tablet, and mobile sizes
 - [ ] No errors in the browser console
-- [ ] Prompt documented in `PROMPTS.md`
+- [ ] Implementation documented in `IMPLEMENTATION.md`
 - [ ] Changes committed with a clear message
