@@ -48,13 +48,14 @@ After **every** change, make a git commit. Never finish a task with uncommitted 
 
 ## Rule 3: Recreating the website
 
-1. **Observe first.** Study the original site before writing code: its sections, grid, colours, fonts, and how it behaves at different screen sizes.
-2. **Build section by section**, from top to bottom (header → main sections → footer), and commit after each one.
-3. **Compare often.** Check your version against the original at desktop (~1440px), tablet (~768px), and mobile (~375px) widths.
-4. **Rebuild, don't copy.** Write the code yourself. Don't paste the original site's source code. Use placeholders or free alternatives for copyrighted images, logos, and paid fonts.
-5. **Reuse values.** Define colours, font sizes, and spacing once (for example as CSS variables) and reuse them everywhere.
-6. **Use semantic, accessible HTML:** proper tags (`header`, `nav`, `main`, `section`, `footer`), alt text on images, and real buttons and links.
-7. **Make it responsive.** The page should never scroll sideways on mobile.
+1. **Never access the original website.** AI agents are not allowed to use the original site in any way: no opening it in a browser, no browser automation or extensions, no fetching or scraping it, no web searches for its code, and no reading its HTML, CSS, or JavaScript. Only the team members look at the website.
+2. **Work only from what the team gives you.** Build from the screenshots, descriptions, measurements, colour codes, and notes the team provides. If something you need is missing (a hover state, a mobile layout, an exact colour), ask the team for it instead of trying to find it yourself.
+3. **Build section by section**, from top to bottom (header → main sections → footer), and commit after each one.
+4. **Let the team compare.** After each section, ask the team to compare your version with the original at desktop (~1440px), tablet (~768px), and mobile (~375px) widths, and fix whatever differences they report. You can check your own local version, but never the original.
+5. **Rebuild, don't copy.** Write all the code yourself. Use placeholders or free alternatives for copyrighted images, logos, and paid fonts.
+6. **Reuse values.** Define colours, font sizes, and spacing once (for example as CSS variables) and reuse them everywhere.
+7. **Use semantic, accessible HTML:** proper tags (`header`, `nav`, `main`, `section`, `footer`), alt text on images, and real buttons and links.
+8. **Make it responsive.** The page should never scroll sideways on mobile.
 
 ## Rule 4: Code quality
 
