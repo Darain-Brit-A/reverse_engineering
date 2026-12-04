@@ -55,6 +55,9 @@ src/
 │   │   ├── Departments.jsx   # "— The departments" label + big title (left) and paragraph (right)
 │   │   ├── departmentsData.js# Label, two-line title and intro paragraph
 │   │   └── Departments.module.css
+│   ├── DepartmentGrid/
+│   │   ├── DepartmentGrid.jsx # Six rounded boxes in a bento layout, one per category
+│   │   └── DepartmentGrid.module.css
 │   ├── WhyPoints/
 │   │   ├── WhyPoints.jsx     # Faint 3/4 line + four columns hanging from it, split by faint vertical lines
 │   │   ├── whyPointsData.js  # Title and paragraph of each column (first one given, rest are samples)
@@ -728,3 +731,23 @@ npm run build    # production build into dist/
 - **Key decisions / assumptions:** "left indexed" and "right index" were read as the title hugging the left edge and the paragraph hugging the right edge of the row. The punctuation and capitalisation follow the team's text: "Six aisles. Nothing filler." and "Pick a department and see every device we have in stock."
 - **Files changed:** `src/components/Departments/*`, `src/components/SectionLabel/SectionLabel.jsx`, `src/index.css`, `IMPLEMENTATION.md`
 - **Known gaps:** the six department aisles themselves (what goes below this row) are still to come. The team should compare the title size and how far apart the title and paragraph are with the original. Checked in a 1440px headless-Chrome screenshot only, not at phone width.
+
+### 38. Department boxes in a bento layout
+- **Date:** 2026-12-04
+- **What was built:** Under the departments title and paragraph, **six rounded boxes** laid out like the team's sketch:
+  - one **large box on the left: Smartphones**,
+  - **two wide boxes stacked on the right: Laptops, then Headphones**,
+  - **three boxes along the bottom: Smartwatches, Tablets, Accessories**.
+  That's the requested order: largest is Smartphones, followed by Laptops, Headphones, Smartwatches, Tablets, Accessories.
+- **How it was implemented:**
+  - **Component:** new `DepartmentGrid`, rendered by `Departments` below the title row. It maps over `SHOP_CATEGORIES` (the same list that feeds the Shop dropdown and the footer), which is already in exactly the requested order, so the labels, links, and order have one source. Each box is a real `<a>` to the category's placeholder link.
+  - **Layout:** a CSS grid of **12 columns and 3 rows**. Smartphones takes columns 1–6 across rows 1–2. Laptops (row 1) and Headphones (row 2) each take columns 7–12. The bottom row (row 3) holds Smartwatches, Tablets, and Accessories in columns 1–4, 5–8, and 9–12. Positions are set with `:nth-child` in the CSS, so the order in the data decides which box goes where. Gap is 16px, rows are 240px, 240px and 280px (`--dept-row-height`, `--dept-bottom-height` tokens), so the large box is 496px tall, level with the two stacked boxes beside it.
+  - **Rounded boxes:** a new `--radius-xl: 28px` token. Each box has the category's image, or its placeholder gradient, as its background, reusing the matching slide from the home carousel (`SLIDES`), the same way the Shop dropdown preview does. So adding a real image for a category updates the carousel, the dropdown, and this box together. The name is bold white at the bottom left, and bigger in the largest box (`--dept-large-name-size`).
+  - **Behaviour:** boxes lift 4px with a shadow on hover and focus, and have `data-cursor="view"`, so the bubble cursor turns into the lavender "View" bubble over them. The lift is disabled with "reduce motion".
+  - **Phones (≤768px):** one column. Each box is 160px tall, and Smartphones is double height.
+- **Key decisions / assumptions:**
+  - The sketch's bottom row looks roughly equal in width, so it's three equal thirds.
+  - The boxes show only the category name for now, since the sketch has no text. The images are the carousel's placeholders.
+  - Reading order for "followed by": large left box, top right, middle right, then the bottom row left to right.
+- **Files changed:** `src/components/DepartmentGrid/*`, `src/components/Departments/Departments.jsx`, `src/index.css`, `IMPLEMENTATION.md`
+- **Known gaps:** real images, and whether the boxes need more content (a count, an arrow, a short text). The team should compare the box sizes and gaps with the original. Checked in a 1440px headless-Chrome screenshot only, not at phone width.

@@ -1,0 +1,127 @@
+/*
+ * Bento layout (12 columns, 3 rows):
+ *   +-----------------+---------------+
+ *   |                 |   Laptops     |
+ *   |   Smartphones   +---------------+
+ *   |                 |  Headphones   |
+ *   +--------+--------+-------+-------+
+ *   |Smartw. | Tablets | Accessories  |
+ */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  grid-template-rows: var(--dept-row-height) var(--dept-row-height) var(--dept-bottom-height);
+  gap: var(--space-4);
+  margin: var(--space-8) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cell {
+  display: flex;
+  min-width: 0;
+}
+
+/* Largest box: Smartphones, the full left half across the first two rows. */
+.cell:nth-child(1) {
+  grid-column: 1 / span 6;
+  grid-row: 1 / span 2;
+}
+
+/* Laptops and Headphones: two wide boxes stacked on the right. */
+.cell:nth-child(2) {
+  grid-column: 7 / span 6;
+  grid-row: 1;
+}
+
+.cell:nth-child(3) {
+  grid-column: 7 / span 6;
+  grid-row: 2;
+}
+
+/* Smartwatches, Tablets and Accessories: three boxes along the bottom. */
+.cell:nth-child(4) {
+  grid-column: 1 / span 4;
+  grid-row: 3;
+}
+
+.cell:nth-child(5) {
+  grid-column: 5 / span 4;
+  grid-row: 3;
+}
+
+.cell:nth-child(6) {
+  grid-column: 9 / span 4;
+  grid-row: 3;
+}
+
+/* A rounded box: the category's image / placeholder gradient with its name at the bottom left. */
+.box {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  flex: 1;
+  padding: var(--space-5);
+  overflow: hidden;
+  background: linear-gradient(150deg, var(--card-from), var(--card-to));
+  border-radius: var(--radius-xl);
+  color: var(--color-white);
+  transition:
+    transform var(--transition-slide),
+    box-shadow var(--transition-slide);
+}
+
+.box:hover,
+.box:focus-visible {
+  transform: translateY(-4px);
+  box-shadow: 0 16px 32px rgb(0 0 0 / 0.18);
+}
+
+.image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.name {
+  position: relative;
+  font-size: var(--font-size-lg);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+/* The largest box gets a bigger name. */
+.cell:nth-child(1) .name {
+  font-size: var(--dept-large-name-size);
+}
+
+/* Phones: all six boxes in one column. */
+@media (max-width: 768px) {
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: none;
+    grid-auto-rows: 160px;
+  }
+
+  .cell:nth-child(n) {
+    grid-column: 1;
+    grid-row: auto;
+  }
+
+  .cell:nth-child(1) {
+    grid-row: span 2;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .box {
+    transition: none;
+  }
+
+  .box:hover,
+  .box:focus-visible {
+    transform: none;
+  }
+}

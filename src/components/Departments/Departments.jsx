@@ -1,10 +1,11 @@
+import DepartmentGrid from '../DepartmentGrid/DepartmentGrid';
 import SectionLabel from '../SectionLabel/SectionLabel';
 import { DEPARTMENTS_INTRO, DEPARTMENTS_LABEL, DEPARTMENTS_TITLE } from './departmentsData';
 import styles from './Departments.module.css';
 
 /**
  * "— The departments" label, then a row with a big title on the left and a short
- * paragraph on the right. The six department aisles themselves come later.
+ * paragraph on the right, then the grid of six department boxes.
  */
 export default function Departments() {
   return (
@@ -23,6 +24,8 @@ export default function Departments() {
         </h3>
         <p className={styles.lead}>{DEPARTMENTS_INTRO}</p>
       </div>
+
+      <DepartmentGrid />
     </section>
   );
 }

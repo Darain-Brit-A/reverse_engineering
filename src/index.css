@@ -73,6 +73,7 @@
   --radius-sm: 8px;
   --radius-md: 12px;
   --radius-lg: 20px;
+  --radius-xl: 28px;
   --radius-pill: 999px;
 
   --nav-height: 64px;
@@ -98,6 +99,10 @@
   --why-heading-size: clamp(1.75rem, 4.2vw, 3.75rem);
   --why-stat-size: clamp(2.75rem, 5vw, 4.5rem);
   --departments-title-size: clamp(2.5rem, 6vw, 5.5rem);
+  /* Department boxes: two 240px rows on the left/right, a shorter bottom row */
+  --dept-row-height: 240px;
+  --dept-bottom-height: 280px;
+  --dept-large-name-size: clamp(1.75rem, 3.2vw, 3rem);
   /* Fainter than the carousel so it stays a background detail (was 0.6). */
   --hero-wordmark-opacity: 0.3;
   /* Stars: dim, and drifting upward (seconds for one full loop; far stars are slowest). */
