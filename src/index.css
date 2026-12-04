@@ -97,6 +97,7 @@
   --cursor-dot-size: 8px;
   --cursor-ring-size: 36px;
   --cursor-ring-size-hover: 72px;
+  --cursor-ring-size-view: 84px;
 }
 
 *,

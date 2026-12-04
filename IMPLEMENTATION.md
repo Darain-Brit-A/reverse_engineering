@@ -557,3 +557,14 @@ npm run build    # production build into dist/
 - **Key decisions:** remounting with `key` plus a CSS keyframe is simpler than tracking previous and next images in state. The old image is replaced immediately and the new one fades in from transparent over the panel background.
 - **Files changed:** `src/components/Navbar/ShopMenu.jsx`, `src/components/Navbar/Navbar.module.css`, `src/index.css`, `IMPLEMENTATION.md`
 - **Known gaps:** the team should compare the fade speed with the original.
+
+### 28. Bubble cursor "View" mode over products
+- **Date:** 2026-12-04
+- **What was built:** Hovering something you can buy turns the cursor's ring into a **solid lavender bubble** (a bit bigger, 84px) with the word **"View"** in white in the middle. Over other links and buttons it still grows with a light tint (entry 12), and elsewhere it's the normal dot and ring.
+- **How it was implemented:**
+  - **Opt-in attribute:** product elements get `data-cursor="view"`. The label defaults to "View" and can be changed per element with `data-cursor-label="..."`. Added to the **home carousel cards** (`HeroCarousel.jsx`) and the **PC Builder product cards** (`ProductCard.jsx`).
+  - **Cursor logic:** the `mouseover` handler in `BubbleCursor.jsx` now works out a single `mode`: `view` if the pointer is inside a `[data-cursor="view"]` element, `hover` if inside a link or button, otherwise `default`. It sets `data-mode` on both the ring and the dot, replacing the old `data-hover` attribute. In view mode it writes the label text into a `<span>` inside the ring.
+  - **Styles:** `.ring[data-mode='view']` grows to `--cursor-ring-size-view` (84px, new token) and fills solid `--color-lavender`. The ring is now a flex box, so the label sits dead centre. The label is white, bold, and small, and scales up from 60% while fading in. The little dot fades out in view mode, so it doesn't show on top of the text.
+- **Key decisions:** "buying things" was read as product cards: the home carousel's product images and the PC Builder's product options. Offer cards and nav links keep the normal hover style. The attribute approach means any future product card only needs `data-cursor="view"`.
+- **Files changed:** `src/components/BubbleCursor/BubbleCursor.jsx`, `src/components/BubbleCursor/BubbleCursor.module.css`, `src/components/HeroCarousel/HeroCarousel.jsx`, `src/components/PcBuilder/ProductCard.jsx`, `src/index.css`, `IMPLEMENTATION.md`
+- **Known gaps:** the team should confirm which items count as "buying things" on the original, and compare the bubble size and label style. Not checked visually, only with a clean production build.

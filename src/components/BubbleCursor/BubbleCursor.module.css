@@ -25,6 +25,9 @@
 
 /* Hollow ring that trails the pointer. */
 .ring {
+  display: flex;
+  align-items: center;
+  justify-content: center;
   width: var(--cursor-ring-size);
   height: var(--cursor-ring-size);
   border: 1.5px solid var(--color-lavender);
@@ -37,8 +40,38 @@
 }
 
 /* Over links and buttons: the ring grows to about 2x and fills with a soft lavender tint. */
-.ring[data-hover='true'] {
+.ring[data-mode='hover'] {
   width: var(--cursor-ring-size-hover);
   height: var(--cursor-ring-size-hover);
   background: color-mix(in srgb, var(--color-lavender) 15%, transparent);
+}
+
+/* Over products: a bigger, solid lavender bubble with "View" in the middle. */
+.ring[data-mode='view'] {
+  width: var(--cursor-ring-size-view);
+  height: var(--cursor-ring-size-view);
+  background: var(--color-lavender);
+}
+
+/* The small dot hides inside the solid bubble. */
+.dot[data-mode='view'] {
+  opacity: 0;
+}
+
+.label {
+  color: var(--color-white);
+  font-size: var(--font-size-sm);
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  opacity: 0;
+  transform: scale(0.6);
+  transition:
+    opacity var(--transition-fast),
+    transform var(--transition-slide);
+}
+
+.ring[data-mode='view'] .label {
+  opacity: 1;
+  transform: scale(1);
 }

@@ -9,6 +9,7 @@ export default function ProductCard({ product, selected, onToggle }) {
       type="button"
       className={`${styles.card} ${selected ? styles.cardSelected : ''}`}
       aria-pressed={selected}
+      data-cursor="view"
       onClick={() => onToggle(product.id)}
     >
       {selected && (

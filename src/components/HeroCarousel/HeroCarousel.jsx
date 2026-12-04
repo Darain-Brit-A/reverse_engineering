@@ -106,6 +106,7 @@ export default function HeroCarousel() {
                   '--card-to': slide.gradient[1],
                 }}
                 data-active={i === active}
+                data-cursor="view"
                 aria-label={`Show ${slide.label}`}
                 aria-current={i === active ? 'true' : undefined}
                 onClick={() => goTo(i)}

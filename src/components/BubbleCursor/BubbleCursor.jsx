@@ -5,12 +5,16 @@ import styles from './BubbleCursor.module.css';
 const FINE_POINTER_QUERY = '(hover: hover) and (pointer: fine)';
 const REDUCED_MOTION_QUERY = '(prefers-reduced-motion: reduce)';
 const INTERACTIVE_SELECTOR = 'a, button, [role="button"], input, select, textarea, label, summary';
+// Products opt in with data-cursor="view": the ring fills lavender and shows a label.
+// The label defaults to "View" and can be changed per element with data-cursor-label="...".
+const VIEW_SELECTOR = '[data-cursor="view"]';
 // How quickly the ring catches up with the pointer each frame (0–1, higher = less lag).
 const RING_EASE = 0.18;
 
 /**
  * Site-wide cursor: a small lavender dot exactly on the pointer, and a lavender
- * ring that trails behind it. The ring grows over links and buttons.
+ * ring that trails behind it. The ring grows over links and buttons, and over products
+ * (data-cursor="view") it becomes a solid lavender bubble with "View" in the middle.
  * Positions are written straight to the DOM, so moving the mouse never re-renders React.
  */
 export default function BubbleCursor() {
@@ -19,6 +23,7 @@ export default function BubbleCursor() {
   );
   const dotRef = useRef(null);
   const ringRef = useRef(null);
+  const labelRef = useRef(null);
 
   // Turn on/off if the device changes (e.g. a tablet keyboard with trackpad is attached).
   useEffect(() => {
@@ -67,8 +72,14 @@ export default function BubbleCursor() {
     }
 
     function handleOver(e) {
-      const isInteractive = e.target instanceof Element && e.target.closest(INTERACTIVE_SELECTOR);
-      ring.dataset.hover = isInteractive ? 'true' : 'false';
+      const target = e.target instanceof Element ? e.target : null;
+      const viewTarget = target?.closest(VIEW_SELECTOR);
+      const isInteractive = Boolean(target?.closest(INTERACTIVE_SELECTOR));
+      const mode = viewTarget ? 'view' : isInteractive ? 'hover' : 'default';
+
+      ring.dataset.mode = mode;
+      dot.dataset.mode = mode;
+      if (viewTarget) labelRef.current.textContent = viewTarget.dataset.cursorLabel || 'View';
     }
 
     function handleLeaveWindow(e) {
@@ -96,7 +107,11 @@ export default function BubbleCursor() {
 
   return (
     <>
-      <div ref={ringRef} className={styles.ring} aria-hidden="true" />
+      <div ref={ringRef} className={styles.ring} aria-hidden="true">
+        <span ref={labelRef} className={styles.label}>
+          View
+        </span>
+      </div>
       <div ref={dotRef} className={styles.dot} aria-hidden="true" />
     </>
   );
