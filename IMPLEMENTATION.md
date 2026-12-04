@@ -581,3 +581,15 @@ npm run build    # production build into dist/
 - **Key decisions:** cards were scaled up about 22% in both directions, keeping their tall portrait shape.
 - **Files changed:** `src/components/HeroCarousel/HeroCarousel.module.css`, `IMPLEMENTATION.md`
 - **Known gaps:** the team should compare the card size with the original. Checked at 1440×900 only, not yet at tablet or phone widths.
+
+### 30. Carousel viewed from above (2.5D)
+- **Date:** 2026-12-04
+- **What was built:** The home page's 3D ring now looks **2.5D, as if we're watching it from above**. The back cards sit higher on screen, the front card lower, and the glowing lavender ring on the floor wraps around the bases of the cards like an ellipse.
+- **How it was implemented:**
+  - **Tilt:** the ring's tilt went from a fixed `rotateX(-6deg)` to `rotateX(calc(var(--ring-tilt-angle) * -1))` with a new `--ring-tilt-angle: 24deg` variable in `HeroCarousel.module.css`. A negative `rotateX` tips the top of the ring towards the viewer, which is the same as raising the camera and looking down. A bigger angle means looking from higher up.
+  - **Floor ring geometry:** a circle seen from above is an ellipse, with height = width × sin(tilt). `.floorRing` now computes its size with CSS `sin()` and its position with `cos()` from the same variable: width = 2.2 × radius, height = width × `sin(tilt)`, centred at the cards' bottom edge (`50% + card-height / 2 × cos(tilt)`). Changing `--ring-tilt-angle` keeps the floor ring and the cards in step.
+  - **Hero height:** `min-height` went from 720px to **800px**, because the tilt makes the front card extend lower. The first try (28° tilt, 720px) clipped the front card at the bottom, so it went down to 24°.
+  - **Smaller screens:** while checking, the enlarged ring from entry 29 turned out too wide for phones. At ≤768px the cards are now 150×260px with a 185px radius, and at ≤480px they're 105×185px with a 120px radius, so the whole ring (diameter = 2 × radius + card width) fits inside the screen. The card labels are slightly smaller there (`--card-label-size`), so "Smartphones" fits inside its card.
+- **Key decisions:** 24° was picked as a clear "from above" view that still keeps the front card readable. It's a single value to tune, and the floor ring follows it automatically.
+- **Files changed:** `src/components/HeroCarousel/HeroCarousel.module.css`, `IMPLEMENTATION.md`
+- **Known gaps:** checked with headless-Chrome screenshots at 1440×900 and 500×900. Headless Chrome can't go narrower than about 500px, so the ≤480px sizes were calculated but not seen. The team should compare the tilt angle with the original.

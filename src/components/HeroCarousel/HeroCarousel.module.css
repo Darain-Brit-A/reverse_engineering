@@ -5,6 +5,8 @@
   --card-height: 440px;
   /* Distance from the ring's centre to each card: wide enough that 6 cards don't overlap. */
   --ring-radius: 340px;
+  /* How far the ring is tipped towards us: more = looking down from higher above. */
+  --ring-tilt-angle: 24deg;
   --text-line: 4.5rem;
 
   position: relative;
@@ -13,7 +15,7 @@
   align-items: center;
   gap: var(--space-6);
   height: 50vh;
-  min-height: 720px;
+  min-height: 800px;
   max-width: var(--content-max-width);
   margin: 0 auto;
   padding: 0 var(--space-6);
@@ -111,14 +113,17 @@
   perspective: 1800px;
 }
 
-/* Glowing lavender ellipse on the "floor" below the floating ring. */
+/*
+ * Glowing lavender ellipse on the "floor" under the cards. Seen from above, a circle looks like an
+ * ellipse whose height is its width x sin(tilt), centred at the cards' bottom edge.
+ */
 .floorRing {
   position: absolute;
   left: 50%;
-  bottom: 6%;
-  width: calc(var(--ring-radius) * 2.1);
-  height: calc(var(--ring-radius) * 0.45);
-  transform: translateX(-50%);
+  top: calc(50% + var(--card-height) / 2 * cos(var(--ring-tilt-angle)));
+  width: calc(var(--ring-radius) * 2.2);
+  height: calc(var(--ring-radius) * 2.2 * sin(var(--ring-tilt-angle)));
+  transform: translate(-50%, -50%);
   border: 2px solid var(--color-lavender);
   border-radius: 50%;
   box-shadow:
@@ -148,8 +153,8 @@
   width: var(--card-width);
   height: var(--card-height);
   transform-style: preserve-3d;
-  /* Slight downward tilt so it reads as a ring, then spin to the active card. */
-  transform: rotateX(-6deg) rotateY(var(--ring-rotation));
+  /* Tilted towards the viewer so we look down on the ring from above (2.5D), then spin to the active card. */
+  transform: rotateX(calc(var(--ring-tilt-angle) * -1)) rotateY(var(--ring-rotation));
   transition: transform var(--transition-carousel);
 }
 
@@ -187,7 +192,7 @@
 
 .cardLabel {
   position: relative;
-  font-size: var(--font-size-lg);
+  font-size: var(--card-label-size, var(--font-size-lg));
   font-weight: 700;
   letter-spacing: -0.01em;
 }
@@ -204,7 +209,12 @@
 
 @media (max-width: 768px) {
   .hero {
+    /* Ring diameter (2 x radius + card width) stays under ~520px so it fits phone widths. */
+    --card-width: 150px;
+    --card-height: 260px;
+    --ring-radius: 185px;
     --text-line: 3rem;
+    --card-label-size: 1.0625rem;
     grid-template-columns: minmax(0, 1fr);
     grid-template-rows: auto 1fr;
     gap: var(--space-4);
@@ -220,9 +230,9 @@
 
 @media (max-width: 480px) {
   .hero {
-    --card-width: 140px;
-    --card-height: 245px;
-    --ring-radius: 180px;
+    --card-width: 105px;
+    --card-height: 185px;
+    --ring-radius: 120px;
   }
 
   .stage {
