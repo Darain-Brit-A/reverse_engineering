@@ -1,10 +1,10 @@
 /* Hero on the black space background: texts (left), floating 3D ring (right). */
 .hero {
   /* Tall "long" portrait cards. */
-  --card-width: 210px;
-  --card-height: 360px;
+  --card-width: 260px;
+  --card-height: 440px;
   /* Distance from the ring's centre to each card: wide enough that 6 cards don't overlap. */
-  --ring-radius: 280px;
+  --ring-radius: 340px;
   --text-line: 4.5rem;
 
   position: relative;
@@ -13,7 +13,7 @@
   align-items: center;
   gap: var(--space-6);
   height: 50vh;
-  min-height: 600px;
+  min-height: 720px;
   max-width: var(--content-max-width);
   margin: 0 auto;
   padding: 0 var(--space-6);
@@ -195,9 +195,9 @@
 
 @media (max-width: 900px) {
   .hero {
-    --card-width: 160px;
-    --card-height: 280px;
-    --ring-radius: 210px;
+    --card-width: 190px;
+    --card-height: 330px;
+    --ring-radius: 250px;
   }
 }
 
@@ -213,19 +213,19 @@
   }
 
   .stage {
-    height: 400px;
+    height: 480px;
   }
 }
 
 @media (max-width: 480px) {
   .hero {
-    --card-width: 120px;
-    --card-height: 210px;
-    --ring-radius: 155px;
+    --card-width: 140px;
+    --card-height: 245px;
+    --ring-radius: 180px;
   }
 
   .stage {
-    height: 320px;
+    height: 370px;
   }
 }
 

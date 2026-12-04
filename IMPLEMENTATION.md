@@ -568,3 +568,15 @@ npm run build    # production build into dist/
 - **Key decisions:** "buying things" was read as product cards: the home carousel's product images and the PC Builder's product options. Offer cards and nav links keep the normal hover style. The attribute approach means any future product card only needs `data-cursor="view"`.
 - **Files changed:** `src/components/BubbleCursor/BubbleCursor.jsx`, `src/components/BubbleCursor/BubbleCursor.module.css`, `src/components/HeroCarousel/HeroCarousel.jsx`, `src/components/PcBuilder/ProductCard.jsx`, `src/index.css`, `IMPLEMENTATION.md`
 - **Known gaps:** the team should confirm which items count as "buying things" on the original, and compare the bubble size and label style. Not checked visually, only with a clean production build.
+
+### 29. Bigger 3D carousel cards
+- **Date:** 2026-12-04
+- **What was built:** The home page's floating 3D carousel images are **bigger**.
+- **How it was implemented:** only the size variables in `HeroCarousel.module.css` changed:
+  - Desktop: cards went from 210×360 to **260×440px**, and the ring radius from 280 to **340px**, so the six cards still sit around the circle without overlapping. The hero's minimum height went from 600 to **720px** to fit the taller cards, the float, and the floor ring.
+  - Tablet (≤900px): 190×330px cards, 250px radius. Phone stage (≤768px): 480px tall.
+  - Small phones (≤480px): 140×245px cards, 180px radius, 370px stage.
+  - The lavender floor ring is sized from `--ring-radius`, so it grew automatically.
+- **Key decisions:** cards were scaled up about 22% in both directions, keeping their tall portrait shape.
+- **Files changed:** `src/components/HeroCarousel/HeroCarousel.module.css`, `IMPLEMENTATION.md`
+- **Known gaps:** the team should compare the card size with the original. Not checked visually, only with a clean production build.
