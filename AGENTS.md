@@ -11,6 +11,10 @@ This is a hackathon project. The goal is to **recreate an existing website by lo
 - **React** is the framework for this project. Build the site as React components.
 - Anything beyond React itself (build tool, JavaScript or TypeScript, styling approach, routing, animation libraries) is a **major choice**. Ask the team before deciding (see Rule 3). Once a choice is made, record it in the **Overview** of `IMPLEMENTATION.md` and stick to it.
 
+## Brand colours
+
+- **Lavender is `#5a70f0`.** Whenever the team says "lavender" (or "lavender blue"), use this colour, through the `--color-lavender` CSS variable in `src/index.css`. Don't hard-code another lavender shade. Use `--color-lavender-light` for pale lavender backgrounds.
+
 ---
 
 ## Rule 1: Document how everything was implemented (mandatory)

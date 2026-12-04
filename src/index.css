@@ -10,11 +10,11 @@
   --color-page-text: #1d1d1f;
   --color-page-muted: #6e6e73;
   --color-accent: #0a84ff;
-  --color-lavender: #6d7fea;
+  /* Default lavender for the whole site (see AGENTS.md). */
+  --color-lavender: #5a70f0;
+  --color-lavender-light: #eef1fe;
 
   /* Offers */
-  --color-lavender: #c4bff7;
-  --color-lavender-light: #f1effd;
   --color-code-bg: #e5e5ea;
   --color-glass: rgb(255 255 255 / 0.55);
   --color-glass-border: rgb(255 255 255 / 0.9);

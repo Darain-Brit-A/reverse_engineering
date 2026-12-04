@@ -170,3 +170,15 @@ npm run build    # production build into dist/
 - **Key decisions:** merged instead of rebasing, so shared history isn't rewritten (Rule 2). Entry 6 was renumbered from 2 because both branches had used number 2.
 - **Files changed:** `src/components/Navbar/Navbar.jsx`, `src/App.jsx`, `IMPLEMENTATION.md`
 - **Known gaps:** the black logo box was designed for the old black navbar. On the new white navbar the team should check that it still looks right on `/offers`.
+
+### 8. Default lavender is now #5a70f0
+- **Date:** 2026-12-04
+- **What was built:** Every lavender on the site now uses **`#5a70f0`**: the logo box hover fill, the "Special Offer" badge text and icon, and the Copy Code button. This replaces `#6d7fea` (entries 3–5) and `#c4bff7` (entry 6).
+- **How it was implemented:**
+  - In `src/index.css`, the two `--color-lavender` definitions (one from each branch) became a single token: `--color-lavender: #5a70f0`. All components already used the variable, so nothing else needed recolouring.
+  - `--color-lavender-light` (the badge background) changed from `#f1effd` to `#eef1fe`, a pale tint of the new blue-lavender.
+  - The Copy Code button text and icons changed from dark to white, because dark text is hard to read on the deeper `#5a70f0`.
+  - Added a **Brand colours** section to `AGENTS.md` saying that "lavender" always means `#5a70f0`, through the `--color-lavender` variable.
+- **Key decisions:** the team asked for this colour as the site-wide default. The white button text and the new light tint are my own choices to keep things readable and in the same hue.
+- **Files changed:** `src/index.css`, `src/components/OfferCard/OfferCard.module.css`, `AGENTS.md`, `IMPLEMENTATION.md`
+- **Known gaps:** the team should compare the badge tint and the button text colour with the original. The badge text contrast is about 4.5:1 on its tint, just around WCAG AA for small bold text.
