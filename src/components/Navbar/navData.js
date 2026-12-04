@@ -1,3 +1,6 @@
+// Shop categories, in carousel order. The Shop dropdown takes each one's colour, description,
+// photo and catalogue link from the matching home carousel slide; `icon` picks its outline icon.
+// `href` is used by the department boxes on the home page.
 export const SHOP_CATEGORIES = [
   { label: 'Smartphones', href: '#smartphones', icon: 'smartphone' },
   { label: 'Laptops', href: '#laptops', icon: 'laptop' },

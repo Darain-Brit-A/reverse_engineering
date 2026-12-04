@@ -1419,3 +1419,44 @@ npm run build    # production build into dist/
 - **Key decisions:** merged instead of rebasing, so shared history isn't rewritten (Rule 2).
 - **Files changed:** `IMPLEMENTATION.md`
 - **Known gaps:** none known. The "white navbar on hover" from the teammate and the signed-in pill (a black pill on the white navbar) should be looked at together.
+
+### 67. Shop dropdown redesign: coloured category icons, descriptions, photo with "Browse collection"
+- **Date:** 2026-12-04
+- **What was built:** A new look for the navbar's Shop dropdown:
+  - a white box with a grey **"CATEGORIES"** title at the top left
+  - six rows, one per category. Each row has a soft grey square holding the category's icon, outlined in its colour:
+    - Smartphones: lavender phone
+    - Laptops: blue laptop
+    - Headphones: orange headphones
+    - Smartwatches: green watch
+    - Tablets: pink tablet
+    - Accessories: cyan charger
+  - next to the square, the name in bold black, with the category's grey line from the home carousel underneath
+  - hovering a row turns it grey, and the photo on the right switches to that category's carousel photo
+  - at the bottom right of the photo: "01 / 06" to "06 / 06" in grey, the category name in bold white, and "Browse collection" with a north-east arrow in smaller text
+  - clicking a row or the photo opens the **Explore Catalogue (New in) page with that category filtered**, e.g. `/new-in?category=Laptops`, and closes the dropdown
+- **How it was implemented:**
+  - **Data:** `ShopMenu` matches each `SHOP_CATEGORIES` entry to its carousel slide (`SLIDES` in `carouselData.js`), so the colour, description, photo, and link (`shopHref`) all come from one place. The department boxes still use `SHOP_CATEGORIES`' `href`, unchanged.
+  - **Rows:** router `<Link>`s now, instead of `#` placeholder links. The icon colour comes from a `--category-color` variable on each row; the existing outline icons inherit it through `currentColor` (the Accessories icon is already a charger plug). While a row is grey, its icon square goes a shade darker so it stays visible.
+  - **White box:** the desktop panel sets the navbar colour variables to the light set, so it is white with dark text even on the black home navbar. It's 380px of list next to a 300px-wide photo, with a 20px radius and a soft shadow.
+  - **Photo:** a `<Link>` with the image filling it (`object-fit: cover`) and a dark gradient at the bottom so the white text stays readable. The caption is right-aligned at the bottom right. The photo zooms in slightly on hover and fades in each time the category changes. It repeats the row's link, so it's hidden from screen readers and the tab order.
+  - **Icon:** added `ArrowUpRightIcon` (north-east arrow) to `Icons.jsx`.
+  - **Mobile:** the hamburger accordion gets the same coloured icons, descriptions, and catalogue links, without the photo.
+- **Key decisions:**
+  - Team answers (Rule 3):
+    - **Photo side:** the photo goes on the right, with the title and list on the left.
+    - **Category destination:** the categories and the photo open the existing Explore Catalogue (New in) page filtered; there is no separate Shop page.
+    - **"Shop" in the navbar:** clicking it only opens the dropdown, as before.
+  - Assumptions:
+    - "Bordered in purple" was read as the icon being drawn in the category colour (outline icons), inside a soft grey square.
+    - The dropdown is plain white for now. The team will add the shared page background later.
+- **Files changed:** `src/components/Navbar/ShopMenu.jsx`, `src/components/Navbar/Navbar.module.css`, `src/components/Navbar/navData.js`, `src/components/Icons/Icons.jsx`, `IMPLEMENTATION.md`
+- **Known gaps:**
+  - The neon-green smartwatch icon is faint on the light grey square.
+  - The catalogue only has smartphones and one pair of headphones so far, so most categories show few or no products.
+  - Checked in headless Chrome at 1440×900 on the home page and the Offers page:
+    - the white box, the icon colours, and the descriptions
+    - hovering Laptops showing "02 / 06 | Laptops | Browse collection"
+    - a photo click opening `/new-in?category=Laptops` and closing the dropdown
+    - no console errors
+  - Not compared with the original yet.

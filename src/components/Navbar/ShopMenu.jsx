@@ -1,7 +1,9 @@
 import { useEffect, useId, useRef, useState } from 'react';
-import { SLIDES } from '../HeroCarousel/carouselData';
+import { Link } from 'react-router-dom';
+import { SLIDES, shopHref } from '../HeroCarousel/carouselData';
 import {
   AccessoriesIcon,
+  ArrowUpRightIcon,
   ChevronDownIcon,
   HeadphonesIcon,
   LaptopIcon,
@@ -21,12 +23,14 @@ const CATEGORY_ICONS = {
   accessories: AccessoriesIcon,
 };
 
-// The preview reuses the same image (or placeholder gradient) as the home carousel's matching card.
+// Colour, description, photo and link all come from the matching home carousel slide.
 const slideFor = (label) => SLIDES.find((slide) => slide.label === label);
 
 /**
- * "Shop" item with a categories dropdown: a "Categories" heading, each category with its
- * icon in a rounded box, and (desktop) a preview image of the hovered category.
+ * "Shop" item with a white categories dropdown: a grey "CATEGORIES" heading, then each category
+ * with its icon (outlined in the category colour) in a soft grey box, its name in bold and its
+ * carousel description in grey. On desktop the hovered category's photo shows on the right.
+ * Every category (and the photo) opens the catalogue filtered to that category.
  * - desktop: opens on hover, and also on click / keyboard.
  * - mobile: an accordion inside the hamburger panel, opened by tapping.
  */
@@ -60,6 +64,12 @@ export default function ShopMenu({ variant = 'desktop', onNavigate }) {
       document.removeEventListener('keydown', handleKeyDown);
     };
   }, [open]);
+
+  // After choosing a category: close the dropdown (and the mobile panel).
+  function close() {
+    setOpen(false);
+    onNavigate?.();
+  }
 
   function handleClick() {
     // A click right after hovering should keep the menu open, not toggle it shut.
@@ -108,24 +118,26 @@ export default function ShopMenu({ variant = 'desktop', onNavigate }) {
           <ul>
             {SHOP_CATEGORIES.map((category) => {
               const CategoryIcon = CATEGORY_ICONS[category.icon];
+              const slide = slideFor(category.label);
               return (
                 <li key={category.label}>
-                  <a
-                    href={category.href}
+                  <Link
+                    to={shopHref(slide)}
                     className={styles.menuLink}
+                    style={{ '--category-color': slide.color }}
                     data-previewed={isDesktop && preview === category.label}
                     onMouseEnter={() => setPreview(category.label)}
                     onFocus={() => setPreview(category.label)}
-                    onClick={() => {
-                      setOpen(false);
-                      onNavigate?.();
-                    }}
+                    onClick={close}
                   >
                     <span className={styles.menuIconBox}>
                       <CategoryIcon />
                     </span>
-                    {category.label}
-                  </a>
+                    <span className={styles.menuText}>
+                      <span className={styles.menuName}>{category.label}</span>
+                      <span className={styles.menuDescription}>{slide.description}</span>
+                    </span>
+                  </Link>
                 </li>
               );
             })}
@@ -133,26 +145,33 @@ export default function ShopMenu({ variant = 'desktop', onNavigate }) {
         </div>
 
         {/* `key` remounts the preview on every hover change, which replays its fade-in. */}
-        {isDesktop && <CategoryPreview key={preview} slide={slideFor(preview)} />}
+        {isDesktop && <CategoryPreview key={preview} label={preview} onClick={close} />}
       </div>
     </li>
   );
 }
 
-// Large card on the right of the dropdown showing the hovered category's image.
-function CategoryPreview({ slide }) {
+const pad = (n) => String(n).padStart(2, '0');
+
+// Large photo on the right of the dropdown for the hovered category. Clicking it opens the
+// catalogue filtered to that category. It repeats the list link, so it's kept out of the tab order.
+function CategoryPreview({ label, onClick }) {
+  const index = SLIDES.findIndex((slide) => slide.label === label);
+  const slide = SLIDES[index];
   if (!slide) return null;
   return (
-    <div
-      className={styles.menuPreview}
-      style={{ '--card-from': slide.gradient[0], '--card-to': slide.gradient[1] }}
-      aria-hidden="true"
-    >
-      {slide.image ? (
-        <img src={slide.image} alt="" className={styles.menuPreviewImage} />
-      ) : (
-        <span className={styles.menuPreviewLabel}>{slide.label}</span>
-      )}
-    </div>
+    <Link to={shopHref(slide)} className={styles.menuPreview} tabIndex={-1} aria-hidden="true" onClick={onClick}>
+      <img src={slide.image} alt="" className={styles.menuPreviewImage} />
+      <span className={styles.menuPreviewText}>
+        <span className={styles.menuPreviewIndex}>
+          {pad(index + 1)} / {pad(SLIDES.length)}
+        </span>
+        <span className={styles.menuPreviewName}>{slide.label}</span>
+        <span className={styles.menuPreviewBrowse}>
+          Browse collection
+          <ArrowUpRightIcon size={14} />
+        </span>
+      </span>
+    </Link>
   );
 }

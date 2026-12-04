@@ -190,6 +190,15 @@ export function ArrowRightIcon(props) {
   );
 }
 
+// Arrow pointing up and to the right (north-east).
+export function ArrowUpRightIcon(props) {
+  return (
+    <Icon size={16} strokeWidth="2.2" {...props}>
+      <path d="M7 17 17 7M8.5 7H17v8.5" />
+    </Icon>
+  );
+}
+
 export function InstagramIcon(props) {
   return (
     <Icon size={18} {...props}>

@@ -167,18 +167,28 @@
   transform: rotate(180deg);
 }
 
-/* Desktop: floating panel under the navbar: category list (left) + preview image (right). */
+/*
+ * Desktop: white floating panel under the navbar: category list (left) + photo (right).
+ * It always uses the light navbar colours, even on the black home navbar.
+ */
 .shopDesktop .menu {
+  --color-nav-bg: var(--color-nav-light-bg);
+  --color-nav-text: var(--color-nav-light-text);
+  --color-nav-muted: var(--color-nav-light-muted);
+  --color-nav-surface: var(--color-nav-light-surface);
+  --color-nav-border: var(--color-nav-light-border);
+
   position: absolute;
   top: 100%;
   left: calc(-1 * var(--space-4));
   display: flex;
-  gap: var(--space-3);
-  padding: var(--space-3);
-  background: var(--color-nav-surface);
+  gap: var(--space-4);
+  width: max-content;
+  padding: var(--space-4);
+  background: var(--color-white);
   border: 1px solid var(--color-nav-border);
-  border-radius: var(--radius-sm);
-  box-shadow: 0 12px 32px rgb(0 0 0 / 0.12);
+  border-radius: var(--radius-lg);
+  box-shadow: 0 18px 48px rgb(0 0 0 / 0.14);
   opacity: 0;
   visibility: hidden;
   transform: translateY(-4px);
@@ -195,16 +205,16 @@
 }
 
 .menuList {
-  min-width: 220px;
+  width: 380px;
 }
 
 .menuHeading {
   margin: 0;
-  padding: var(--space-1) var(--space-2) var(--space-2);
+  padding: var(--space-1) var(--space-2) var(--space-3);
   color: var(--color-nav-muted);
   font-size: var(--font-size-xs);
   font-weight: 600;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
 }
 
@@ -213,58 +223,80 @@
   align-items: center;
   gap: var(--space-3);
   padding: var(--space-2);
-  border-radius: var(--radius-sm);
-  font-size: var(--font-size-md);
+  border-radius: var(--radius-md);
   color: var(--color-nav-text);
   transition: background var(--transition-fast);
 }
 
+/* The hovered (previewed) category turns grey. */
 .menuLink:hover,
 .menuLink:focus-visible,
 .menuLink[data-previewed='true'] {
-  background: var(--color-nav-border);
+  background: var(--color-nav-surface);
 }
 
-/* Rounded box holding the category's icon. */
+/* Soft grey square holding the category's icon, outlined in the category colour. */
 .menuIconBox {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  width: 36px;
-  height: 36px;
-  border: 1px solid var(--color-nav-border);
-  border-radius: 10px;
-  background: var(--color-nav-bg);
-  color: var(--color-nav-text);
-  transition:
-    background var(--transition-fast),
-    border-color var(--transition-fast),
-    color var(--transition-fast);
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-md);
+  background: var(--color-nav-surface);
+  color: var(--category-color);
+  transition: background var(--transition-fast);
 }
 
+/* While the row itself is grey, the square goes a shade darker so it stays visible. */
 .menuLink:hover .menuIconBox,
 .menuLink:focus-visible .menuIconBox,
 .menuLink[data-previewed='true'] .menuIconBox {
-  background: var(--color-lavender);
-  border-color: var(--color-lavender);
-  color: var(--color-white);
+  background: var(--color-nav-border);
 }
 
-/* Preview: the same image / placeholder as the home carousel card for that category. */
+.menuText {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.menuName {
+  font-size: var(--font-size-md);
+  font-weight: 700;
+}
+
+.menuDescription {
+  font-size: var(--font-size-sm);
+  line-height: 1.35;
+  color: var(--color-nav-muted);
+}
+
+/* Photo of the hovered category, with its number, name and "Browse collection" at the bottom right. */
 .menuPreview {
   position: relative;
   display: flex;
   align-items: flex-end;
-  width: 220px;
-  padding: var(--space-4);
+  justify-content: flex-end;
+  width: 300px;
+  padding: var(--space-5);
   overflow: hidden;
-  background: linear-gradient(150deg, var(--card-from), var(--card-to));
-  border: 2px solid var(--color-lavender);
+  background: var(--color-black);
   border-radius: var(--radius-md);
   color: var(--color-white);
   /* Fades in each time a different category is hovered. */
   animation: previewFadeIn var(--transition-fade) both;
+}
+
+/* Dark shade at the bottom so the white text stays readable on light photos. */
+.menuPreview::after {
+  content: '';
+  position: absolute;
+  inset: 40% 0 0;
+  background: linear-gradient(transparent, rgb(0 0 0 / 0.75));
+  pointer-events: none;
 }
 
 @keyframes previewFadeIn {
@@ -288,12 +320,42 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
+  transition: transform 600ms ease;
 }
 
-.menuPreviewLabel {
+.menuPreview:hover .menuPreviewImage {
+  transform: scale(1.04);
+}
+
+.menuPreviewText {
   position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: var(--space-1);
+  text-align: right;
+}
+
+.menuPreviewIndex {
+  font-size: var(--font-size-xs);
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  color: rgb(255 255 255 / 0.6);
+}
+
+.menuPreviewName {
   font-size: var(--font-size-lg);
   font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.menuPreviewBrowse {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  font-size: var(--font-size-sm);
+  color: rgb(255 255 255 / 0.85);
 }
 
 /* Mobile: accordion inside the hamburger panel. */
