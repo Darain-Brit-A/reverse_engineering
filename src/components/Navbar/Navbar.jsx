@@ -1,6 +1,8 @@
 import { useEffect, useState } from 'react';
+import { Link } from 'react-router-dom';
 import { CartIcon, CloseIcon, HeartIcon, MenuIcon } from '../Icons/Icons';
 import { NAV_LINKS } from './navData';
+import NavItemLink from './NavItemLink';
 import SearchBar from './SearchBar';
 import ShopMenu from './ShopMenu';
 import styles from './Navbar.module.css';
@@ -35,17 +37,15 @@ export default function Navbar() {
   return (
     <header className={styles.header}>
       <nav className={styles.nav} aria-label="Main">
-        <a href="/" className={styles.logo}>
+        <Link to="/" className={styles.logo}>
           Nexora
-        </a>
+        </Link>
 
         <ul className={styles.links}>
           <ShopMenu />
           {NAV_LINKS.map((link) => (
             <li key={link.label}>
-              <a href={link.href} className={styles.link}>
-                {link.label}
-              </a>
+              <NavItemLink link={link} className={styles.link} />
             </li>
           ))}
         </ul>
@@ -86,9 +86,7 @@ export default function Navbar() {
           <ShopMenu variant="mobile" onNavigate={closeMobile} />
           {NAV_LINKS.map((link) => (
             <li key={link.label}>
-              <a href={link.href} className={styles.mobileLink} onClick={closeMobile}>
-                {link.label}
-              </a>
+              <NavItemLink link={link} className={styles.mobileLink} onClick={closeMobile} />
             </li>
           ))}
           <li>
