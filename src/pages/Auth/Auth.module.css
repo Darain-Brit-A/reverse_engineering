@@ -111,3 +111,166 @@
     padding: var(--space-6);
   }
 }
+
+/* ---------- "Forgot password?" link and popup ---------- */
+
+.forgot {
+  align-self: flex-end;
+  padding: 0;
+  background: none;
+  border: 0;
+  color: var(--color-lavender);
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.forgot:hover {
+  text-decoration: underline;
+}
+
+/* Dark area behind the popup. It stays below the custom cursor (z-index 9999). */
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 500;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-4);
+  background: rgb(0 0 0 / 0.5);
+  animation: overlay-in var(--transition-fast) both;
+}
+
+.dialog {
+  position: relative;
+  width: 100%;
+  max-width: 440px;
+  padding: var(--space-8);
+  background: var(--color-light-bg);
+  border-radius: var(--radius-xl);
+  box-shadow: 0 24px 64px rgb(0 0 0 / 0.3);
+  color: var(--color-light-text);
+  animation: dialog-in var(--transition-slide) both;
+}
+
+.dialogClose {
+  position: absolute;
+  top: var(--space-4);
+  right: var(--space-4);
+  display: inline-flex;
+  padding: var(--space-1);
+  background: none;
+  border: 0;
+  border-radius: 50%;
+  color: var(--color-light-muted);
+  cursor: pointer;
+}
+
+.dialogClose:hover {
+  color: var(--color-light-text);
+}
+
+.dialogTitle {
+  margin: 0;
+  font-size: var(--font-size-lg);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.dialogText {
+  margin: var(--space-2) 0 var(--space-5);
+  color: var(--color-light-muted);
+  font-size: var(--font-size-md);
+  line-height: 1.5;
+}
+
+/* Green once the code is sent. */
+.submit:disabled {
+  cursor: default;
+}
+
+.submitSent {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  background: var(--color-success);
+  opacity: 1;
+}
+
+.dialogNote {
+  min-height: 1.4em;
+  margin: var(--space-4) 0 0;
+  color: var(--color-light-muted);
+  font-size: var(--font-size-sm);
+  text-align: center;
+}
+
+/*
+ * Closing: the popup slides down and fades while the dark area fades out.
+ * 350ms must match SLIDE_MS in ForgotPasswordDialog.jsx. (An explicit time is used here because
+ * --transition-slide already contains an easing, so adding "ease-in" after it would be invalid.)
+ */
+.dialog.dialogClosing {
+  animation: dialog-out 350ms ease-in forwards;
+}
+
+.overlay.overlayClosing {
+  animation: overlay-out 350ms ease-in forwards;
+}
+
+@keyframes dialog-in {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes dialog-out {
+  from {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(160px);
+  }
+}
+
+@keyframes overlay-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes overlay-out {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+@media (max-width: 480px) {
+  .dialog {
+    padding: var(--space-6);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .overlay,
+  .dialog,
+  .dialog.dialogClosing,
+  .overlay.overlayClosing {
+    animation: none;
+  }
+}
