@@ -16,15 +16,15 @@
 
 /* Hero on the black space background: info panel (left), big 3D wheel (centre-right). */
 .hero {
-  --card-width: 260px;
-  --card-height: 370px;
+  --card-width: 320px;
+  --card-height: 450px;
   /* Distance from the wheel's centre to each slide. */
-  --ring-radius: 380px;
+  --ring-radius: 440px;
   /* How far the wheel is tipped towards us (we look down on it from slightly above). */
-  --ring-tilt: 14deg;
-  /* Where the wheel's centre sits in the hero. */
-  --wheel-x: 60%;
-  --wheel-y: 40%;
+  --ring-tilt: 11deg;
+  /* Where the wheel's centre sits in the hero (high enough to leave room for the bottom bar). */
+  --wheel-x: 57%;
+  --wheel-y: 31%;
 
   position: relative;
   height: calc(100vh - var(--nav-height));
@@ -126,10 +126,11 @@
 /* The big ring the slides stand on. It's the drag handle. */
 .floorRing {
   position: absolute;
-  left: calc(var(--ring-radius) * -1.2);
-  top: calc(var(--ring-radius) * -1.2);
-  width: calc(var(--ring-radius) * 2.4);
-  height: calc(var(--ring-radius) * 2.4);
+  /* Wider than the circle of slides, so its front edge sits clearly in front of them to grab. */
+  left: calc(var(--ring-radius) * -1.32);
+  top: calc(var(--ring-radius) * -1.32);
+  width: calc(var(--ring-radius) * 2.64);
+  height: calc(var(--ring-radius) * 2.64);
   border: 3px solid var(--active-color);
   border-radius: 50%;
   box-shadow:
@@ -162,7 +163,7 @@
   text-transform: uppercase;
   white-space: nowrap;
   color: var(--color-nav-dark-muted);
-  transform: translate(-50%, calc(var(--card-height) / 2 + 28px)) translateZ(calc(var(--ring-radius) * 1.32));
+  transform: translate(-50%, calc(var(--card-height) / 2 + 28px)) translateZ(calc(var(--ring-radius) * 1.42));
   pointer-events: none;
 }
 
@@ -210,9 +211,12 @@
   border-radius: var(--radius-lg);
   color: var(--color-white);
   cursor: pointer;
-  /* Place each slide around the circle, then turn it back to face the viewer. */
+  /*
+   * Place each slide around the circle, turn it back to face the viewer, then undo the
+   * wheel's tip so the slide stands upright instead of leaning back with the ring.
+   */
   transform: rotateY(var(--card-angle)) translateZ(var(--ring-radius))
-    rotateY(calc((var(--card-angle) + var(--ring-rotation)) * -1));
+    rotateY(calc((var(--card-angle) + var(--ring-rotation)) * -1)) rotateX(var(--ring-tilt));
   opacity: 0.45;
   transition:
     opacity 700ms ease,
@@ -222,6 +226,11 @@
 .card[data-active='true'] {
   opacity: 1;
   box-shadow: 0 0 48px color-mix(in srgb, var(--slide-color) 55%, transparent);
+}
+
+/* The two slides at the back are dimmer, so they read as behind the side slides. */
+.card[data-far='true'] {
+  opacity: 0.22;
 }
 
 /* The slide directly opposite the active one is hidden. */
@@ -364,13 +373,124 @@
   color: var(--color-white);
 }
 
+/* ---------- Bottom bar: category nav + scroll cue ---------- */
+
+.bottomBar {
+  position: absolute;
+  right: 0;
+  bottom: var(--space-6);
+  left: 0;
+  z-index: 2;
+  display: flex;
+  align-items: flex-end;
+  gap: var(--space-8);
+  max-width: var(--content-max-width);
+  margin: 0 auto;
+  padding: 0 var(--space-6);
+  opacity: calc(1 - var(--scroll-p, 0) * 1.6);
+}
+
+.catNav {
+  flex: 1;
+  min-width: 0;
+}
+
+.catList {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: var(--space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Grey line on top, grey number and name; the active one lights up. */
+.catItem {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-2);
+  width: 100%;
+  padding: var(--space-3) 0 0;
+  background: none;
+  border: 0;
+  border-top: 2px solid rgb(255 255 255 / 0.16);
+  font-size: var(--font-size-sm);
+  text-align: left;
+  white-space: nowrap;
+  color: var(--color-nav-dark-muted);
+  cursor: pointer;
+  transition:
+    border-color 600ms ease,
+    color 600ms ease;
+}
+
+.catItem:hover {
+  color: var(--color-nav-dark-text);
+}
+
+.catNumber {
+  font-variant-numeric: tabular-nums;
+}
+
+.catItem[aria-current='true'] {
+  border-top-color: var(--slide-color);
+  font-weight: 700;
+  color: var(--color-white);
+}
+
+.scrollCue {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  flex-shrink: 0;
+  font-size: var(--font-size-xs);
+  font-weight: 600;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--color-nav-dark-muted);
+}
+
+/* Thin line track; the white thumb slides down it, then waits before the next pass. */
+.scrollTrack {
+  position: relative;
+  width: 2px;
+  height: 40px;
+  overflow: hidden;
+  background: rgb(255 255 255 / 0.16);
+  border-radius: var(--radius-pill);
+}
+
+.scrollThumb {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 40%;
+  background: var(--color-white);
+  border-radius: inherit;
+  transform: translateY(-100%);
+  animation: scrollThumb 3.2s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+}
+
+@keyframes scrollThumb {
+  0% {
+    transform: translateY(-100%);
+  }
+  45%,
+  100% {
+    transform: translateY(250%);
+  }
+}
+
 /* ---------- Smaller screens (the design targets laptops) ---------- */
 
 @media (max-width: 1100px) {
   .hero {
-    --card-width: 210px;
-    --card-height: 300px;
-    --ring-radius: 300px;
+    --card-width: 240px;
+    --card-height: 340px;
+    --ring-radius: 330px;
+  }
+
+  .catItem {
+    font-size: var(--font-size-xs);
   }
 }
 
@@ -387,6 +507,20 @@
 
   .wheelLayer {
     mask-image: none;
+  }
+
+  /* Six items don't fit in a phone-width row, so the bar scrolls sideways inside itself. */
+  .bottomBar {
+    gap: var(--space-4);
+    padding: 0 var(--space-4);
+  }
+
+  .catNav {
+    overflow-x: auto;
+  }
+
+  .catList {
+    grid-template-columns: repeat(6, max-content);
   }
 
   .panel {
@@ -406,7 +540,8 @@
     transition: none;
   }
 
-  .float {
+  .float,
+  .scrollThumb {
     animation: none;
   }
 }

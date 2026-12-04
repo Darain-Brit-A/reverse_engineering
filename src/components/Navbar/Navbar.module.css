@@ -5,7 +5,11 @@
   background: var(--color-nav-bg);
   color: var(--color-nav-text);
   border-bottom: 1px solid var(--color-nav-border);
-  transition: transform var(--transition-slide);
+  transition:
+    transform var(--transition-slide),
+    background-color var(--transition-slide),
+    color var(--transition-slide),
+    border-color var(--transition-slide);
 }
 
 /*
@@ -20,8 +24,17 @@
   --color-nav-border: var(--color-nav-dark-border);
 }
 
+/* Hovering the home navbar turns it white, like the navbar on the other pages. */
+.headerDark:hover {
+  --color-nav-bg: var(--color-nav-light-bg);
+  --color-nav-text: var(--color-nav-light-text);
+  --color-nav-muted: var(--color-nav-light-muted);
+  --color-nav-surface: var(--color-nav-light-surface);
+  --color-nav-border: var(--color-nav-light-border);
+}
+
 /* The black Sign in button would vanish on the black bar, so it flips to white with black text. */
-.headerDark .signIn {
+.headerDark:not(:hover) .signIn {
   background: var(--color-white);
   color: var(--color-black);
   border-color: var(--color-white);

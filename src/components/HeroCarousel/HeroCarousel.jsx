@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
 import CarouselWheel from './CarouselWheel';
+import HeroCategoryNav from './HeroCategoryNav';
 import HeroPanel from './HeroPanel';
+import ScrollCue from './ScrollCue';
 import { SLIDES } from './carouselData';
 import styles from './HeroCarousel.module.css';
 
@@ -117,6 +119,11 @@ export default function HeroCarousel() {
       </div>
 
       <HeroPanel slides={SLIDES} active={active} />
+
+      <div className={styles.bottomBar}>
+        <HeroCategoryNav slides={SLIDES} active={active} onSelect={goTo} />
+        <ScrollCue />
+      </div>
     </section>
   );
 }
