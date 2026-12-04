@@ -1475,3 +1475,21 @@ npm run build    # production build into dist/
 - **Files changed:** `src/components/LaunchBanner/LaunchBanner.jsx`, `src/components/LaunchBanner/LaunchBanner.module.css`, `src/components/SectionLabel/SectionLabel.jsx`, `src/components/SectionLabel/SectionLabel.module.css`, `IMPLEMENTATION.md`
 - **Known gaps:** the team should compare the box width and padding with the original.
 - **Checked in a real headless Chrome at 1440px:** the label reads "nexora launch special", is white (`rgb(255,255,255)`), and has a dash; the box is 1361px wide with 32px on each side (so it is centred and not full width), has a 28px radius, is lavender (`rgb(90,112,240)`) on a white band, and shows the headline and code; and there is no sideways overflow. A screenshot looks as intended. Phone width was not checked.
+
+### 70. The four columns under the launch box: the team's titles, with small paragraphs
+- **Date:** 2026-12-04
+- **What was built:** The four columns directly under the launch special box (entry 43) now have the team's titles, each with a small paragraph of about two lines under it. This replaces the sample titles (Free delivery, Genuine products, Secure payments, Real support):
+  1. **Sealed & genuine**: "Factory-sealed boxes with the full manufacturer warranty and a serial number you can check."
+  2. **Express by default**: "Orders ship within 24 hours, and express delivery is free over ₹5,000."
+  3. **7 day replacement**: "Not what you expected? Swap it within 7 days of delivery, with no fuss."
+  4. **Humans on call**: "Talk to a real person from 9am to 9pm, every day of the week."
+- **How it was implemented:**
+  - **Text:** `serviceColumnsData.js` has the four titles and paragraphs. The titles are written as the team typed them, with "&" in the first and capital first letters ("humans on call" is shown as "Humans on call").
+  - **Small paragraphs:** the paragraph style in `ServiceColumns.module.css` went from `--font-size-md` (15px) to `--font-size-sm` (13px), grey, under the bold 22px title. The sample paragraphs were written to fit about two lines in a column.
+  - The lines between the columns, the column heights, and the tablet and phone layouts are unchanged.
+- **Key decisions / assumptions:**
+  - **The paragraphs are samples**: the team gave only the four titles. They agree with what the team told us before (sealed boxes with the manufacturer warranty, shipping within 24 hours, free express over ₹5,000, 7-day replacement, and phone support from 9am to 9pm). The team should replace them with the real wording.
+  - "Below the nexora launch special" was read as the strip that is already there, under the launch box, now with the new text.
+- **Files changed:** `src/components/ServiceColumns/serviceColumnsData.js`, `src/components/ServiceColumns/ServiceColumns.module.css`, `IMPLEMENTATION.md`
+- **Known gaps:** the real paragraph wording. The team should compare the text sizes with the original.
+- **Checked in a real headless Chrome:** at 1440px wide, the four titles are 22px, each paragraph is 13px and sits under its title, and each comes to exactly 2 lines. At 900px wide (two columns), three come to 2 lines and the last to 1 line, with no overflow at either width. A screenshot looks as intended. Phone width was not checked.

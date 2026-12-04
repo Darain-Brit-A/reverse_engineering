@@ -46,10 +46,11 @@
   line-height: 1.2;
 }
 
+/* The small paragraph under each title: about two lines. */
 .text {
   margin: 0;
   color: var(--color-light-muted);
-  font-size: var(--font-size-md);
+  font-size: var(--font-size-sm);
   line-height: 1.6;
 }
 
