@@ -2,7 +2,16 @@
 
 This repository is part of a hackathon. The challenge is to **recreate an existing website just by looking at it**: rebuild its layout, styling, content, and behaviour from scratch, using only what we can see.
 
-**Tech stack:** React
+**Tech stack:** React + Vite (JavaScript), CSS Modules
+
+## Getting started
+
+```bash
+npm install
+npm run dev
+```
+
+See [`IMPLEMENTATION.md`](IMPLEMENTATION.md) for how the site is built.
 
 ## Using AI in this project
 

@@ -1,0 +1,279 @@
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: var(--color-nav-bg);
+  color: var(--color-nav-text);
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  gap: var(--space-6);
+  height: var(--nav-height);
+  max-width: var(--content-max-width);
+  margin: 0 auto;
+  padding: 0 var(--space-6);
+}
+
+.logo {
+  font-size: var(--font-size-logo);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+}
+
+/* ---------- Left links ---------- */
+
+.links {
+  display: flex;
+  align-items: stretch;
+  align-self: stretch;
+  gap: var(--space-5);
+}
+
+.links > li {
+  display: flex;
+  align-items: center;
+}
+
+.link,
+.shopButton {
+  font-size: var(--font-size-md);
+  color: var(--color-nav-text);
+  opacity: 0.85;
+  transition: opacity var(--transition-fast);
+  white-space: nowrap;
+}
+
+.link:hover,
+.shopButton:hover,
+.shopButton[aria-expanded='true'] {
+  opacity: 1;
+}
+
+/* ---------- Shop dropdown ---------- */
+
+.shop {
+  position: relative;
+}
+
+.shopButton {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding: 0;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+.chevron {
+  transition: transform var(--transition-fast);
+}
+
+.chevronOpen {
+  transform: rotate(180deg);
+}
+
+/* Desktop: floating panel under the navbar. */
+.shopDesktop .menu {
+  position: absolute;
+  top: 100%;
+  left: calc(-1 * var(--space-4));
+  min-width: 200px;
+  padding: var(--space-2);
+  background: var(--color-nav-surface);
+  border: 1px solid var(--color-nav-border);
+  border-radius: var(--radius-sm);
+  box-shadow: 0 12px 32px rgb(0 0 0 / 0.45);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-4px);
+  transition:
+    opacity var(--transition-fast),
+    transform var(--transition-fast),
+    visibility var(--transition-fast);
+}
+
+.shopDesktop .menuOpen {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.menuLink {
+  display: block;
+  padding: var(--space-2) var(--space-3);
+  border-radius: calc(var(--radius-sm) - 2px);
+  font-size: var(--font-size-md);
+  color: var(--color-nav-text);
+  transition: background var(--transition-fast);
+}
+
+.menuLink:hover,
+.menuLink:focus-visible {
+  background: var(--color-nav-border);
+}
+
+/* Mobile: accordion inside the hamburger panel. */
+.shopMobile {
+  display: block;
+}
+
+.shopMobile .shopButton {
+  width: 100%;
+  justify-content: space-between;
+  padding: var(--space-4) 0;
+  font-size: 1.0625rem;
+  opacity: 1;
+}
+
+.shopMobile .menu {
+  display: none;
+  padding: 0 0 var(--space-3) var(--space-3);
+}
+
+.shopMobile .menuOpen {
+  display: block;
+}
+
+/* ---------- Right actions ---------- */
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-5);
+  margin-left: auto;
+}
+
+.search {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.searchIcon {
+  position: absolute;
+  left: var(--space-3);
+  color: var(--color-nav-muted);
+  pointer-events: none;
+}
+
+.searchInput {
+  width: 240px;
+  height: 36px;
+  padding: 0 var(--space-4) 0 calc(var(--space-3) + 16px + var(--space-2));
+  background: var(--color-nav-surface);
+  border: 1px solid var(--color-nav-border);
+  border-radius: var(--radius-pill);
+  font-size: var(--font-size-sm);
+  color: var(--color-nav-text);
+  transition: border-color var(--transition-fast);
+}
+
+.searchInput::placeholder {
+  color: var(--color-nav-muted);
+}
+
+.searchInput:focus {
+  outline: none;
+  border-color: var(--color-accent);
+}
+
+.iconLink {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--font-size-md);
+  color: var(--color-nav-text);
+  opacity: 0.85;
+  transition: opacity var(--transition-fast);
+}
+
+.iconLink:hover {
+  opacity: 1;
+}
+
+.signIn {
+  padding: var(--space-2) var(--space-4);
+  border: 1px solid var(--color-nav-text);
+  border-radius: var(--radius-pill);
+  font-size: var(--font-size-sm);
+  font-weight: 500;
+  white-space: nowrap;
+  transition:
+    background var(--transition-fast),
+    color var(--transition-fast);
+}
+
+.signIn:hover {
+  background: var(--color-nav-text);
+  color: var(--color-nav-bg);
+}
+
+.menuToggle {
+  display: none;
+  padding: var(--space-1);
+  background: none;
+  border: 0;
+  color: var(--color-nav-text);
+  cursor: pointer;
+}
+
+/* ---------- Mobile panel ---------- */
+
+.mobilePanel {
+  display: none;
+}
+
+.mobileSearch .searchInput {
+  width: 100%;
+  height: 40px;
+  font-size: var(--font-size-md);
+}
+
+.mobileLinks > li {
+  border-bottom: 1px solid var(--color-nav-border);
+}
+
+.mobileLink {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-4) 0;
+  font-size: 1.0625rem;
+}
+
+/* ---------- Breakpoint: hamburger below 1025px ---------- */
+
+@media (max-width: 1024px) {
+  .nav {
+    padding: 0 var(--space-4);
+  }
+
+  .links,
+  .desktopOnly {
+    display: none;
+  }
+
+  .actions {
+    gap: var(--space-4);
+  }
+
+  .menuToggle {
+    display: inline-flex;
+  }
+
+  .mobilePanel:not([hidden]) {
+    display: block;
+    max-height: calc(100vh - var(--nav-height));
+    overflow-y: auto;
+    padding: var(--space-2) var(--space-4) var(--space-5);
+    border-top: 1px solid var(--color-nav-border);
+  }
+
+  .mobileSearch {
+    margin: var(--space-3) 0 var(--space-2);
+  }
+}
