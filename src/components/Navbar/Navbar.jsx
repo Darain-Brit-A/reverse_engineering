@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { useAuth } from '../../auth/AuthContext';
+import { useCart } from '../../cart/CartContext';
 import { CartIcon, CloseIcon, HeartIcon, MenuIcon, OrdersIcon, ProfileIcon, SignOutIcon } from '../Icons/Icons';
 import { NAV_LINKS } from './navData';
 import useInView from '../../hooks/useInView';
@@ -23,6 +24,7 @@ export default function Navbar({ isHome = true }) {
   const [mobileOpen, setMobileOpen] = useState(false);
   const closeMobile = () => setMobileOpen(false);
   const { user, signOut } = useAuth();
+  const { count: cartCount } = useCart();
   // Remember the page we are on, so signing in can send people back to it.
   const { pathname } = useLocation();
   // Slide the navbar up out of view while the footer is on screen, but only after the page has been
@@ -81,9 +83,18 @@ export default function Navbar({ isHome = true }) {
             <HeartIcon />
           </a>
 
-          <a href="#cart" className={styles.iconLink} aria-label="Cart">
+          <Link
+            to="/cart"
+            className={`${styles.iconLink} ${styles.cartLink}`}
+            aria-label={cartCount > 0 ? `Cart, ${cartCount} ${cartCount === 1 ? 'item' : 'items'}` : 'Cart'}
+          >
             <CartIcon />
-          </a>
+            {cartCount > 0 && (
+              <span className={styles.cartBadge} aria-hidden="true">
+                {cartCount > 99 ? '99+' : cartCount}
+              </span>
+            )}
+          </Link>
 
           {user ? (
             <UserMenu user={user} onSignOut={signOut} />

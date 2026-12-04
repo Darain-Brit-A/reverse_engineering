@@ -1,4 +1,5 @@
 import { createContext, useCallback, useContext, useMemo, useState } from 'react';
+import { readStored as read, removeStored as remove, writeStored as write } from '../utils/storage';
 
 /*
  * Demo login that lives entirely in this browser (there is no backend).
@@ -8,32 +9,6 @@ import { createContext, useCallback, useContext, useMemo, useState } from 'react
  */
 const SESSION_KEY = 'nexora-user';
 const ACCOUNTS_KEY = 'nexora-accounts';
-
-// localStorage can be missing or blocked (private windows), so every access is wrapped.
-function read(key, fallback) {
-  try {
-    const raw = window.localStorage.getItem(key);
-    return raw ? JSON.parse(raw) : fallback;
-  } catch {
-    return fallback;
-  }
-}
-
-function write(key, value) {
-  try {
-    window.localStorage.setItem(key, JSON.stringify(value));
-  } catch {
-    // Ignore: the user simply stays signed in until the page is closed.
-  }
-}
-
-function remove(key) {
-  try {
-    window.localStorage.removeItem(key);
-  } catch {
-    // Ignore.
-  }
-}
 
 // "arjun.sharma@nexora.com" -> "Arjun Sharma"
 function nameFromEmail(email) {

@@ -101,6 +101,9 @@ src/
 │   ├── ScrollProgress/
 │   │   ├── ScrollProgress.jsx        # Purple → orange scroll progress bar on top of the navbar
 │   │   └── ScrollProgress.module.css
+│   ├── OrderSummary/
+│   │   ├── OrderSummary.jsx  # Totals + promo code box, shared by the cart and checkout
+│   │   └── OrderSummary.module.css
 │   ├── OfferCard/
 │   │   ├── OfferCard.jsx     # One promo-code card
 │   │   ├── CopyCodeButton.jsx# "Copy Code" button with "Copied!" feedback
@@ -124,13 +127,17 @@ src/
 │           ├── partModels.js # Which 3D model each slot uses
 │           ├── BuildPart.jsx # Positions a part (assembled ↔ exploded) and grows it in
 │           └── CpuModel.jsx  # Processor model built from simple shapes
+├── cart/
+│   ├── CartContext.jsx       # The cart kept in the browser: items, quantities, promo code
+│   └── pricing.js            # Promo code rules, delivery methods, subtotal / discount / total
 ├── auth/
 │   └── AuthContext.jsx       # Demo login kept in the browser: user, signIn, createAccount, signOut
 ├── hooks/
 │   ├── useInView.js          # True while an element (by id) is visible on screen
 │   └── useScrolled.js        # True once the page has been scrolled down a little
 ├── utils/
-│   └── formatRupees.js       # ₹ with Indian digit grouping (shared by all pages)
+│   ├── formatRupees.js       # ₹ with Indian digit grouping (shared by all pages)
+│   └── storage.js            # Safe localStorage helpers (used by the login and the cart)
 └── pages/
     ├── Auth/
     │   ├── LoginPage.jsx     # /login: email + password, link to Create account
@@ -139,6 +146,17 @@ src/
     │   ├── AuthLayout.jsx    # The white card both pages sit in
     │   ├── AuthField.jsx     # A label linked to its input
     │   └── Auth.module.css
+    ├── Cart/
+    │   ├── CartPage.jsx      # /cart: item boxes on the left, order summary on the right
+    │   ├── CartItem.jsx      # One item box: picture, quantity, line total, remove
+    │   └── Cart.module.css
+    ├── Checkout/
+    │   ├── CheckoutPage.jsx  # /checkout: stepper, current step, order summary
+    │   ├── Stepper.jsx       # The four numbered circles joined by lines
+    │   ├── CustomerStep.jsx  # Step 1: name, email, phone
+    │   ├── ShippingStep.jsx  # Step 2: address
+    │   ├── DeliveryStep.jsx  # Step 3: delivery method
+    │   └── Checkout.module.css
     ├── Home/
     │   ├── HomePage.jsx      # / page (black space background + hero carousel)
     │   └── HomePage.module.css
@@ -164,6 +182,8 @@ src/
 | `/new-in` | Explore Catalogue (New in)    |
 | `/offers` | Deals & Promotions (Offers)   |
 | `/pc-builder` | Build your PC (PC Builder) |
+| `/cart` | Your cart (items + order summary) |
+| `/checkout` | Checkout: 4 steps (customer details, shipping address, delivery method, step 4 to come) |
 | `/login` | Sign in (demo login) |
 | `/create-account` | Create account (demo login) |
 
@@ -1262,3 +1282,32 @@ npm run build    # production build into dist/
 - **Files changed:** `src/pages/Auth/ForgotPasswordDialog.jsx`, `src/pages/Auth/LoginPage.jsx`, `src/pages/Auth/Auth.module.css`, `IMPLEMENTATION.md`
 - **Known gaps:** no screen for entering the code. The team should compare the popup's size, colours, and timing with the original.
 - **Checked in a real headless Chrome at 1440px:** the popup is not there before the click; clicking "Forgot password?" opens it with the email field focused; Send code with an empty email does nothing; with an email the button becomes "Code sent" (disabled) with the confirmation line; the popup then stays for about 1.6s and slides down (sampled every ~45ms: it moved from 0 to 135px while fading from 1 to 0.15) and disappears; Escape, the X button, and clicking outside each close it; an email typed in the sign-in form is filled in; focus returns to the "Forgot password?" button; reopening starts fresh; and there is no sideways overflow. Screenshots of the open and "Code sent" states look as intended. Phone width was not checked.
+
+### 61. Shopping cart and the checkout steps
+- **Date:** 2026-12-04
+- **What was built:**
+  - A **cart page** at `/cart`, laid out like the team's sketch: **rounded boxes on the left, one per added item**, and the **tall order summary box on the right**, with a **promo code** field and a **Proceed to checkout** button.
+  - A **checkout page** at `/checkout`, opened by Proceed to checkout, with **four numbered circles joined by lines across the top** (the second sketch), the step's form on the left, and the order summary on the right.
+  - **Step 1, Customer details:** full name, email address, and phone number, with the button **"Next: Shipping address"**.
+  - **Step 2, Shipping address:** address, city, state, and PIN code, with the button **"Next: Delivery method"** (plus a Back button).
+  - **Step 3, Delivery method:** a choice between standard and express delivery, with a **"Next"** button and a Back button.
+  - **Step 4:** a placeholder. The team said its description comes in the next prompt, so it has a numbered circle (labelled "Step 4"), the text "This step is coming next.", and a Back button.
+- **Team answers (Rule 3):** step 4 will be described in the next prompt, and the **Add buttons really add items, with an empty cart at first**.
+- **How it was implemented:**
+  - **The cart (`src/cart/CartContext.jsx`):** a React context, `CartProvider`, around the app, with `useCart()` giving `items`, `count`, `promoCode`, `addItem`, `setQuantity`, `removeItem`, `clearCart`, `applyPromo`, and `removePromo`. It is kept in `localStorage` (`nexora-cart`), so it survives a reload. Adding the same product again adds one more of it. Quantity is 1 to 10. The browser-storage helpers moved to a shared `src/utils/storage.js`, and the login (`AuthContext`) now uses them too.
+  - **Adding items:** the **New in "+ Add" buttons** now really add the product (the button shows the spinner, then "Added"; it shows "Added" whenever the product is in the cart, and goes back to "+ Add" if it's removed). The **PC Builder's "Add PC to Cart"** adds the whole build as one item, "Custom PC build", with its parts listed under the name. (The PC Builder still can't complete a build, because only processors exist, so this isn't reachable yet.) The **cart icon in the navbar** goes to `/cart` and shows a lavender count badge. The footer's "Cart" link goes there too.
+  - **Cart page:** each item box has the category photo (the same ones as the home page) or a gradient for a PC build, the brand in lavender, the name, the price each, a **− / + quantity control**, the line total, and a **Remove** button. An empty cart shows "Your cart is empty" with a "Browse new arrivals" link to `/new-in`. On narrow screens the summary goes under the items.
+  - **Order summary (`src/components/OrderSummary`):** shared by the cart and checkout. It shows the subtotal (with the item count), the discount, the delivery, and the total. On checkout it also lists the items. It stays in view while you scroll on desktop.
+  - **Promo codes (`src/cart/pricing.js`):** the two codes are the ones on the Offers page, and the code names are read from the Offers data, so they cannot drift apart. **NEXORA10** gives 10% off, with a minimum order of ₹5,000. **FLAT2000** gives ₹2,000 off, with a minimum order of ₹50,000. One code applies at a time. An unknown code shows "That promo code is not valid.", and a code whose minimum isn't reached shows "Add ₹X more to use CODE." If items are removed so that an applied code's minimum is no longer reached, the discount drops away and the same message shows.
+  - **Delivery (step 3):** **standard** is free (3 to 5 business days). **Express** costs ₹199 (ships within 24 hours, arrives in 1 to 2 days) and is **free over ₹5,000**, as in the "Free express delivery over ₹5,000" line on the home page. The delivery line of the order summary changes as you choose.
+  - **Checkout steps:** `CheckoutPage` keeps the current step and the answers, and the forms use the same field style as the sign-in pages. The browser checks the formats: a valid email, a **10-digit phone number**, and a **6-digit PIN code**. If someone is signed in, the name and email are filled in. Going to the next step scrolls to the top and moves focus to the step heading, for screen readers. A finished step's circle is a button that goes back to it, with the answers kept. Opening `/checkout` with an empty cart goes to `/cart`.
+  - **The four circles (`Stepper`):** the current step is outlined in lavender with a soft ring, finished steps are solid lavender with a tick, and later steps are grey. The line after a finished step is lavender. On narrow screens only the current step shows its name under the circle.
+- **Key decisions / assumptions:**
+  - The sketch shows 3 item boxes, which were read as "one box per item in the cart". The cart starts empty, as chosen.
+  - **Step 3's button was not named** by the team, so it says **"Next"**, and step 4's circle is labelled "Step 4" until it is described.
+  - The address form asks for address, city, state, and PIN code (the team only said "address"). A **Back** button was added on steps 2 and 3, which the team didn't mention.
+  - **Nothing is sent anywhere.** There is no order or payment yet: the answers only live while the checkout page is open.
+  - The summary's delivery line shows "Free" on the cart page, because delivery is chosen at checkout.
+- **Files changed:** `src/cart/*`, `src/components/OrderSummary/*`, `src/pages/Cart/*`, `src/pages/Checkout/*`, `src/utils/storage.js`, `src/auth/AuthContext.jsx`, `src/components/NewIn/AddButton.jsx`, `src/components/NewIn/ProductTile.jsx`, `src/pages/PcBuilder/PcBuilderPage.jsx`, `src/components/Navbar/Navbar.jsx`, `src/components/Navbar/Navbar.module.css`, `src/components/Footer/footerData.js`, `src/components/Icons/Icons.jsx`, `src/App.jsx`, `src/main.jsx`, `IMPLEMENTATION.md`
+- **Known gaps:** step 4, and what happens to the order after it. The team should compare the cart boxes, the circles, and the forms with the original.
+- **Checked in a real headless Chrome at 1440px:** an empty cart shows its message and `/checkout` redirects to `/cart`; adding two products on New in turns their buttons to "Added" and the cart icon shows 2; the cart lists both, and + on the first item makes the quantity 2 and the subtotal ₹99,898; an invalid code is rejected, NEXORA10 gives −₹9,990 (total ₹89,908), FLAT2000 gives −₹2,000, and removing the iPhone drops FLAT2000's discount and shows "Add ₹30,002 more to use FLAT2000."; Proceed to checkout opens `/checkout` with circle 1 current; a 3-digit phone number and a 5-digit PIN code are both blocked; the steps advance 1, 2, 3, and 4 with the right headings and finished-step counts; choosing express updates the summary; Back and clicking a finished circle keep the answers; the pricing rules give express ₹199 under ₹5,000 and free from ₹5,000, NEXORA10 zero under ₹5,000, and FLAT2000 zero under ₹50,000; the cart survives a reload; a signed-in person's name and email are filled in; removing everything shows the empty cart and puts the New in buttons back to "+ Add"; and there is no sideways overflow. Screenshots of the cart and the checkout steps look as intended. Phone width was not checked.

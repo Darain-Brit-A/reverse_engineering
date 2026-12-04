@@ -56,7 +56,7 @@ export default function ProductTile({ product }) {
               <s>{formatRupees(product.mrp)}</s>
             </p>
           </div>
-          <AddButton productName={product.name} />
+          <AddButton product={product} />
         </div>
       </div>
     </article>

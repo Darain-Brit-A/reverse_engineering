@@ -1,0 +1,274 @@
+.page {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: var(--space-8) var(--space-6) calc(var(--space-10) * 2);
+}
+
+.title {
+  margin: 0 0 var(--space-6);
+  font-size: var(--font-size-title);
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  line-height: 1.05;
+}
+
+/* ---------- The four circles ---------- */
+
+.stepper {
+  display: flex;
+  margin: 0 0 var(--space-8);
+  padding: 0;
+  list-style: none;
+}
+
+.step {
+  position: relative;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+  text-align: center;
+}
+
+/* The line from one circle to the next. */
+.step:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  top: 21px;
+  left: calc(50% + 32px);
+  width: calc(100% - 64px);
+  height: 2px;
+  background: var(--color-light-line);
+}
+
+/* The line after a finished step is lavender. */
+.step[data-done='true']:not(:last-child)::after {
+  background: var(--color-lavender);
+}
+
+.circle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  background: var(--color-light-bg);
+  border: 2px solid var(--color-light-line);
+  border-radius: 50%;
+  color: var(--color-light-muted);
+  font-size: var(--font-size-md);
+  font-weight: 700;
+  line-height: 1;
+}
+
+/* The step you are on: outlined in lavender with a soft ring. */
+.circleCurrent {
+  border-color: var(--color-lavender);
+  box-shadow: 0 0 0 4px var(--color-lavender-light);
+  color: var(--color-lavender);
+}
+
+/* A finished step: solid lavender with a tick. Click it to go back. */
+.circleDone {
+  background: var(--color-lavender);
+  border-color: var(--color-lavender);
+  color: var(--color-white);
+  cursor: pointer;
+}
+
+.stepLabel {
+  color: var(--color-light-muted);
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+}
+
+.step[aria-current='step'] .stepLabel {
+  color: var(--color-light-text);
+}
+
+/* ---------- The form card and the summary ---------- */
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 380px;
+  gap: var(--space-6);
+  align-items: start;
+}
+
+.card {
+  padding: var(--space-8);
+  background: var(--color-light-bg);
+  border: 1px solid var(--color-light-line);
+  border-radius: var(--radius-xl);
+}
+
+.cardTitle {
+  margin: 0;
+  font-size: var(--font-size-lg);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.cardTitle:focus {
+  outline: none;
+}
+
+.cardText {
+  margin: var(--space-2) 0 var(--space-6);
+  color: var(--color-light-muted);
+  font-size: var(--font-size-md);
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-4);
+}
+
+.actions {
+  display: flex;
+  gap: var(--space-3);
+  margin-top: var(--space-2);
+}
+
+.primary,
+.secondary {
+  height: 52px;
+  padding: 0 var(--space-6);
+  border-radius: var(--radius-pill);
+  font-size: var(--font-size-md);
+  font-weight: 700;
+  cursor: pointer;
+  transition: opacity var(--transition-fast);
+}
+
+.primary {
+  flex: 1;
+  background: var(--color-lavender);
+  border: 0;
+  color: var(--color-white);
+}
+
+.secondary {
+  background: none;
+  border: 1px solid var(--color-light-line);
+  color: var(--color-light-text);
+}
+
+.primary:hover,
+.secondary:hover {
+  opacity: 0.85;
+}
+
+/* ---------- Delivery options ---------- */
+
+.options {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.option {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  padding: var(--space-4) var(--space-5);
+  border: 1px solid var(--color-light-line);
+  border-radius: var(--radius-lg);
+  cursor: pointer;
+  transition:
+    border-color var(--transition-fast),
+    background var(--transition-fast);
+}
+
+.optionSelected {
+  background: var(--color-lavender-light);
+  border-color: var(--color-lavender);
+}
+
+.radio {
+  flex-shrink: 0;
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  accent-color: var(--color-lavender);
+}
+
+.optionText {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--space-1);
+  min-width: 0;
+}
+
+.optionName {
+  font-size: var(--font-size-md);
+  font-weight: 700;
+}
+
+.optionNote {
+  color: var(--color-light-muted);
+  font-size: var(--font-size-sm);
+  line-height: 1.4;
+}
+
+.optionFee {
+  font-size: var(--font-size-md);
+  font-weight: 700;
+}
+
+.visuallyHidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (max-width: 900px) {
+  .layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .page {
+    padding: var(--space-6) var(--space-4) var(--space-10);
+  }
+
+  .card {
+    padding: var(--space-6);
+  }
+
+  .pair {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  /* Narrow screens: only the current step shows its name under the circle. */
+  .stepLabel {
+    display: none;
+  }
+
+  .step[aria-current='step'] .stepLabel {
+    display: block;
+  }
+
+  .actions {
+    flex-direction: column-reverse;
+  }
+}

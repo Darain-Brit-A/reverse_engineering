@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { useCart } from '../../cart/CartContext';
 import BuildSummary from '../../components/PcBuilder/BuildSummary';
 import BuildViewer from '../../components/PcBuilder/BuildViewer';
 import PartSlot from '../../components/PcBuilder/PartSlot';
@@ -18,6 +19,7 @@ export default function PcBuilderPage() {
   const [build, setBuild] = useState({});
   const [explode, setExplode] = useState(0);
   const [status, setStatus] = useState('idle');
+  const { addItem } = useCart();
 
   const activeSlot = SLOTS.find((slot) => slot.id === activeSlotId);
   const products = PRODUCTS[activeSlotId] ?? [];
@@ -40,7 +42,20 @@ export default function PcBuilderPage() {
   }
 
   function addToCart() {
-    setStatus(chosenParts.length === SLOTS.length ? 'added' : 'incomplete');
+    if (chosenParts.length !== SLOTS.length) {
+      setStatus('incomplete');
+      return;
+    }
+    // The whole build goes into the cart as one item, with its parts listed under the name.
+    addItem({
+      id: `pc-${chosenParts.map(({ product }) => product.id).join('+')}`,
+      name: 'Custom PC build',
+      brand: 'nexora',
+      category: 'PC build',
+      price: total,
+      detail: chosenParts.map(({ slot, product }) => `${slot.label}: ${product.name}`).join(' · '),
+    });
+    setStatus('added');
   }
 
   function startAgain() {

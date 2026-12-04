@@ -325,3 +325,12 @@ export function SignOutIcon(props) {
     </Icon>
   );
 }
+
+export function TrashIcon(props) {
+  return (
+    <Icon size={18} {...props}>
+      <path d="M4 7h16M10 11v6M14 11v6" />
+      <path d="M6 7l1 12a2 2 0 0 0 2 1.8h6a2 2 0 0 0 2-1.8l1-12M9 7V4.5A1.5 1.5 0 0 1 10.5 3h3A1.5 1.5 0 0 1 15 4.5V7" />
+    </Icon>
+  );
+}

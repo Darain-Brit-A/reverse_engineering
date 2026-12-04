@@ -1,0 +1,190 @@
+/* The tall order summary box on the right. It stays in view while the page scrolls on desktop. */
+.summary {
+  position: sticky;
+  top: calc(var(--nav-height) + var(--space-5));
+  padding: var(--space-6);
+  background: var(--color-light-bg);
+  border: 1px solid var(--color-light-line);
+  border-radius: var(--radius-xl);
+  color: var(--color-light-text);
+}
+
+.title {
+  margin: 0 0 var(--space-5);
+  font-size: var(--font-size-lg);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+/* The items list shown on the checkout. */
+.items {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  margin: 0 0 var(--space-5);
+  padding: 0 0 var(--space-5);
+  border-bottom: 1px solid var(--color-light-line);
+  list-style: none;
+  font-size: var(--font-size-sm);
+}
+
+.itemLine {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-4);
+}
+
+.itemName {
+  min-width: 0;
+}
+
+.itemQuantity {
+  color: var(--color-light-muted);
+}
+
+/* ---------- Promo code ---------- */
+
+.promoLabel {
+  display: block;
+  margin-bottom: var(--space-2);
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+}
+
+.promoRow {
+  display: flex;
+  gap: var(--space-2);
+}
+
+.promoInput {
+  flex: 1;
+  min-width: 0;
+  height: 44px;
+  padding: 0 var(--space-4);
+  background: var(--color-light-surface);
+  border: 1px solid var(--color-light-line);
+  border-radius: var(--radius-md);
+  color: var(--color-light-text);
+  font-size: var(--font-size-md);
+  text-transform: uppercase;
+}
+
+.promoInput::placeholder {
+  text-transform: none;
+  color: var(--color-light-muted);
+}
+
+.promoInput:focus {
+  outline: none;
+  background: var(--color-light-bg);
+  border-color: var(--color-lavender);
+}
+
+.apply {
+  padding: 0 var(--space-5);
+  background: var(--color-black);
+  border: 0;
+  border-radius: var(--radius-md);
+  color: var(--color-white);
+  font-size: var(--font-size-md);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.apply:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+/* Shown instead of the field once a code is applied. */
+.applied {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  background: var(--color-lavender-light);
+  border-radius: var(--radius-md);
+  font-size: var(--font-size-sm);
+}
+
+.appliedText {
+  margin: 0;
+}
+
+.removePromo {
+  padding: 0;
+  background: none;
+  border: 0;
+  color: var(--color-lavender);
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.removePromo:hover {
+  text-decoration: underline;
+}
+
+/* The message under the promo field; its height is kept so the totals don't jump. */
+.feedback {
+  min-height: 1.4em;
+  margin: var(--space-2) 0 var(--space-4);
+  color: var(--color-success);
+  font-size: var(--font-size-sm);
+}
+
+.feedbackError {
+  color: var(--color-danger);
+}
+
+/* ---------- Totals ---------- */
+
+.rows {
+  margin: 0;
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--color-light-line);
+}
+
+.row {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-4);
+  margin-bottom: var(--space-3);
+  font-size: var(--font-size-md);
+}
+
+.row dt {
+  color: var(--color-light-muted);
+}
+
+.row dd {
+  margin: 0;
+  font-weight: 600;
+}
+
+.discount dd {
+  color: var(--color-success);
+}
+
+.total {
+  margin: var(--space-4) 0 var(--space-5);
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--color-light-line);
+  font-size: var(--font-size-lg);
+}
+
+.total dt {
+  color: var(--color-light-text);
+  font-weight: 700;
+}
+
+.total dd {
+  font-weight: 700;
+}
+
+@media (max-width: 900px) {
+  .summary {
+    position: static;
+  }
+}

@@ -17,7 +17,7 @@ export const FOOTER_COLUMNS = [
       { label: 'Profile', href: '#profile' },
       { label: 'Order', href: '#orders' },
       { label: 'Wishlist', href: '#wishlist' },
-      { label: 'Cart', href: '#cart' },
+      { label: 'Cart', to: '/cart' },
       { label: 'Sign in', to: '/login' },
       { label: 'Create account', to: '/create-account' },
     ],

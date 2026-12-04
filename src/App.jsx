@@ -5,6 +5,8 @@ import Footer from './components/Footer/Footer';
 import Navbar from './components/Navbar/Navbar';
 import CreateAccountPage from './pages/Auth/CreateAccountPage';
 import LoginPage from './pages/Auth/LoginPage';
+import CartPage from './pages/Cart/CartPage';
+import CheckoutPage from './pages/Checkout/CheckoutPage';
 import HomePage from './pages/Home/HomePage';
 import NewInPage from './pages/NewIn/NewInPage';
 import OffersPage from './pages/Offers/OffersPage';
@@ -25,6 +27,8 @@ export default function App() {
             <Route path="/new-in" element={<NewInPage />} />
             <Route path="/offers" element={<OffersPage />} />
             <Route path="/pc-builder" element={<PcBuilderPage />} />
+            <Route path="/cart" element={<CartPage />} />
+            <Route path="/checkout" element={<CheckoutPage />} />
             <Route path="/login" element={<LoginPage />} />
             <Route path="/create-account" element={<CreateAccountPage />} />
           </Routes>
