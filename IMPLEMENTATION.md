@@ -81,4 +81,12 @@ npm run build    # production build into dist/
 - **How it was implemented:** added a `--color-lavender: #6d7fea` design token in `src/index.css`. In `Navbar.module.css`, `.logo:hover .logoMark` (and `:focus-visible`, so keyboard users see it too) sets the box background and border to lavender and the N to white, with a 150ms colour transition. It works the same for the white (home) and black (other pages) versions of the box.
 - **Key decisions:** the description said the icon turns lavender, so the box background changes colour. The N turns white so it stays readable on lavender. The "Nexora" text stays white.
 - **Files changed:** `src/index.css`, `src/components/Navbar/Navbar.module.css`, `IMPLEMENTATION.md`
-- **Known gaps:** the team should confirm that only the box (not the "Nexora" text) changes colour on hover, and that the N should be white.
+- **Known gaps:** the team should confirm the N should be white on hover.
+
+### 4. Logo text turns lavender on hover
+- **Date:** 2026-12-04
+- **What was built:** On hover, the "Nexora" text now also turns lavender (`#6d7fea`), not just the N box. This replaces the decision in entry 3 to keep the text white.
+- **How it was implemented:** added `.logo:hover` / `.logo:focus-visible { color: var(--color-lavender) }` with a 150ms colour transition on `.logo`, in `Navbar.module.css`. The box still turns lavender with a white N.
+- **Key decisions:** team feedback: the whole logo (box and text) goes lavender on hover.
+- **Files changed:** `src/components/Navbar/Navbar.module.css`, `IMPLEMENTATION.md`
+- **Known gaps:** None.
