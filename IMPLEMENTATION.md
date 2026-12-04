@@ -549,3 +549,11 @@ npm run build    # production build into dist/
 - **Key decisions:** "then the image which was in that 3d ring carousel" was read as one preview image beside the list that changes with the hovered category, rather than a small image on every row. The preview is decorative (`aria-hidden`), because the link text already names the category. The accessories icon (a plug with cable) was my choice.
 - **Files changed:** `src/components/Navbar/ShopMenu.jsx`, `src/components/Navbar/navData.js`, `src/components/Navbar/Navbar.module.css`, `src/components/Icons/Icons.jsx`, `IMPLEMENTATION.md`
 - **Known gaps:** real category images are still placeholders (shared with the carousel). Not checked visually, only with a clean production build. The team should compare the box size, icons, and preview size and position with the original.
+
+### 27. Shop dropdown preview fades in
+- **Date:** 2026-12-04
+- **What was built:** In the Shop dropdown, hovering a category makes its preview image **fade in** instead of switching instantly.
+- **How it was implemented:** `CategoryPreview` is rendered with `key={preview}`, so React swaps in a fresh preview element whenever the hovered category changes. `.menuPreview` has a CSS `animation` (`previewFadeIn`, opacity 0 → 1) that plays each time a new element appears, so every category change replays the fade. The duration is a new `--transition-fade: 350ms ease` token. With "reduce motion" turned on in the OS, the image switches instantly.
+- **Key decisions:** remounting with `key` plus a CSS keyframe is simpler than tracking previous and next images in state. The old image is replaced immediately and the new one fades in from transparent over the panel background.
+- **Files changed:** `src/components/Navbar/ShopMenu.jsx`, `src/components/Navbar/Navbar.module.css`, `src/index.css`, `IMPLEMENTATION.md`
+- **Known gaps:** the team should compare the fade speed with the original.

@@ -250,6 +250,23 @@
   border: 2px solid var(--color-lavender);
   border-radius: var(--radius-md);
   color: var(--color-white);
+  /* Fades in each time a different category is hovered. */
+  animation: previewFadeIn var(--transition-fade) both;
+}
+
+@keyframes previewFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .menuPreview {
+    animation: none;
+  }
 }
 
 .menuPreviewImage {

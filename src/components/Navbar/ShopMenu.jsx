@@ -132,7 +132,8 @@ export default function ShopMenu({ variant = 'desktop', onNavigate }) {
           </ul>
         </div>
 
-        {isDesktop && <CategoryPreview slide={slideFor(preview)} />}
+        {/* `key` remounts the preview on every hover change, which replays its fade-in. */}
+        {isDesktop && <CategoryPreview key={preview} slide={slideFor(preview)} />}
       </div>
     </li>
   );
