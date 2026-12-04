@@ -1,0 +1,21 @@
+/*
+ * The gradient always spans the full width; clip-path hides the part not yet
+ * scrolled to. So at 50% you see purple → pink, and orange only appears near the end.
+ */
+.bar {
+  --scroll-progress: 0;
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1;
+  height: var(--scroll-progress-height);
+  background: linear-gradient(
+    90deg,
+    var(--color-progress-start),
+    var(--color-progress-mid),
+    var(--color-progress-end)
+  );
+  clip-path: inset(0 calc((1 - var(--scroll-progress)) * 100%) 0 0);
+  pointer-events: none;
+}

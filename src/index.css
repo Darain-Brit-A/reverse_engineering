@@ -14,6 +14,12 @@
   --color-lavender: #5a70f0;
   --color-lavender-light: #eef1fe;
 
+  /* Scroll progress bar at the top of the navbar: purple → pink → orange. */
+  --color-progress-start: #7c3aed;
+  --color-progress-mid: #ec4899;
+  --color-progress-end: #f97316;
+  --scroll-progress-height: 3px;
+
   /* Offers */
   --color-code-bg: #e5e5ea;
   --color-glass: rgb(255 255 255 / 0.55);

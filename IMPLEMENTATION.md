@@ -28,6 +28,9 @@ src/
 │   │   ├── SearchBar.jsx     # Search input (reused on desktop and mobile)
 │   │   ├── navData.js        # Shop categories and nav links
 │   │   └── Navbar.module.css
+│   ├── ScrollProgress/
+│   │   ├── ScrollProgress.jsx        # Purple → orange scroll progress bar on top of the navbar
+│   │   └── ScrollProgress.module.css
 │   └── OfferCard/
 │       ├── OfferCard.jsx     # One promo-code card
 │       ├── CopyCodeButton.jsx# "Copy Code" button with "Copied!" feedback
@@ -182,3 +185,18 @@ npm run build    # production build into dist/
 - **Key decisions:** the team asked for this colour as the site-wide default. The white button text and the new light tint are my own choices to keep things readable and in the same hue.
 - **Files changed:** `src/index.css`, `src/components/OfferCard/OfferCard.module.css`, `AGENTS.md`, `IMPLEMENTATION.md`
 - **Known gaps:** the team should compare the badge tint and the button text colour with the original. The badge text contrast is about 3.7:1 on its tint, below WCAG AA (4.5:1) for small text. It is still much better than the old `#c4bff7`.
+
+### 9. Scroll progress bar on top of the navbar
+- **Date:** 2026-12-04
+- **What was built:** A thin (3px) bar along the very top edge of the navbar. It grows from left to right as you scroll down the page, and its colour runs from **purple** through pink to **orange**. It's part of the navbar, so it appears on every page.
+- **How it was implemented:**
+  - New `ScrollProgress` component, rendered as the first child of the navbar's `<header>`. The header is sticky, so the bar stays at the top of the screen while scrolling.
+  - **Progress:** `scrollY / (scrollHeight − innerHeight)`, clamped between 0 and 1. It's recalculated on `scroll` and `resize`, and through a `ResizeObserver` on `<body>`, so it stays correct when the page height changes (switching routes, content loading). Updates are throttled with `requestAnimationFrame` and written to a `--scroll-progress` CSS variable on the bar, not React state, so scrolling never re-renders anything.
+  - **Gradient:** the bar always spans the full width with a `linear-gradient(90deg, purple, pink, orange)`. `clip-path: inset(0 calc((1 − progress) × 100%) 0 0)` hides the part not reached yet. The colours stay fixed in place along the width: halfway down the page you see purple → pink, and orange only appears near the bottom. That matches "as we scroll it goes from purple to orange".
+  - New tokens in `src/index.css`: `--color-progress-start: #7c3aed` (purple), `--color-progress-mid: #ec4899` (pink), `--color-progress-end: #f97316` (orange), `--scroll-progress-height: 3px`.
+- **Key decisions:**
+  - The exact shades and the 3px height weren't specified, so I picked a vivid purple, pink, and orange and a "small" 3px height. Each is one token to tweak.
+  - Purple is kept separate from the brand lavender (`#5a70f0`), because the team asked for purple here.
+  - The bar sits in the navbar, not in each page, so every page gets it without extra code.
+- **Files changed:** `src/components/ScrollProgress/ScrollProgress.jsx`, `src/components/ScrollProgress/ScrollProgress.module.css`, `src/components/Navbar/Navbar.jsx`, `src/index.css`, `IMPLEMENTATION.md`
+- **Known gaps:** the home page has no content yet, so it doesn't scroll and the bar stays empty there. It can be seen on pages that are taller than the screen. The team should compare the shades and thickness with the original.

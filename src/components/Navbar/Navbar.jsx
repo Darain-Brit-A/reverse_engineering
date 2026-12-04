@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { CartIcon, CloseIcon, HeartIcon, MenuIcon } from '../Icons/Icons';
 import { NAV_LINKS } from './navData';
+import ScrollProgress from '../ScrollProgress/ScrollProgress';
 import NavItemLink from './NavItemLink';
 import SearchBar from './SearchBar';
 import ShopMenu from './ShopMenu';
@@ -39,6 +40,7 @@ export default function Navbar({ isHome = true }) {
 
   return (
     <header className={styles.header}>
+      <ScrollProgress />
       <nav className={styles.nav} aria-label="Main">
         <Link to="/" className={styles.logo}>
           <span className={`${styles.logoMark} ${isHome ? styles.logoMarkLight : styles.logoMarkDark}`} aria-hidden="true">
