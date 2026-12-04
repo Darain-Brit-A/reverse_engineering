@@ -47,10 +47,11 @@
   margin-top: var(--space-2);
 }
 
-/* Same size as the "One email a week." headline, but grey. */
+/* Same size as the "One email a week." headline, but grey and italic. */
 .subhead {
   margin: 0;
   font-size: var(--font-size-title);
+  font-style: italic;
   font-weight: 700;
   letter-spacing: -0.02em;
   line-height: 1.1;

@@ -496,3 +496,11 @@ npm run build    # production build into dist/
 - **Key decisions:** 1.375rem is the same size the field used originally (entry 10), and it's easy to tweak.
 - **Files changed:** `src/components/Footer/Footer.module.css`, `IMPLEMENTATION.md`
 - **Known gaps:** the team should compare the email text size with the original.
+
+### 22. Italic "Only when it's worth it."
+- **Date:** 2026-12-04
+- **What was built:** "Only when it's worth it." in the footer newsletter is now in **italics**. It keeps the same size, weight, and grey colour.
+- **How it was implemented:** added `font-style: italic` to `.subhead` in `Footer.module.css`. It's styled in CSS instead of with an `<em>`, because the whole line is italic for visual style rather than emphasis on one word.
+- **Key decisions:** none beyond the team's request.
+- **Files changed:** `src/components/Footer/Footer.module.css`, `IMPLEMENTATION.md`
+- **Known gaps:** None.
