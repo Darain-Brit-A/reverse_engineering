@@ -3,6 +3,8 @@ import { Route, Routes, useLocation } from 'react-router-dom';
 import BubbleCursor from './components/BubbleCursor/BubbleCursor';
 import Footer from './components/Footer/Footer';
 import Navbar from './components/Navbar/Navbar';
+import CreateAccountPage from './pages/Auth/CreateAccountPage';
+import LoginPage from './pages/Auth/LoginPage';
 import HomePage from './pages/Home/HomePage';
 import NewInPage from './pages/NewIn/NewInPage';
 import OffersPage from './pages/Offers/OffersPage';
@@ -23,6 +25,8 @@ export default function App() {
             <Route path="/new-in" element={<NewInPage />} />
             <Route path="/offers" element={<OffersPage />} />
             <Route path="/pc-builder" element={<PcBuilderPage />} />
+            <Route path="/login" element={<LoginPage />} />
+            <Route path="/create-account" element={<CreateAccountPage />} />
           </Routes>
         </Suspense>
       </main>

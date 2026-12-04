@@ -296,3 +296,32 @@ export function GeminiSparkIcon(props) {
     </Icon>
   );
 }
+
+/* ---------- Account menu icons ---------- */
+
+export function ProfileIcon(props) {
+  return (
+    <Icon size={18} {...props}>
+      <circle cx="12" cy="8" r="4" />
+      <path d="M4.5 20.5a7.5 7.5 0 0 1 15 0" />
+    </Icon>
+  );
+}
+
+export function OrdersIcon(props) {
+  return (
+    <Icon size={18} {...props}>
+      <path d="M3.5 7.5 12 3l8.5 4.5v9L12 21l-8.5-4.5v-9Z" />
+      <path d="M3.5 7.5 12 12l8.5-4.5M12 12v9" />
+    </Icon>
+  );
+}
+
+export function SignOutIcon(props) {
+  return (
+    <Icon size={18} {...props}>
+      <path d="M9 4.5H6a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h3" />
+      <path d="M16 8l4 4-4 4M20 12H9" />
+    </Icon>
+  );
+}

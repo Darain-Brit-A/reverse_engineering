@@ -411,6 +411,119 @@
   transition: opacity var(--transition-fast);
 }
 
+/* ---------- Signed-in menu (replaces "Sign in") ---------- */
+
+.userMenu {
+  position: relative;
+}
+
+/* Same black / white pill as "Sign in", with the name and a chevron. */
+.userButton {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  cursor: pointer;
+}
+
+.userName {
+  max-width: 160px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/*
+ * The dropdown is always white, even on the black home navbar, so it uses the fixed light colours
+ * instead of the --color-nav-* variables (which turn dark on the home page).
+ */
+.userDropdown {
+  position: absolute;
+  top: calc(100% + var(--space-3));
+  right: 0;
+  z-index: 10;
+  width: 260px;
+  padding: var(--space-2);
+  background: var(--color-light-bg);
+  border: 1px solid var(--color-light-line);
+  border-radius: var(--radius-md);
+  box-shadow: 0 16px 40px rgb(0 0 0 / 0.18);
+  color: var(--color-light-text);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-4px);
+  transition:
+    opacity var(--transition-fast),
+    transform var(--transition-fast),
+    visibility var(--transition-fast);
+}
+
+.userDropdownOpen {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.userHeader {
+  padding: var(--space-3) var(--space-3) var(--space-3);
+  margin-bottom: var(--space-2);
+  border-bottom: 1px solid var(--color-light-line);
+}
+
+.userHeaderName {
+  margin: 0;
+  overflow: hidden;
+  font-size: var(--font-size-md);
+  font-weight: 700;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* The email is smaller and grey, under the name. */
+.userHeaderEmail {
+  margin: var(--space-1) 0 0;
+  overflow: hidden;
+  color: var(--color-light-muted);
+  font-size: var(--font-size-xs);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.userList {
+  margin: 0 0 var(--space-2);
+  padding: 0;
+  list-style: none;
+}
+
+.userItem {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  width: 100%;
+  padding: var(--space-2) var(--space-3);
+  background: none;
+  border: 0;
+  border-radius: var(--radius-sm);
+  color: var(--color-light-text);
+  font-size: var(--font-size-md);
+  text-align: left;
+  cursor: pointer;
+  transition: background var(--transition-fast);
+}
+
+.userItem:hover,
+.userItem:focus-visible {
+  background: var(--color-light-surface);
+}
+
+/* Sign out is red, with a faint line above it. */
+.signOut {
+  margin-top: var(--space-1);
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--color-light-line);
+  border-radius: 0 0 var(--radius-sm) var(--radius-sm);
+  color: var(--color-danger);
+  font-weight: 600;
+}
+
 .signIn:hover {
   opacity: 0.8;
 }
@@ -444,6 +557,34 @@
   gap: var(--space-2);
   padding: var(--space-4) 0;
   font-size: 1.0625rem;
+}
+
+/* Signed-in block inside the hamburger panel. */
+.mobileUser {
+  padding: var(--space-4) 0;
+  border-bottom: 1px solid var(--color-nav-border);
+}
+
+.mobileUserName {
+  margin: 0;
+  font-size: 1.0625rem;
+  font-weight: 700;
+}
+
+.mobileUserEmail {
+  margin: var(--space-1) 0 0;
+  color: var(--color-nav-muted);
+  font-size: var(--font-size-xs);
+}
+
+.mobileSignOut {
+  width: 100%;
+  background: none;
+  border: 0;
+  color: var(--color-danger);
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
 }
 
 /* ---------- Breakpoint: hamburger below 1025px ---------- */

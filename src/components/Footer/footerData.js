@@ -18,8 +18,8 @@ export const FOOTER_COLUMNS = [
       { label: 'Order', href: '#orders' },
       { label: 'Wishlist', href: '#wishlist' },
       { label: 'Cart', href: '#cart' },
-      { label: 'Sign in', href: '#sign-in' },
-      { label: 'Create account', href: '#create-account' },
+      { label: 'Sign in', to: '/login' },
+      { label: 'Create account', to: '/create-account' },
     ],
   },
   {

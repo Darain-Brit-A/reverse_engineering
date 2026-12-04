@@ -102,6 +102,7 @@
   --color-light-muted: #6e6e73;
   --color-light-line: rgb(0 0 0 / 0.12);
   --color-light-surface: #f4f4f6;
+  --color-danger: #d92d20;
   --hero-wordmark-size: 22vw;
   /* Scrolling text rows under the hero */
   --marquee-font-size: clamp(1.5rem, 2.8vw, 2.5rem);

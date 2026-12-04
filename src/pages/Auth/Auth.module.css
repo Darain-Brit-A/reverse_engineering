@@ -1,0 +1,113 @@
+/* Centres the card on the light grey page. */
+.page {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: calc(100vh - var(--nav-height));
+  padding: var(--space-10) var(--space-4);
+}
+
+.card {
+  width: 100%;
+  max-width: 440px;
+  padding: var(--space-8);
+  background: var(--color-light-bg);
+  border: 1px solid var(--color-light-line);
+  border-radius: var(--radius-xl);
+  box-shadow: 0 16px 48px rgb(0 0 0 / 0.06);
+}
+
+.title {
+  margin: 0;
+  font-size: var(--font-size-title);
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  line-height: 1.05;
+}
+
+.subtitle {
+  margin: var(--space-3) 0 var(--space-6);
+  color: var(--color-light-muted);
+  font-size: var(--font-size-md);
+  line-height: 1.5;
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.label {
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+}
+
+.input {
+  height: 48px;
+  padding: 0 var(--space-4);
+  background: var(--color-light-surface);
+  border: 1px solid var(--color-light-line);
+  border-radius: var(--radius-md);
+  color: var(--color-light-text);
+  font-size: var(--font-size-md);
+  transition:
+    border-color var(--transition-fast),
+    background var(--transition-fast);
+}
+
+.input::placeholder {
+  color: var(--color-light-muted);
+}
+
+.input:focus {
+  outline: none;
+  background: var(--color-light-bg);
+  border-color: var(--color-lavender);
+}
+
+/* The main button, in the brand lavender. */
+.submit {
+  height: 48px;
+  margin-top: var(--space-2);
+  background: var(--color-lavender);
+  border: 0;
+  border-radius: var(--radius-pill);
+  color: var(--color-white);
+  font-size: var(--font-size-md);
+  font-weight: 700;
+  cursor: pointer;
+  transition: opacity var(--transition-fast);
+}
+
+.submit:hover {
+  opacity: 0.9;
+}
+
+.switch {
+  margin: var(--space-6) 0 0;
+  color: var(--color-light-muted);
+  font-size: var(--font-size-md);
+  text-align: center;
+}
+
+.link {
+  color: var(--color-lavender);
+  font-weight: 600;
+}
+
+.link:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 480px) {
+  .card {
+    padding: var(--space-6);
+  }
+}

@@ -36,6 +36,7 @@ src/
 │   ├── Navbar/
 │   │   ├── Navbar.jsx        # Top navigation bar + mobile hamburger panel
 │   │   ├── NavItemLink.jsx   # Router link for real pages, plain anchor for placeholders
+│   │   ├── UserMenu.jsx      # Signed-in name pill + white dropdown (email, Profile, Orders, Wishlist, Sign out)
 │   │   ├── ShopMenu.jsx      # "Shop" item with categories dropdown
 │   │   ├── SearchBar.jsx     # Search input (reused on desktop and mobile)
 │   │   ├── navData.js        # Shop categories and nav links
@@ -123,11 +124,20 @@ src/
 │           ├── partModels.js # Which 3D model each slot uses
 │           ├── BuildPart.jsx # Positions a part (assembled ↔ exploded) and grows it in
 │           └── CpuModel.jsx  # Processor model built from simple shapes
+├── auth/
+│   └── AuthContext.jsx       # Demo login kept in the browser: user, signIn, createAccount, signOut
 ├── hooks/
-│   └── useInView.js          # True while an element (by id) is visible on screen
+│   ├── useInView.js          # True while an element (by id) is visible on screen
+│   └── useScrolled.js        # True once the page has been scrolled down a little
 ├── utils/
 │   └── formatRupees.js       # ₹ with Indian digit grouping (shared by all pages)
 └── pages/
+    ├── Auth/
+    │   ├── LoginPage.jsx     # /login: email + password, link to Create account
+    │   ├── CreateAccountPage.jsx # /create-account: name, email, password
+    │   ├── AuthLayout.jsx    # The white card both pages sit in
+    │   ├── AuthField.jsx     # A label linked to its input
+    │   └── Auth.module.css
     ├── Home/
     │   ├── HomePage.jsx      # / page (black space background + hero carousel)
     │   └── HomePage.module.css
@@ -153,6 +163,8 @@ src/
 | `/new-in` | Explore Catalogue (New in)    |
 | `/offers` | Deals & Promotions (Offers)   |
 | `/pc-builder` | Build your PC (PC Builder) |
+| `/login` | Sign in (demo login) |
+| `/create-account` | Create account (demo login) |
 
 ### How to run
 
@@ -1209,3 +1221,27 @@ npm run build    # production build into dist/
 - **Files changed:** `IMPLEMENTATION.md`
 - **Known gaps:** the team should look over the home page once, since the hero changed underneath the sections that follow it.
 - **Checked:** the production build passes. In a real headless Chrome at 1440px, the home page shows the new wheel hero with the starfield, the outlined "nexora", and the scrolling rows, and the "why nexora" reveal still turns grey to black on scroll. The pages `/offers`, `/pc-builder`, and `/new-in` all load.
+
+### 59. Sign in, Create account, and the signed-in menu
+- **Date:** 2026-12-04
+- **What was built:**
+  - A **Sign in page** at `/login` and a **Create account page** at `/create-account`, each linking to the other.
+  - Once signed in, the **"Sign in" pill in the navbar is replaced by the user's name**.
+  - Clicking the name opens a **white dropdown**: the **name**, the **email in smaller text** under it, then **Profile**, **Orders**, and **Wishlist**, each with an icon, and a **red Sign out** at the bottom.
+- **Team answers (Rule 3):** the login is a **demo login that lives in the browser** (the project has no backend), and Sign in and Create account are **two separate pages**.
+- **How it was implemented:**
+  - **Accounts (`src/auth/AuthContext.jsx`):** a React context, `AuthProvider`, wrapped around the app in `main.jsx`, with `useAuth()` giving `user`, `signIn`, `createAccount`, and `signOut`. The signed-in user is kept in `localStorage` (`nexora-user`), so a page reload stays signed in. **Create account** also remembers the name for that email (`nexora-accounts`), so signing in later shows the same name. **Sign in accepts any email and password**: it shows the saved name if there is one, and otherwise makes a name from the email ("arjun.sharma@nexora.com" becomes "Arjun Sharma"). **Passwords are never stored or checked**, because there is no server to check them against. All `localStorage` access is wrapped, so private windows that block it don't crash the site.
+  - **Pages (`src/pages/Auth/`):** `LoginPage` and `CreateAccountPage` share `AuthLayout` (a white card on the light grey page, with a title, a short line, the form, and a link to the other page) and `AuthField` (a label linked to its input). Sign in asks for an email and a password. Create account asks for a full name, an email, and a password of at least 6 characters, checked by the browser. The main button is brand lavender. Submitting signs in and goes back to the page the person came from (the navbar's Sign in link passes it along), or the home page. Visiting either page while signed in sends you home.
+  - **Navbar:** `Navbar` reads `useAuth()`. Signed out, it shows the Sign in pill, now a router `Link` to `/login`. Signed in, it shows the new `UserMenu`: the same black (white on the home page's black navbar) pill with the name and a chevron. The name is cut with "…" past 160px. The dropdown opens on click and closes on an outside click or Escape, and the button has `aria-expanded`.
+  - **Dropdown colours:** the dropdown is **always white**, even under the black home navbar, so it uses the fixed light colours (`--color-light-bg`, `--color-light-text`, `--color-light-muted`) instead of the `--color-nav-*` variables, which turn dark on the home page. Sign out uses a new `--color-danger` (`#d92d20`) for its red text and icon. The email is `--font-size-xs`, grey, and cut with "…" if long.
+  - **Icons:** `ProfileIcon`, `OrdersIcon`, and `SignOutIcon` were added to `Icons.jsx`. Wishlist reuses the heart.
+  - **Phones:** the hamburger panel shows the same details when signed in (name, smaller email, Profile, Orders, the existing Wishlist row, and a red Sign out), and the Sign in row when not.
+  - **Footer:** its "Sign in" and "Create account" links now go to these two pages.
+  - **Navbar fix found while testing:** on a short page like Sign in, the footer is already in view at the top, so the "slide away at the footer" rule (entry 11) hid the navbar completely. The navbar now only slides away **after the page has been scrolled**, using a new `useScrolled` hook. Scrolling down to the footer still hides it, and scrolling back to the top shows it again.
+- **Key decisions / assumptions:**
+  - Profile, Orders, and Wishlist link to `#` placeholders, because those pages don't exist yet. Sign out stays on the current page.
+  - "The name of the user" is the full name as typed, not just the first name.
+  - There is no "Forgot password" yet, and no error for a wrong password, because passwords are not checked in a demo login.
+- **Files changed:** `src/auth/AuthContext.jsx`, `src/pages/Auth/*`, `src/components/Navbar/UserMenu.jsx`, `src/components/Navbar/Navbar.jsx`, `src/components/Navbar/Navbar.module.css`, `src/hooks/useScrolled.js`, `src/components/Icons/Icons.jsx`, `src/components/Footer/footerData.js`, `src/App.jsx`, `src/main.jsx`, `src/index.css`, `IMPLEMENTATION.md`
+- **Known gaps:** this is a demo, not real security: anyone can "sign in" as anyone, and the data only exists in this browser. Real accounts would need a backend. The team should compare the dropdown and the pages with the original.
+- **Checked in a real headless Chrome at 1440px:** Sign in opens `/login`; the link to Create account works; creating "Rahul Varma" signs in and shows the name in the navbar; the name survives a reload; the dropdown is white (`rgb(255,255,255)`) with the name at 15px, the email at 11px, four icons, the items Profile, Orders, Wishlist, and Sign out in red (`rgb(217,45,32)`); the dropdown works on both the black home navbar and a white-navbar page; `/login` redirects home when signed in; Sign out clears the session; signing in with an unknown email shows "Arjun Sharma"; a saved name ("Priya Metha") comes back on a later sign in; a 3-character password is blocked on Create account; the navbar is visible at the top of `/login`, hides when scrolling to the footer, and returns at the top; and there is no sideways overflow. Screenshots of both pages and the dropdown look as intended. Phone width was not checked.

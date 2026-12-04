@@ -1,13 +1,16 @@
 import { useEffect, useState } from 'react';
-import { Link } from 'react-router-dom';
-import { CartIcon, CloseIcon, HeartIcon, MenuIcon } from '../Icons/Icons';
+import { Link, useLocation } from 'react-router-dom';
+import { useAuth } from '../../auth/AuthContext';
+import { CartIcon, CloseIcon, HeartIcon, MenuIcon, OrdersIcon, ProfileIcon, SignOutIcon } from '../Icons/Icons';
 import { NAV_LINKS } from './navData';
 import useInView from '../../hooks/useInView';
+import useScrolled from '../../hooks/useScrolled';
 import { FOOTER_ID } from '../Footer/Footer';
 import ScrollProgress from '../ScrollProgress/ScrollProgress';
 import NavItemLink from './NavItemLink';
 import SearchBar from './SearchBar';
 import ShopMenu from './ShopMenu';
+import UserMenu from './UserMenu';
 import styles from './Navbar.module.css';
 
 // Must match the breakpoint in Navbar.module.css.
@@ -19,8 +22,15 @@ const DESKTOP_QUERY = '(min-width: 1025px)';
 export default function Navbar({ isHome = true }) {
   const [mobileOpen, setMobileOpen] = useState(false);
   const closeMobile = () => setMobileOpen(false);
-  // Slide the navbar up out of view while the footer is on screen.
+  const { user, signOut } = useAuth();
+  // Remember the page we are on, so signing in can send people back to it.
+  const { pathname } = useLocation();
+  // Slide the navbar up out of view while the footer is on screen, but only after the page has been
+  // scrolled: on a short page (like Sign in) the footer is already in view at the top, and the
+  // navbar has to stay visible there.
   const footerInView = useInView(FOOTER_ID);
+  const scrolled = useScrolled();
+  const hidden = footerInView && scrolled;
 
   // Close the mobile panel on Escape, or when the window grows to desktop size.
   useEffect(() => {
@@ -44,7 +54,7 @@ export default function Navbar({ isHome = true }) {
 
   return (
     <header
-      className={`${styles.header} ${isHome ? styles.headerDark : ''} ${footerInView ? styles.headerHidden : ''}`}
+      className={`${styles.header} ${isHome ? styles.headerDark : ''} ${hidden ? styles.headerHidden : ''}`}
     >
       <ScrollProgress />
       <nav className={styles.nav} aria-label="Main">
@@ -75,9 +85,13 @@ export default function Navbar({ isHome = true }) {
             <CartIcon />
           </a>
 
-          <a href="#sign-in" className={`${styles.signIn} ${styles.desktopOnly}`}>
-            Sign in
-          </a>
+          {user ? (
+            <UserMenu user={user} onSignOut={signOut} />
+          ) : (
+            <Link to="/login" state={{ from: pathname }} className={`${styles.signIn} ${styles.desktopOnly}`}>
+              Sign in
+            </Link>
+          )}
 
           <button
             type="button"
@@ -108,11 +122,45 @@ export default function Navbar({ isHome = true }) {
               Wishlist
             </a>
           </li>
-          <li>
-            <a href="#sign-in" className={styles.mobileLink} onClick={closeMobile}>
-              Sign in
-            </a>
-          </li>
+          {user ? (
+            <>
+              <li className={styles.mobileUser}>
+                <p className={styles.mobileUserName}>{user.name}</p>
+                <p className={styles.mobileUserEmail}>{user.email}</p>
+              </li>
+              <li>
+                <a href="#profile" className={styles.mobileLink} onClick={closeMobile}>
+                  <ProfileIcon />
+                  Profile
+                </a>
+              </li>
+              <li>
+                <a href="#orders" className={styles.mobileLink} onClick={closeMobile}>
+                  <OrdersIcon />
+                  Orders
+                </a>
+              </li>
+              <li>
+                <button
+                  type="button"
+                  className={`${styles.mobileLink} ${styles.mobileSignOut}`}
+                  onClick={() => {
+                    closeMobile();
+                    signOut();
+                  }}
+                >
+                  <SignOutIcon />
+                  Sign out
+                </button>
+              </li>
+            </>
+          ) : (
+            <li>
+              <Link to="/login" state={{ from: pathname }} className={styles.mobileLink} onClick={closeMobile}>
+                Sign in
+              </Link>
+            </li>
+          )}
         </ul>
       </div>
     </header>
