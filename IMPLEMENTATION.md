@@ -40,6 +40,10 @@ src/
 │   │   ├── Footer.jsx        # Black site-wide footer: newsletter, contact, link columns, wordmark
 │   │   ├── footerData.js     # Footer link columns, contact details, social links
 │   │   └── Footer.module.css
+│   ├── TextMarquee/
+│   │   ├── TextMarquee.jsx   # Two big rows of text scrolling right to left, sparkle between words
+│   │   ├── marqueeData.js    # The words for each row and its speed (placeholders for now)
+│   │   └── TextMarquee.module.css
 │   ├── Starfield/
 │   │   ├── Starfield.jsx     # Black space background with twinkling stars
 │   │   └── Starfield.module.css
@@ -601,3 +605,22 @@ npm run build    # production build into dist/
 - **Key decisions:** "a little fainter" was read as roughly halving the opacity (0.6 to 0.3), so the change is easy to see. If that's too faint, 0.4 is a gentler step.
 - **Files changed:** `src/components/HeroCarousel/HeroCarousel.module.css`, `src/index.css`, `IMPLEMENTATION.md`
 - **Known gaps:** the team should compare the brightness with the original.
+
+### 32. Scrolling text rows with sparkle symbols
+- **Date:** 2026-12-04
+- **What was built:** Below the outlined "nexora" on the home page, **two rows of big text scroll from right to left**, forever. A **Gemini-style sparkle symbol** (a four-pointed star with curved sides) sits between every two words. Both rows move right to left, as described.
+- **How it was implemented:**
+  - **Component:** new `TextMarquee`, added to `HomePage` right after the hero carousel. Each row is a full-width `overflow: hidden` window around a `.track` that holds the **same group of words twice**, side by side. The track slides left with a CSS `translateX(0 → -50%)` animation (`linear infinite`). Because the track moves by exactly one group's width, the end frame looks identical to the start frame, so the loop has no jump. Only `transform` is animated, so it stays smooth.
+  - **Even spacing:** each word is followed by its sparkle, with a gap on both sides (`--marquee-gap: 0.4em`), so the sparkle falls between every two words, including at the point where the second copy starts.
+  - **Sparkle:** a new `GeminiSparkIcon` in `Icons.jsx`, a solid four-pointed star drawn as an inline SVG, in lavender (`--color-lavender`). It's sized at `0.6em`, so it scales with the text.
+  - **Big text:** white, bold (700), tight tracking, with a fluid size of `clamp(3rem, 8vw, 7rem)` in the new `--marquee-font-size` token.
+  - **Words and speed:** both live in `marqueeData.js`. Each row has its own `duration`: 45s for row 1 and 55s for row 2, so the rows drift slightly out of step.
+  - **Accessibility:** the duplicate group is `aria-hidden`, so screen readers read each word once. With "reduce motion" turned on in the OS, the rows stop moving.
+  - **Reverse support:** `TextMarquee` takes a `reverse` prop that flips the direction (left to right). It isn't used.
+- **Key decisions / assumptions:**
+  - **The words are placeholders.** Row 1 uses the shop categories (Smartphones, Laptops, Headphones, Smartwatches, Tablets, Accessories). Row 2 uses New launches, Restocks, Exclusive offers, Build your PC, Honest picks. The real text is needed from the team.
+  - "Gemini symbol" was read as the four-pointed sparkle star associated with Gemini. It's lavender here, not the multi-colour gradient version.
+  - Both rows were described as moving right to left, so both do. The `reverse` prop makes it a one-word change if the second row should go the other way.
+  - The text is solid white. It wasn't said whether it should be outlined or coloured.
+- **Files changed:** `src/components/TextMarquee/*`, `src/components/Icons/Icons.jsx`, `src/pages/Home/HomePage.jsx`, `src/index.css`, `IMPLEMENTATION.md`
+- **Known gaps:** real words, and the team should compare the text size, scroll speed, sparkle size and colour, and the gap between the two rows with the original. Checked in a 1440px-wide headless-Chrome screenshot, which shows both rows and the sparkles. The scrolling itself and phone widths haven't been checked.

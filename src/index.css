@@ -86,6 +86,9 @@
   /* Home page: black space with stars */
   --color-space-bg: #000000;
   --hero-wordmark-size: 22vw;
+  /* Scrolling text rows under the hero */
+  --marquee-font-size: clamp(3rem, 8vw, 7rem);
+  --marquee-gap: 0.4em;
   /* Fainter than the carousel so it stays a background detail (was 0.6). */
   --hero-wordmark-opacity: 0.3;
   /* Stars: dim, and drifting upward (seconds for one full loop; far stars are slowest). */
