@@ -1074,3 +1074,12 @@ npm run build    # production build into dist/
 - **Files changed:** `src/components/ScrollRevealText/*`, `src/components/WhyNexora/WhyNexora.jsx`, `src/components/WhyNexora/whyNexoraData.js`, `src/index.css`, `IMPLEMENTATION.md`
 - **Known gaps:** the team should compare the grey shade, text size, and when the reveal starts and ends with the original.
 - **Checked:** in a real headless Chrome at 1440px, scrolling through the paragraph: at the start the first, middle, and last words were all grey; a quarter of the way through, the first word was black; halfway, the middle word was between grey and black while the last was still grey; at the end all were black, and they stayed black after. The text has 32 words and no sideways overflow. A screenshot of the halfway point looks as intended. Phone width was not checked.
+
+### 53. "Why nexora" paragraph at title size
+- **Date:** 2026-12-04
+- **What was built:** The "why nexora" paragraph is **bigger, at the same size as a title**, instead of the smaller size chosen in entry 52 to fit the longer text.
+- **How it was implemented:** `--why-heading-size` in `src/index.css` went from `clamp(1.5rem, 2.8vw, 2.75rem)` back to `clamp(1.75rem, 4.2vw, 3.75rem)`. That is 60px at 1440px wide, instead of 40px, and the same size the section's heading had before the text arrived. Everything else is unchanged, including the grey-to-black reveal as you scroll.
+- **Key decisions:** at this size, the 190-character paragraph wraps to **about six lines** in the right three quarters, instead of the four lines of the earlier placeholder. The reveal is computed from the paragraph's real height, so it still starts when the top of the paragraph is 90% of the way down the screen and ends when its bottom reaches 55% of the way down. It simply takes a bit more scrolling, because the paragraph is taller.
+- **Files changed:** `src/index.css`, `IMPLEMENTATION.md`
+- **Known gaps:** the team should compare the size and the number of lines with the original.
+- **Checked:** in a real headless Chrome at 1440px: the text measured 60px, wraps to six lines, and the colours were grey at the start, partly dark in the middle at the halfway point, and all black at the end, with no sideways overflow. A screenshot of the halfway point looks as intended. Phone width was not checked.
