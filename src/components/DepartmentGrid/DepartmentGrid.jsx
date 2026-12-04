@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 import { SLIDES } from '../HeroCarousel/carouselData';
 import { SHOP_CATEGORIES } from '../Navbar/navData';
 import styles from './DepartmentGrid.module.css';
@@ -18,8 +19,8 @@ export default function DepartmentGrid() {
         const slide = slideFor(category.label);
         return (
           <li key={category.label} className={styles.cell}>
-            <a
-              href={category.href}
+            <Link
+              to={category.to}
               className={styles.box}
               data-cursor="view"
               style={{ '--card-from': slide?.gradient[0], '--card-to': slide?.gradient[1] }}
@@ -32,7 +33,7 @@ export default function DepartmentGrid() {
                 </span>
                 <span className={styles.name}>{category.label}</span>
               </span>
-            </a>
+            </Link>
           </li>
         );
       })}

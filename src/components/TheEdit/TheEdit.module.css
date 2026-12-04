@@ -90,9 +90,10 @@
   color: var(--color-light-text);
 }
 
-/* Placeholder picture: the category's gradient in a rounded box. */
+/* The product's photo in a rounded box (the category's gradient shows if a product has no photo). */
 .image {
   display: block;
+  overflow: hidden;
   aspect-ratio: 4 / 5;
   margin-bottom: var(--space-3);
   background: linear-gradient(150deg, var(--card-from), var(--card-to));
@@ -103,6 +104,15 @@
 .card:hover .image,
 .card:focus-visible .image {
   transform: translateY(-4px);
+}
+
+/* The whole product shows on a white background. */
+.photo {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: var(--color-white);
+  object-fit: contain;
 }
 
 .brand {

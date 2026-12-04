@@ -4,17 +4,19 @@ import { SLIDES } from '../../components/HeroCarousel/carouselData';
 import { CartIcon, TrashIcon } from '../../components/Icons/Icons';
 import { useWishlist } from '../../wishlist/WishlistContext';
 import formatRupees from '../../utils/formatRupees';
+import { findProduct } from '../NewIn/newInData';
 import cart from '../Cart/Cart.module.css';
 import styles from './Wishlist.module.css';
 
 /** One rounded box on the left, laid out like an item in the cart: picture, details, price, and two buttons. */
 function WishlistItem({ item, onMoveToCart, onRemove }) {
-  // The picture is the category photo (the same ones as on the home page).
+  // The picture is the product's own photo, or the category photo.
   const slide = SLIDES.find((candidate) => candidate.label === item.category);
+  const photo = findProduct(item.id)?.image ?? slide?.image;
 
   return (
     <article className={cart.item}>
-      <div className={cart.picture}>{slide?.image && <img src={slide.image} alt="" className={cart.pictureImage} />}</div>
+      <div className={cart.picture}>{photo && <img src={photo} alt="" className={cart.pictureImage} />}</div>
 
       <div className={cart.info}>
         <p className={cart.brand}>{item.brand}</p>

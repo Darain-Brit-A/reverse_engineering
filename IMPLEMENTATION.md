@@ -1545,7 +1545,65 @@ npm run build    # production build into dist/
 - **Known gaps:** the team should compare the wishlist page with the original. The wishlist is only in this browser (no accounts or backend), like the cart.
 - **Checked in a real headless Chrome at 1440px:** an empty wishlist shows its message and the navbar label is just "Wishlist"; hearting OnePlus Buds Pro 2 and Apple iPhone 16 on New in sets `aria-pressed`, fills the hearts, and makes the navbar say "Wishlist, 2 items"; the navbar heart opens `/wishlist` with both boxes (₹9,999 and ₹79,900) and a summary of 2 saved items and ₹89,899; Move to cart on the first leaves 1 item in the wishlist and 1 in the cart; the wishlist survives a reload; Remove brings back the empty state; clicking a filled heart again takes the product out; Move all to cart empties the wishlist and leaves the three products in the cart; the dropdown's Wishlist item opens `/wishlist`; the footer has a link to it; and there is no sideways overflow. Screenshots of the items and the empty state look as intended. Phone width was not checked.
 
-### 73. Shop dropdown redesign: coloured category icons, descriptions, photo with "Browse collection"
+### 73. Partner brand names: black border, filling black on hover
+- **Date:** 2026-12-04
+- **What was built:** In the "Authorized partner" band, each brand name now has a **black border** (the letters are drawn as outlines, with a clear inside), and it **becomes black (filled in) when the mouse is over it**. This replaces the solid black names of entry 71, and the lavender hover of entries 63 and 71.
+- **How it was implemented:** in `BrandMarquee.module.css`, `.brand` has `color: transparent` and `-webkit-text-stroke: var(--brand-stroke) var(--color-black)` (1.5px, pure black), with a short colour transition. The hover and keyboard-focus rule now only sets `color: var(--color-black)`, which fills the letters in black while the black border stays. The `--brand-stroke` token was put back in `src/index.css`. Everything else about the band is unchanged: the names are big and bold, they scroll from right to left, the row pauses while the mouse is over it, each name links to the shop, and a lavender dot sits between them.
+- **Key decisions / assumptions:**
+  - The team's earlier message "the brand names should be black" was first read as solid black letters (entry 71). The new message says the names should have the border and become black on hover, so the border is the default look, in black, and the fill is the hover state.
+  - Pure black (`#000`) is used for both the border and the fill, with no lavender anywhere on the names.
+- **Files changed:** `src/components/BrandMarquee/BrandMarquee.module.css`, `src/components/BrandMarquee/BrandMarquee.jsx`, `src/index.css`, `IMPLEMENTATION.md`
+- **Known gaps:** the team should compare the border thickness (1.5px) with the original.
+- **Checked in a real headless Chrome at 1440px, with a real mouse position:** with the mouse away, a name has a clear fill (`rgba(0,0,0,0)`) and a `1.5px` `rgb(0,0,0)` border; with the mouse over Samsung, its fill is `rgb(0,0,0)` while the names beside it stay outlined; and once the mouse leaves, it goes back to outlined. There is no sideways overflow. A screenshot of the hover looks as intended.
+
+### 74. Double quote above each customer comment
+- **Date:** 2026-12-04
+- **What was built:** In the "customers" section (entries 45 and 50), a **big opening double quote (")** now sits **above each customer's comment**, in lavender, lined up with the left edge of the comment. It shows for all three customers.
+- **How it was implemented:**
+  - `Customers.jsx` puts a new `<span>` with the typographic opening quote mark before the comment inside the review box. It is `aria-hidden`, because it is only decoration and screen readers should read the comment on its own.
+  - In `Customers.module.css`, the box (`.box`) now stacks its content in a column, with the quote on top and the comment under it, vertically centred in the box, instead of centring one line of text. `.quoteMark` is lavender, bold, in a serif font (Georgia) so it looks like a real quotation mark, sized by the new `--customer-quote-size` token (`clamp(3.5rem, 6vw, 5.5rem)`, 86px at 1440px wide). It has a short line box (`line-height: 0.7`, `height: 0.55em`), so the big glyph does not push the comment down, with 8px between it and the comment.
+  - The box height, the comment size, the customer selector, and the fade-in are unchanged.
+- **Key decisions / assumptions:** "Double quotes above their comment" was read as one big opening quote mark above the text, which is the usual look for a testimonial, not a quote mark on each side of the sentence. The quote shows in lavender, the brand colour, because no colour was given. If both opening and closing quotes are wanted, tell us.
+- **Files changed:** `src/components/Customers/Customers.jsx`, `src/components/Customers/Customers.module.css`, `src/index.css`, `IMPLEMENTATION.md`
+- **Known gaps:** the team should compare the quote's size and colour with the original.
+- **Checked in a real headless Chrome at 1440px:** for each of the three customers, the quote mark is above the comment (8px gap), has the same left edge as the comment, is lavender (`rgb(90,112,240)`) at 86px, and fits inside the 280px box together with the comment; it is hidden from screen readers; and there is no sideways overflow. A screenshot looks as intended. Phone width was not checked.
+
+### 75. The home page uses the shop's real products, with their photos
+- **Date:** 2026-12-04
+- **What was built:** The sample products made up for the home page (invented brands such as Vertex, Aero, Nova, and Horizon) are **removed**. "The edit" and the Spotlight cards now show **the shop's own products** (from the New in page), each with its **own photo**: **OnePlus Buds Pro 2, Apple iPhone 16, Samsung Galaxy S25+, OnePlus 13, and iPhone 16 Pro Max**. The shop tiles, the cart, and the wishlist show the same photos.
+- **How it was implemented:**
+  - **Photos:** copies of the photos in the `pics` folder were put in `src/assets/products/` with tidy names (for example `samsung-galaxy-s25-plus.jpg`), so the site can load them. The originals in `pics/` are untouched. Each shop product in `newInData.js` now has an `image`, and a small `findProduct(id)` helper finds a product by its id (the cart and wishlist keep only the id, so they look the photo up).
+  - **"The edit":** `editData.js` no longer has its own sample products. Each tab picks four of the shop's products with the shop's own sorting: **Editor's picks** are the highest rated, **Trending** the most reviewed, and **Just landed** the newest. Because the shop has only five products so far, the tabs overlap, but each shows a different set in a different order. When the shop gets more products, the tabs show more without any change here. The cards show the photo (the whole product, on white, in a rounded box), the brand, the name, and the price, and they link to the shop.
+  - **Spotlight:** `spotlightData.js` uses the shop's products directly (newest first), so there are five cards instead of six. The photo covers the whole card, with only the name and price on it, as before. They also link to the shop.
+  - **Shop tiles:** `ProductTile` shows the product's photo (the whole product on white, growing a little on hover) and keeps the old gradient-and-icon art for any product without a photo.
+  - **Cart and wishlist:** item boxes show the product's own photo, falling back to the category photo, and then to a gradient (for a PC build).
+- **Key decisions / assumptions:**
+  - "Remove what you made like the products and put the shop's products there" was read as replacing the sample products on the home page with the shop's real ones, which also removes the sample data itself.
+  - Using the team's own product photos from `pics` also answers the earlier question about images for these products. No internet images were needed, so none were added.
+  - The photos are small files (about 6 to 100 KB), so they look a little soft on large cards. Bigger photos can replace the files in `src/assets/products/` with the same names.
+- **Files changed:** `src/assets/products/*`, `src/pages/NewIn/newInData.js`, `src/components/NewIn/ProductTile.jsx`, `src/components/NewIn/NewIn.module.css`, `src/components/TheEdit/editData.js`, `src/components/TheEdit/TheEdit.jsx`, `src/components/TheEdit/TheEdit.module.css`, `src/components/Spotlight/spotlightData.js`, `src/components/Spotlight/SpotlightShowcase.jsx`, `src/components/Spotlight/SpotlightShowcase.module.css`, `src/pages/Cart/CartItem.jsx`, `src/pages/Wishlist/WishlistPage.jsx`, `IMPLEMENTATION.md`
+- **Known gaps:** only five products exist, so the three tabs overlap. The team should compare the photo framing with the original.
+- **Checked in a real headless Chrome at 1440px:** none of the 12 sample brand names is left anywhere on the home page; "The edit" shows iPhone 16 Pro Max, Apple iPhone 16, Samsung Galaxy S25+, and OnePlus 13 under Editor's picks, Apple iPhone 16, iPhone 16 Pro Max, OnePlus Buds Pro 2, and Samsung Galaxy S25+ under Trending, and OnePlus Buds Pro 2, Apple iPhone 16, Samsung Galaxy S25+, and OnePlus 13 under Just landed, all with their photos loaded; Spotlight shows the five products with loaded photos; the five shop tiles have loaded photos; and the cart shows the Samsung's own photo. Screenshots look as intended. Phone width was not checked.
+
+### 76. Brands and departments open the shop filtered
+- **Date:** 2026-12-04
+- **What was built:** Clicking something in the home page now opens the shop (the New in page) **showing only that**:
+  - each **brand in "Authorized partner"** (Sony, Samsung, Bose, Dell, OnePlus) filters the shop to that brand,
+  - each **department box** (Smartphones, Laptops, Headphones, Smartwatches, Tablets, Accessories) filters the shop to that category,
+  - the **Shop dropdown** in the navbar and the **Shop column in the footer** use the same category links.
+  This replaces the plain link to the shop in entry 63 and the `#` placeholders on the departments (entry 38).
+- **How it was implemented:**
+  - **Links:** `navData.js` has the helpers `categoryLink(name)` (`/new-in?category=Smartphones`) and `brandLink(name)` (`/new-in?brand=Samsung`). `SHOP_CATEGORIES` now holds a `to` link for each category instead of a `#` anchor. The department boxes, the dropdown, the footer, and the brand names all use them as router links.
+  - **The shop page:** `NewInPage` already read `?category=` (added for the hero slides). It now also reads `?brand=`, and applies both as the starting filters. The sidebar shows the matching category and brand ticked, and the count line says how many products match. Following another filtered link while already on the shop page switches the filter too. **Sony** was added to the shop's brand list (it was missing), so the sidebar can show it ticked.
+  - **Footer highlight:** a link with a filter in it is not "the current page", so `NavItemLink` draws links with a `?` in them as plain links. Without that, every footer Shop link would light up whenever the shop page was open.
+- **Key decisions / assumptions:**
+  - "Do the same for smartphones and everything in departments" was read as the six department boxes opening the shop filtered by category. The Shop dropdown and the footer links were switched to the same links, so a category link behaves the same everywhere.
+  - **The shop only has a few products so far:** Smartphones show 4, Headphones 1, and Laptops, Smartwatches, Tablets, and Accessories none. By brand, OnePlus shows 2, Samsung 1, and Sony, Bose, and Dell none. The empty ones show the shop's existing "No products match your filters." message. They fill in as products are added.
+- **Files changed:** `src/components/Navbar/navData.js`, `src/components/Navbar/ShopMenu.jsx`, `src/components/Navbar/NavItemLink.jsx`, `src/components/DepartmentGrid/DepartmentGrid.jsx`, `src/components/Footer/footerData.js`, `src/components/BrandMarquee/BrandMarquee.jsx`, `src/components/BrandMarquee/brandData.js`, `src/pages/NewIn/NewInPage.jsx`, `IMPLEMENTATION.md`
+- **Known gaps:** a nicer message for an empty brand or category (for example "No Sony products yet"), once the team says what it should say.
+- **Checked in a real headless Chrome at 1440px:** the six department boxes open `/new-in?category=…` with 4, 0, 1, 0, 0, and 0 products and the matching category ticked; the five brands open `/new-in?brand=…` with 0, 1, 0, 0, and 2 products (Samsung shows the Galaxy S25+, and OnePlus shows the Buds Pro 2 and OnePlus 13) with the matching brand ticked; the dropdown (desktop and phone menu) and footer Shop links have the same category links, and none of the footer links is marked as the current page; and opening the footer's Headphones link while on `/new-in?brand=Samsung` switches the filter to Headphones. There is no sideways overflow. Phone width was not checked.
+
+### 77. Shop dropdown redesign: coloured category icons, descriptions, photo with "Browse collection"
 - **Date:** 2026-12-04
 - **What was built:** A new look for the navbar's Shop dropdown:
   - a white box with a grey **"CATEGORIES"** title at the top left
@@ -1586,7 +1644,7 @@ npm run build    # production build into dist/
     - no console errors
   - Not compared with the original yet.
 
-### 74. 24-product catalogue with photos and pages, and a product detail page with a 3D "Open up" view
+### 78. 24-product catalogue with photos and pages, and a product detail page with a 3D "Open up" view
 - **Date:** 2026-12-04
 - **What was built:**
   - The Explore Catalogue (New in) page now lists the team's 24 products in the same tile format, 12 per page (4 rows of 3) over 2 pages, and every filter, search, and sort works on all of them.
@@ -1689,7 +1747,21 @@ npm run build    # production build into dist/
     - Add to cart storing the colour and quantity, and Buy now going to `/checkout`
     - an unknown product, no sideways scroll at 375px, and no console errors
   - Not compared with the original yet.
-### 75. Project report (Word) with screenshot placeholders
+
+### 79. Merge of the product-page branch with the home-page product changes
+- **Date:** 2026-12-04
+- **What was built:** The teammate's `feat/product-page` branch (entries 77 and 78: the 24-product catalogue, pages, product detail page, and new Shop dropdown) was merged with entries 75 and 76 (the home page using the shop's products, and brand and department links that filter the shop).
+- **How it was implemented:**
+  - **Catalogue:** the shared `src/data/products.js` (24 products) is now the single list of products. `newInData.js` re-exports it and keeps `findProduct(id)` for the cart and wishlist photos. The brand list is built from the catalogue, so Sony, Bose, and Dell are in it, and the partner brand links now find products.
+  - **Photos:** the teammate's photos were kept, except for **Apple iPhone 16** and **Samsung Galaxy S25+**, which now use the team's own photos from `pics` (the catalogue had a generic phone photo and the S25 Ultra photo for them). Where both branches added a file with the same name (`iphone-16-pro-max.jpg`, `oneplus-13.jpg`), the teammate's file was kept. The extra copy `oneplus-buds-pro-2.jpeg` was removed, since the catalogue uses its own `.jpg`.
+  - **Shop tile and dropdown:** the teammate's versions were kept (the photo opens the product page, and the dropdown has descriptions). `navData.js` keeps the `categoryLink`/`brandLink` helpers used by the department boxes, footer, and partner brands.
+  - **Spotlight:** it now shows the six newest products instead of all 24, so the scroll is as long as before.
+- **Key decisions:** the teammate's catalogue wins, because the product page depends on it. Only the two wrong photos were swapped.
+- **Files changed:** `src/data/products.js`, `src/pages/NewIn/newInData.js`, `src/components/Navbar/navData.js`, `src/components/Navbar/ShopMenu.jsx`, `src/components/NewIn/ProductTile.jsx`, `src/components/NewIn/NewIn.module.css`, `src/components/Spotlight/spotlightData.js`, `src/assets/products/*`, `IMPLEMENTATION.md`
+- **Known gaps:** the cards in "The edit" and the Spotlight still open the shop, not the new product page.
+- **Checked in Chrome (Claude in Chrome) at desktop width:** `/new-in?brand=Sony` shows 4 Sony products with no broken photos, `/new-in?category=Laptops` shows the MacBook Pro and Dell XPS, the iPhone 16 product page shows the team's photo, the home page's "The edit" photos load, Spotlight has 6 cards, the department and dropdown links point to the filtered shop, and the console shows no errors.
+
+### 80. Project report (Word) with screenshot placeholders
 - **Date:** 2026-12-04
 - **What was built:** A 23-page project report for the hackathon, `docs/Nexora_Project_Report.docx`. Wherever a picture belongs, it has a `<screenshot>` placeholder box saying exactly what to capture, so the team can drop in the pictures.
 - **How it was implemented:**

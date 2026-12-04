@@ -1,6 +1,5 @@
 import airpodsImage from '../assets/categories/accessories.jpg';
 import appleWatchImage from '../assets/categories/smartwatches.jpg';
-import iphoneImage from '../assets/categories/smartphones.jpg';
 import ipadImage from '../assets/categories/tablets.jpg';
 import macbookImage from '../assets/categories/laptops.jpg';
 import sonyHeadphonesImage from '../assets/categories/headphones.jpg';
@@ -12,6 +11,8 @@ import galaxyS25UltraImage from '../assets/products/galaxy-s25-ultra.jpg';
 import galaxyTabImage from '../assets/products/galaxy-tab-s10-ultra.jpg';
 import galaxyWatchImage from '../assets/products/galaxy-watch-7.jpg';
 import galaxyFoldImage from '../assets/products/galaxy-z-fold.jpg';
+import iphone16Image from '../assets/products/apple-iphone-16.avif';
+import galaxyS25PlusImage from '../assets/products/samsung-galaxy-s25-plus.jpg';
 import iphoneProMaxImage from '../assets/products/iphone-16-pro-max.jpg';
 import magsafeImage from '../assets/products/magsafe-charger.jpg';
 import oneplus13Image from '../assets/products/oneplus-13.jpg';
@@ -77,7 +78,7 @@ export const PRODUCTS = [
     price: 79900,
     mrp: 89900,
     isNew: true,
-    image: iphoneImage,
+    image: iphone16Image,
     model: 'phone',
     description:
       'A16 Bionic, a 48 MP Fusion camera, the new Camera Control button and Apple Intelligence, in a colour-infused glass and aluminium design.',
@@ -112,7 +113,7 @@ export const PRODUCTS = [
     price: 99999,
     mrp: 109999,
     isNew: true,
-    image: galaxyS25UltraImage,
+    image: galaxyS25PlusImage,
     model: 'phone',
     description:
       'A bigger 6.7" QHD+ display, Snapdragon 8 Elite for Galaxy, Galaxy AI tools and a 4,900 mAh battery with 45 W fast charging.',

@@ -6,6 +6,9 @@ export { PRODUCTS };
 // Products per page: 4 rows of 3.
 export const PAGE_SIZE = 12;
 
+/** Finds a catalogue product by its id (the cart and wishlist keep only the id, not the photo). */
+export const findProduct = (id) => PRODUCTS.find((product) => product.id === id);
+
 export const CATEGORIES = ['Accessories', 'Headphones', 'Laptops', 'Smartphones', 'Smartwatches', 'Tablets'];
 // Every brand in the catalogue, A to Z.
 export const BRANDS = [...new Set(PRODUCTS.map((product) => product.brand))].sort();

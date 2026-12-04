@@ -1,14 +1,16 @@
+import { categoryLink } from '../Navbar/navData';
+
 // Footer link columns. `to` is a React Router page; `href` is a placeholder until that page exists.
 export const FOOTER_COLUMNS = [
   {
     title: 'Shop',
     links: [
-      { label: 'Smartphone', href: '#smartphones' },
-      { label: 'Laptops', href: '#laptops' },
-      { label: 'Headphones', href: '#headphones' },
-      { label: 'Smartwatches', href: '#smartwatches' },
-      { label: 'Tablets', href: '#tablets' },
-      { label: 'Accessories', href: '#accessories' },
+      { label: 'Smartphone', to: categoryLink('Smartphones') },
+      { label: 'Laptops', to: categoryLink('Laptops') },
+      { label: 'Headphones', to: categoryLink('Headphones') },
+      { label: 'Smartwatches', to: categoryLink('Smartwatches') },
+      { label: 'Tablets', to: categoryLink('Tablets') },
+      { label: 'Accessories', to: categoryLink('Accessories') },
     ],
   },
   {
