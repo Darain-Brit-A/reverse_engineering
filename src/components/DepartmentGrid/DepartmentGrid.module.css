@@ -85,8 +85,18 @@
   object-fit: cover;
 }
 
+/* Dark shade at the bottom so the white name stays readable on light photos. */
+.box::after {
+  content: '';
+  position: absolute;
+  inset: 45% 0 0;
+  background: linear-gradient(transparent, rgb(0 0 0 / 0.55));
+  pointer-events: none;
+}
+
 .name {
   position: relative;
+  z-index: 1;
   font-size: var(--font-size-lg);
   font-weight: 700;
   letter-spacing: -0.02em;

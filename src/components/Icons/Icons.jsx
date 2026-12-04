@@ -128,6 +128,15 @@ export function BoltIcon(props) {
   );
 }
 
+// Mouse-pointer arrow (used for the "Drag the ring" hint).
+export function PointerIcon(props) {
+  return (
+    <Icon size={16} {...props}>
+      <path d="M5 3.5 18.5 11l-6 1.6-2.6 5.9L5 3.5Z" />
+    </Icon>
+  );
+}
+
 export function FilterIcon(props) {
   return (
     <Icon size={16} {...props}>

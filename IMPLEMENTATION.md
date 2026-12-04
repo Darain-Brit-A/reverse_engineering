@@ -19,14 +19,18 @@ How the Nexora website was built and why. Every change is documented here (see R
 src/
 ├── main.jsx                  # React entry point (wraps App in BrowserRouter)
 ├── App.jsx                   # Page layout: navbar + routed <main>
+├── assets/
+│   └── categories/           # The 6 category photos (copied from pics/ with simple names)
 ├── index.css                 # Design tokens (colours, spacing, fonts) and base styles
 ├── components/
 │   ├── BubbleCursor/
 │   │   ├── BubbleCursor.jsx  # Site-wide lavender dot + trailing ring cursor
 │   │   └── BubbleCursor.module.css
 │   ├── HeroCarousel/
-│   │   ├── HeroCarousel.jsx  # Home hero: cycling texts + 3D ring of 6 images
-│   │   ├── carouselData.js   # The 6 slides (text, image, placeholder gradient)
+│   │   ├── HeroCarousel.jsx  # Home hero: rotation, 12s auto-switch, cursor tilt, scroll-out
+│   │   ├── CarouselWheel.jsx # Big 3D wheel of slides + draggable floor ring + light
+│   │   ├── HeroPanel.jsx     # Left info panel (index, label, title, text, Shop button)
+│   │   ├── carouselData.js   # The 6 slides (colour, texts, photo, gradient)
 │   │   └── HeroCarousel.module.css
 │   ├── Icons/Icons.jsx       # Inline SVG icons
 │   ├── Navbar/
@@ -1113,3 +1117,95 @@ npm run build    # production build into dist/
 - **Files changed:** `src/components/TextMarquee/marqueeData.js`, `IMPLEMENTATION.md`
 - **Known gaps:** the team should compare the speed with the original.
 - **Checked:** in a real headless Chrome at 1440px, comparing the rows' positions two seconds apart: they moved about 64 pixels in 2 seconds, and row 1 still moved right to left while row 2 moved left to right.
+
+### 56. Home hero rebuilt: big draggable 3D wheel with a side panel
+- **Date:** 2026-12-04
+- **What was built:** A new home hero that replaces the cycling text column and the small ring.
+  - **Left side panel**, one block per category. Each block has:
+    - **"01/06"** in grey, then the category name in its colour
+    - a big white title with an italic word or line
+    - a grey description
+    - a white rounded **"Shop <category>"** button with an arrow in the category colour
+    - **"Browse all 6 categories"** in grey
+  - **Right: a large 3D wheel** of the six category slides. The active slide sits at the front, and the wheel extends to the right. The 4 neighbouring slides are visible; the one directly opposite the active slide is hidden. Slides moving left fade into the panel, and slides coming back emerge from it.
+  - **A big glowing ring** on the floor that the slides stand on. **Drag it** (hold and move) to turn the wheel across the slides. Below it is an arrow-pointer icon with **"DRAG THE RING"** in grey.
+  - **Colour light from the centre of the ring:**
+    - Smartphones: lavender
+    - Laptops: blue
+    - Headphones: orange
+    - Smartwatches: neon "doomsday" green
+    - Tablets: pink
+    - Accessories: cyan
+    - The ring, the light, the slide's border glow, the panel label, and the arrow all use the active category's colour.
+  - **Auto-switch every 12 seconds.**
+  - **Slight tilt towards the cursor:** move up and the whole wheel, ring included, leans up; move down and it leans down. Left and right add a small sideways lean.
+  - **Scroll-out:** scrolling down shrinks the wheel and moves it out of sight, while the panel and its text fade away.
+  - **Real photos:** the slides now show the team's category photos from `pics/`.
+- **How it was implemented:**
+  - **Components:** `HeroCarousel` (state and effects), `CarouselWheel` (3D wheel, ring, light, hint), `HeroPanel` (text blocks). `SLIDES` in `carouselData.js` gained `color`, `title` (lines of parts, `{ italic }` for italic words), `description`, and `cta`. The old `headline` field was removed; only the hero used it.
+  - **Shared data kept compatible:** `label`, `image`, and `gradient` are unchanged, so the Shop dropdown, department boxes, Spotlight, and The edit keep working. Setting `image` means **the Shop dropdown preview and the department boxes now show the real photos too** (team choice).
+  - **Photos:** the six category photos were copied from `pics/` into `src/assets/categories/` with simple names (`smartphones.jpg`, `laptops.webp`, ...) and imported, so Vite bundles and caches them. `pics/` is untouched.
+  - **Wheel geometry (CSS 3D, no new libraries):**
+    - Slides stand around a circle (`rotateY(i × 60°) translateZ(380px)`).
+    - The wheel is tipped 14° so we look down on it slightly.
+    - Each slide then turns back by the wheel angle, so it always faces the viewer and the side slides are never mirrored. This works smoothly because the wheel angle `--ring-rotation` is a registered `@property <angle>`, so the browser animates it and every slide's counter-turn follows.
+    - The opposite slide (3 positions away) gets `opacity: 0`.
+  - **Light:** a coloured radial glow on the floor plane plus a soft vertical beam rising from the centre. `--active-color` is a registered `@property <color>`, so the light and ring cross-fade between category colours.
+    - The beam deliberately has no `mix-blend-mode`: blending forces its parent to flatten and collapses the 3D wheel to 2D. Found and fixed during testing.
+  - **Fading into the panel:** a `mask-image` gradient on the wheel layer (transparent at 22% → solid at 48% of the width). Cards fade out as they pass under the panel without covering the starfield.
+  - **Dragging:** the floor ring is a 3D-rotated disc and acts as the drag handle.
+    - It uses pointer capture. Each pixel dragged turns the wheel 0.22° live, with no transition.
+    - On release it snaps to the nearest slide with an eased 1.1s turn.
+    - It's also keyboard accessible as a `role="slider"`: arrow keys move between slides, and screen readers hear "Smartphones, 1 of 6".
+    - Clicking a slide still brings it to the front the short way round.
+  - **Auto-switch:** a 12s `setTimeout` that restarts whenever the slide changes. It pauses while the mouse is over the hero or the ring is being dragged (team choice).
+  - **Cursor tilt and scroll-out** write CSS variables (`--tilt-x`, `--tilt-y`, `--scroll-p`) straight onto the hero element, so moving or scrolling never re-renders React.
+    - Tilt is at most ±4° up/down and ±3° sideways, eased over 0.7s.
+    - Scroll progress runs from 0 to 1 over the first 70% of the hero's height. The wheel scales down to 45%, rises, and fades; the panel fades out faster and lifts.
+    - Mouse only; turned off for reduced-motion users.
+  - **Panel:** all six blocks share one grid cell and cross-fade with a slight rise. Inactive blocks are `aria-hidden` and `inert`, so their links can't be tabbed to. "Shop …" and "Browse all 6 categories" link to the New in catalogue for now.
+  - **Tokens and icons:** added `--color-cat-*` for the six category colours to `index.css` (Smartphones reuses `--color-lavender`), and `PointerIcon` to `Icons.jsx`.
+- **Key decisions:**
+  - Team answers (Rule 3):
+    - **Layout:** panel on the left, wheel centre-right, slides fading into and out of the panel.
+    - **Photos:** used everywhere the slide data is shown.
+    - **Colours:** one colour per category. Headphones is orange for the light, label, and arrow, though the text said yellow in one place. The Tablets arrow is pink, though the text said lavender.
+    - **Auto-switch:** pauses on hover and while dragging; a drag snaps to the nearest slide.
+  - Assumptions:
+    - Neon green `#39ff14` for "doomsday green".
+    - Dragging left moves to the next slide, so the wheel follows your hand.
+    - The info texts are the team's, with small punctuation fixes, e.g. "notifications, on your wrist." and "Workstation…" capitalised.
+    - The design targets laptop screens. Smaller screens get scaled-down sizes and a stacked panel, but were not designed in detail.
+- **Files changed:** `src/components/HeroCarousel/*`, `src/assets/categories/*`, `src/components/Icons/Icons.jsx`, `src/index.css`, `IMPLEMENTATION.md`
+- **Known gaps:**
+  - On a 6-slide circle the front-side slides and back-side slides share the same left/right position, so they overlap a little (back ones higher and dimmer).
+  - Headless screenshots can't show the hover tilt animation itself; the values were checked instead.
+  - Checked locally in headless Chrome at 1440×900:
+    - the default slide and the opposite slide hidden
+    - dragging the ring 300px left switches to Laptops and the panel follows
+    - tilt values at the top and bottom of the hero
+    - the auto-switch after 12s
+    - scroll-out progress
+    - no console errors and no sideways scrolling
+  - Not compared with the original yet.
+
+### 57. Readable names on department photos
+- **Date:** 2026-12-04
+- **What was built:** A soft dark shade at the bottom of each department box, so the white category name stays readable now that the boxes show real photos (entry 56). Without it, "Laptops" disappeared into the white laptop photo.
+- **How it was implemented:** a `.box::after` overlay in `DepartmentGrid.module.css`: a gradient from transparent to `rgb(0 0 0 / 0.55)` over the bottom 55% of the box. The `.name` sits above it (`z-index: 1`), and the overlay ignores clicks.
+- **Key decisions:** a gradient instead of a solid label background keeps the photos visible and matches the overlay used on the hero wheel slides.
+- **Files changed:** `src/components/DepartmentGrid/DepartmentGrid.module.css`, `IMPLEMENTATION.md`
+- **Known gaps:** the Shop dropdown preview also shows the photos now; its label was not checked against every photo.
+
+### 58. Merge: home hero wheel branch with the latest home page work
+- **Date:** 2026-12-04
+- **What was built:** Merged the teammate's `feat/home-hero-wheel` branch (entries 56 and 57: the rebuilt draggable 3D wheel hero and the readable department names) into `main`, together with the home page work from entries 50–55 (customer names, smaller and slower scrolling rows, the "why nexora" paragraph, and the grey-to-black reveal). It was the only remote branch not yet in `main`.
+- **How it was implemented:**
+  - Only `IMPLEMENTATION.md` conflicted, because both sides numbered new entries 50 and 51. The entries made here keep 50–55, and the teammate's two entries were renumbered to **56** and **57**. Their text is unchanged, apart from one reference, "(entry 50)", which now says 56. `src/index.css` and all the code files merged automatically.
+  - The teammate's hero **replaces the carousel code** from the earlier entries (13, 14, 30, and 31). The 2.5D tilt and the first hero layout are therefore superseded by their wheel. The parts around the hero are unchanged: the starfield, the glowing ring below, the faint outlined "nexora", and the "View" cursor on the wheel cards.
+  - The category photos in `src/assets/categories/` are now used by the department boxes and the hero through the shared `SLIDES` list. `pics/` (entry 49) still holds the originals.
+  - No new packages. The production build passes.
+- **Key decisions:** merged instead of rebasing, so shared history isn't rewritten (Rule 2). The team asked for everything to be merged, and no other remote branch is left unmerged.
+- **Files changed:** `IMPLEMENTATION.md`
+- **Known gaps:** the team should look over the home page once, since the hero changed underneath the sections that follow it.
+- **Checked:** the production build passes. In a real headless Chrome at 1440px, the home page shows the new wheel hero with the starfield, the outlined "nexora", and the scrolling rows, and the "why nexora" reveal still turns grey to black on scroll. The pages `/offers`, `/pc-builder`, and `/new-in` all load.
