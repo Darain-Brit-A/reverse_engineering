@@ -1,11 +1,13 @@
-import { Route, Routes } from 'react-router-dom';
+import { Route, Routes, useLocation } from 'react-router-dom';
 import Navbar from './components/Navbar/Navbar';
 import OffersPage from './pages/Offers/OffersPage';
 
 export default function App() {
+  const { pathname } = useLocation();
+
   return (
     <>
-      <Navbar />
+      <Navbar isHome={pathname === '/'} />
       <main id="main">
         <Routes>
           <Route path="/" element={null} />

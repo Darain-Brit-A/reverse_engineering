@@ -74,7 +74,57 @@ npm run build    # production build into dist/
 - **Files changed:** `package.json`, `vite.config.js`, `index.html`, `.gitignore`, `src/main.jsx`, `src/App.jsx`, `src/index.css`, `src/components/Icons/Icons.jsx`, `src/components/Navbar/*`, `README.md`, `IMPLEMENTATION.md`
 - **Known gaps:** not compared with the original site yet. The team needs to check spacing, font sizes, the search bar width, and the dropdown style against it. The search doesn't do anything yet, and there's no cart count badge.
 
-### 2. Offers page, routing, and light navbar
+### 2. Navbar refinements: logo mark, bigger search, icons
+- **Date:** 2026-12-04
+- **What was built:** Changes to the navbar based on the team's feedback:
+  - A rounded box with a capital **N** to the left of "Nexora". The box is **white with a black N on the home page** and **black with a white N on other pages**.
+  - A bigger search bar with the placeholder **"Search devices, brands..."** and a small rounded **"/"** key box at the end.
+  - The word "Wishlist" removed. The wishlist is now just the heart icon.
+  - A different cart icon: a shopping bag instead of a trolley.
+- **How it was implemented:**
+  - **Logo mark:** a `<span>` inside the logo link, 34×34px with an 8px radius. `Navbar` takes an `isHome` prop (default `true`) that switches between the `logoMarkLight` and `logoMarkDark` classes. The mark is `aria-hidden` because the link text "Nexora" already names it.
+  - **Search:** on desktop the search form now grows to fill the free space in the actions group (`flex: 1`, between 200px and 420px wide), and the input is 40px tall with a larger font. The "/" box is a `<kbd>` element positioned at the right edge of the input. It hides while the input is focused, and the browser's built-in clear "×" is hidden so they don't overlap. `SearchBar` takes a `shortcut` prop: when it's on, pressing **/** anywhere on the page (except while typing in a field) focuses the search bar. That's what the "/" hint suggests. The mobile search bar doesn't show the hint, since phones have no keyboard shortcut.
+  - **Wishlist:** icon-only link with `aria-label="Wishlist"` for screen readers. In the mobile menu panel it still shows the word "Wishlist" next to the heart, because that panel is a text list.
+  - **Cart:** replaced the `CartIcon` SVG with a shopping-bag outline.
+- **Key decisions:**
+  - There's no routing yet, so "home page vs other pages" is controlled by the `isHome` prop. Once pages are added, set it from the current route. Choosing a router is a major choice to ask the team about (Rule 3).
+  - The black logo box gets a thin dark-grey border, because otherwise it would be invisible on the black navbar.
+  - The new cart icon's shape wasn't specified, so a shopping bag was chosen. Easy to swap if the original uses something else.
+- **Files changed:** `src/components/Navbar/Navbar.jsx`, `src/components/Navbar/SearchBar.jsx`, `src/components/Navbar/Navbar.module.css`, `src/components/Icons/Icons.jsx`, `IMPLEMENTATION.md`
+- **Known gaps:** the team needs to compare the logo box size, the search bar width, and the cart icon with the original.
+
+### 3. Logo hover colour
+- **Date:** 2026-12-04
+- **What was built:** Hovering over the Nexora logo turns the N box lavender (`#6d7fea`).
+- **How it was implemented:** added a `--color-lavender: #6d7fea` design token in `src/index.css`. In `Navbar.module.css`, `.logo:hover .logoMark` (and `:focus-visible`, so keyboard users see it too) sets the box background and border to lavender and the N to white, with a 150ms colour transition. It works the same for the white (home) and black (other pages) versions of the box.
+- **Key decisions:** the description said the icon turns lavender, so the box background changes colour. The N turns white so it stays readable on lavender. The "Nexora" text stays white.
+- **Files changed:** `src/index.css`, `src/components/Navbar/Navbar.module.css`, `IMPLEMENTATION.md`
+- **Known gaps:** the team should confirm the N should be white on hover.
+
+### 4. Logo text turns lavender on hover
+- **Date:** 2026-12-04
+- **What was built:** On hover, the "Nexora" text now also turns lavender (`#6d7fea`), not just the N box. This replaces the decision in entry 3 to keep the text white.
+- **How it was implemented:** added `.logo:hover` / `.logo:focus-visible { color: var(--color-lavender) }` with a 150ms colour transition on `.logo`, in `Navbar.module.css`. The box still turns lavender with a white N.
+- **Key decisions:** team feedback: the whole logo (box and text) goes lavender on hover.
+- **Files changed:** `src/components/Navbar/Navbar.module.css`, `IMPLEMENTATION.md`
+- **Known gaps:** None.
+
+### 5. Logo: bottom-to-top lavender fill, lowercase "nexora"
+- **Date:** 2026-12-04
+- **What was built:** Corrections from the team:
+  - The "nexora" text does **not** turn lavender on hover. This reverts entry 4.
+  - On hover, the lavender **fills the box slowly from bottom to top**, instead of an instant colour change.
+  - The brand name is lowercase: **"nexora"**. The box still shows a capital **N**.
+- **How it was implemented:**
+  - Removed the `.logo:hover { color }` rule, so the text stays white.
+  - The box now has a lavender `linear-gradient` background layer anchored to the bottom (`background-position: bottom`) at `background-size: 100% 0%`. On hover it animates to `100% 100%`, so the colour rises from the bottom edge to the top. The base white/black colour sits underneath as `background-color`. The N changes to white and the border to lavender at the same speed.
+  - Added a `--transition-fill: 400ms ease` token for this slower animation, separate from `--transition-fast`.
+  - Changed the link text in `Navbar.jsx` from "Nexora" to "nexora".
+- **Key decisions:** the fill uses an animated background layer instead of an extra element, so the markup stays the same and the rounded corners clip it automatically. 400ms was chosen for "slowly". The exact speed can be tuned in the token.
+- **Files changed:** `src/index.css`, `src/components/Navbar/Navbar.module.css`, `src/components/Navbar/Navbar.jsx`, `IMPLEMENTATION.md`
+- **Known gaps:** the team should compare the fill speed with the original.
+
+### 6. Offers page, routing, and light navbar
 - **Date:** 2026-12-04
 - **What was built:** The **Offers** page ("Deals & Promotions"), opened from the Offers link in the navbar. The navbar was also restyled from black to white across the whole site.
   - A centred bold title "Deals & Promotions" and a centred paragraph: "Unlock promotional codes and store discounts on premium electronics."
@@ -110,3 +160,13 @@ npm run build    # production build into dist/
   - Lavender `#c4bff7` text on a light lavender badge has low contrast (below WCAG AA). It is kept as specified.
   - If the clipboard is blocked (non-HTTPS origins other than localhost), the button doesn't change.
   - When deployed, a static host needs a fallback to `index.html` so a refresh on `/offers` works.
+
+### 7. Merge: navbar refinements + Offers routing
+- **Date:** 2026-12-04
+- **What was built:** Merged the teammate's navbar work (entries 2–5) with the Offers page and routing (entry 6).
+- **How it was implemented:**
+  - The logo keeps the teammate's N box and lowercase "nexora", but is now a React Router `Link` to `/` instead of a plain `<a>`, so it doesn't reload the page.
+  - `App.jsx` now sets `Navbar`'s `isHome` prop from the current route (`useLocation().pathname === '/'`). Entry 2 asked for this once routing existed: the logo box is white on the home page and black on other pages, such as `/offers`.
+- **Key decisions:** merged instead of rebasing, so shared history isn't rewritten (Rule 2). Entry 6 was renumbered from 2 because both branches had used number 2.
+- **Files changed:** `src/components/Navbar/Navbar.jsx`, `src/App.jsx`, `IMPLEMENTATION.md`
+- **Known gaps:** the black logo box was designed for the old black navbar. On the new white navbar the team should check that it still looks right on `/offers`.

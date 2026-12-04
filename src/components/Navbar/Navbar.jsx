@@ -10,7 +10,10 @@ import styles from './Navbar.module.css';
 // Must match the breakpoint in Navbar.module.css.
 const DESKTOP_QUERY = '(min-width: 1025px)';
 
-export default function Navbar() {
+/**
+ * @param {boolean} isHome  The logo box is white on the home page and black on other pages.
+ */
+export default function Navbar({ isHome = true }) {
   const [mobileOpen, setMobileOpen] = useState(false);
   const closeMobile = () => setMobileOpen(false);
 
@@ -38,7 +41,10 @@ export default function Navbar() {
     <header className={styles.header}>
       <nav className={styles.nav} aria-label="Main">
         <Link to="/" className={styles.logo}>
-          Nexora
+          <span className={`${styles.logoMark} ${isHome ? styles.logoMarkLight : styles.logoMarkDark}`} aria-hidden="true">
+            N
+          </span>
+          nexora
         </Link>
 
         <ul className={styles.links}>
@@ -51,11 +57,10 @@ export default function Navbar() {
         </ul>
 
         <div className={styles.actions}>
-          <SearchBar className={styles.desktopOnly} />
+          <SearchBar className={`${styles.desktopSearch} ${styles.desktopOnly}`} shortcut />
 
-          <a href="#wishlist" className={`${styles.iconLink} ${styles.desktopOnly}`}>
+          <a href="#wishlist" className={`${styles.iconLink} ${styles.desktopOnly}`} aria-label="Wishlist">
             <HeartIcon />
-            <span>Wishlist</span>
           </a>
 
           <a href="#cart" className={styles.iconLink} aria-label="Cart">
