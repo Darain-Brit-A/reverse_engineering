@@ -198,3 +198,60 @@ export function LinkedinIcon(props) {
     </Icon>
   );
 }
+
+/* ---------- Category icons (Shop dropdown) ---------- */
+
+export function SmartphoneIcon(props) {
+  return (
+    <Icon size={18} {...props}>
+      <rect x="6.5" y="2.5" width="11" height="19" rx="2.5" />
+      <path d="M11 18.5h2" />
+    </Icon>
+  );
+}
+
+export function LaptopIcon(props) {
+  return (
+    <Icon size={18} {...props}>
+      <rect x="4.5" y="5" width="15" height="10" rx="1.5" />
+      <path d="M2.5 19h19l-1.5-4h-16l-1.5 4Z" />
+    </Icon>
+  );
+}
+
+export function HeadphonesIcon(props) {
+  return (
+    <Icon size={18} {...props}>
+      <path d="M4 15v-3a8 8 0 0 1 16 0v3" />
+      <rect x="3" y="14" width="4.5" height="7" rx="1.5" />
+      <rect x="16.5" y="14" width="4.5" height="7" rx="1.5" />
+    </Icon>
+  );
+}
+
+export function SmartwatchIcon(props) {
+  return (
+    <Icon size={18} {...props}>
+      <rect x="6" y="6" width="12" height="12" rx="3" />
+      <path d="M9 6l.6-3.5h4.8L15 6M9 18l.6 3.5h4.8L15 18M12 9.5V12l1.5 1.5" />
+    </Icon>
+  );
+}
+
+export function TabletIcon(props) {
+  return (
+    <Icon size={18} {...props}>
+      <rect x="4" y="2.5" width="16" height="19" rx="2.5" />
+      <path d="M11 18.5h2" />
+    </Icon>
+  );
+}
+
+export function AccessoriesIcon(props) {
+  return (
+    <Icon size={18} {...props}>
+      {/* Charging plug with cable */}
+      <path d="M9 2.5v4M15 2.5v4M6.5 6.5h11v3a5.5 5.5 0 0 1-11 0v-3ZM12 15v3a3 3 0 0 0 3 3h2" />
+    </Icon>
+  );
+}

@@ -1,10 +1,10 @@
 export const SHOP_CATEGORIES = [
-  { label: 'Smartphones', href: '#smartphones' },
-  { label: 'Laptops', href: '#laptops' },
-  { label: 'Headphones', href: '#headphones' },
-  { label: 'Smartwatches', href: '#smartwatches' },
-  { label: 'Tablets', href: '#tablets' },
-  { label: 'Accessories', href: '#accessories' },
+  { label: 'Smartphones', href: '#smartphones', icon: 'smartphone' },
+  { label: 'Laptops', href: '#laptops', icon: 'laptop' },
+  { label: 'Headphones', href: '#headphones', icon: 'headphones' },
+  { label: 'Smartwatches', href: '#smartwatches', icon: 'smartwatch' },
+  { label: 'Tablets', href: '#tablets', icon: 'tablet' },
+  { label: 'Accessories', href: '#accessories', icon: 'accessories' },
 ];
 
 // Plain links shown after "Shop". Only Shop has a dropdown.

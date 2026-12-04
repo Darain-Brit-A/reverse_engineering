@@ -533,3 +533,19 @@ npm run build    # production build into dist/
 - **Key decisions:** none beyond matching the team's description.
 - **Files changed:** `src/components/Icons/Icons.jsx`, `IMPLEMENTATION.md`
 - **Known gaps:** None.
+
+### 26. Shop dropdown: Categories heading, icon boxes, preview image
+- **Date:** 2026-12-04
+- **What was built:** The navbar's Shop dropdown now matches the team's description:
+  - A **"Categories"** heading at the top.
+  - Beside every category, a **rounded box with that category's icon**: phone, laptop, headphones, watch, tablet, and a charging plug for Accessories.
+  - A **preview image** of the category on the right, using **the same image as that category's card in the home page's 3D carousel**.
+- **How it was implemented:**
+  - **Layout:** the dropdown panel is now a flex row. On the left, `.menuList` has the heading (small uppercase grey text) and the list. On the right is the `.menuPreview` card (220px wide, the height of the list).
+  - **Icon boxes:** each link is a flex row with a `.menuIconBox`, a 36×36px box with 10px rounded corners and a thin border holding the icon, then the label. Six new inline SVG icons were added to `Icons.jsx` (`SmartphoneIcon`, `LaptopIcon`, `HeadphonesIcon`, `SmartwatchIcon`, `TabletIcon`, `AccessoriesIcon`). `navData.js` gives each category an `icon` key, and `ShopMenu` maps it to the right component.
+  - **Preview:** `ShopMenu` keeps a `preview` state (the first category by default). Hovering or tabbing onto a category updates it. That row stays highlighted, and its icon box turns lavender with a white icon, so you can see which category is previewed. The preview looks up the matching slide in the carousel's `SLIDES` data (`carouselData.js`) by label and shows its `image`, or its placeholder gradient and label until real images are added. It has the same lavender edge as the carousel cards. Because both read the same data, adding a real image to a carousel slide updates the dropdown too.
+  - **Colours:** everything uses the `--color-nav-*` variables, so the dropdown is dark on the black home navbar and light on the white navbar elsewhere.
+  - **Mobile:** the hamburger menu's Shop accordion shows the heading and icon boxes, but **no preview image**, to save space.
+- **Key decisions:** "then the image which was in that 3d ring carousel" was read as one preview image beside the list that changes with the hovered category, rather than a small image on every row. The preview is decorative (`aria-hidden`), because the link text already names the category. The accessories icon (a plug with cable) was my choice.
+- **Files changed:** `src/components/Navbar/ShopMenu.jsx`, `src/components/Navbar/navData.js`, `src/components/Navbar/Navbar.module.css`, `src/components/Icons/Icons.jsx`, `IMPLEMENTATION.md`
+- **Known gaps:** real category images are still placeholders (shared with the carousel). Not checked visually, only with a clean production build. The team should compare the box size, icons, and preview size and position with the original.

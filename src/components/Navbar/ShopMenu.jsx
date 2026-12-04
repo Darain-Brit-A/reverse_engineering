@@ -1,15 +1,38 @@
 import { useEffect, useId, useRef, useState } from 'react';
-import { ChevronDownIcon } from '../Icons/Icons';
+import { SLIDES } from '../HeroCarousel/carouselData';
+import {
+  AccessoriesIcon,
+  ChevronDownIcon,
+  HeadphonesIcon,
+  LaptopIcon,
+  SmartphoneIcon,
+  SmartwatchIcon,
+  TabletIcon,
+} from '../Icons/Icons';
 import { SHOP_CATEGORIES } from './navData';
 import styles from './Navbar.module.css';
 
+const CATEGORY_ICONS = {
+  smartphone: SmartphoneIcon,
+  laptop: LaptopIcon,
+  headphones: HeadphonesIcon,
+  smartwatch: SmartwatchIcon,
+  tablet: TabletIcon,
+  accessories: AccessoriesIcon,
+};
+
+// The preview reuses the same image (or placeholder gradient) as the home carousel's matching card.
+const slideFor = (label) => SLIDES.find((slide) => slide.label === label);
+
 /**
- * "Shop" item with a categories dropdown.
+ * "Shop" item with a categories dropdown: a "Categories" heading, each category with its
+ * icon in a rounded box, and (desktop) a preview image of the hovered category.
  * - desktop: opens on hover, and also on click / keyboard.
  * - mobile: an accordion inside the hamburger panel, opened by tapping.
  */
 export default function ShopMenu({ variant = 'desktop', onNavigate }) {
   const [open, setOpen] = useState(false);
+  const [preview, setPreview] = useState(SHOP_CATEGORIES[0].label);
   const rootRef = useRef(null);
   const buttonRef = useRef(null);
   const openedByHover = useRef(false);
@@ -79,22 +102,56 @@ export default function ShopMenu({ variant = 'desktop', onNavigate }) {
         <ChevronDownIcon className={`${styles.chevron} ${open ? styles.chevronOpen : ''}`} />
       </button>
 
-      <ul id={menuId} className={`${styles.menu} ${open ? styles.menuOpen : ''}`}>
-        {SHOP_CATEGORIES.map((category) => (
-          <li key={category.label}>
-            <a
-              href={category.href}
-              className={styles.menuLink}
-              onClick={() => {
-                setOpen(false);
-                onNavigate?.();
-              }}
-            >
-              {category.label}
-            </a>
-          </li>
-        ))}
-      </ul>
+      <div id={menuId} className={`${styles.menu} ${open ? styles.menuOpen : ''}`}>
+        <div className={styles.menuList}>
+          <p className={styles.menuHeading}>Categories</p>
+          <ul>
+            {SHOP_CATEGORIES.map((category) => {
+              const CategoryIcon = CATEGORY_ICONS[category.icon];
+              return (
+                <li key={category.label}>
+                  <a
+                    href={category.href}
+                    className={styles.menuLink}
+                    data-previewed={isDesktop && preview === category.label}
+                    onMouseEnter={() => setPreview(category.label)}
+                    onFocus={() => setPreview(category.label)}
+                    onClick={() => {
+                      setOpen(false);
+                      onNavigate?.();
+                    }}
+                  >
+                    <span className={styles.menuIconBox}>
+                      <CategoryIcon />
+                    </span>
+                    {category.label}
+                  </a>
+                </li>
+              );
+            })}
+          </ul>
+        </div>
+
+        {isDesktop && <CategoryPreview slide={slideFor(preview)} />}
+      </div>
     </li>
+  );
+}
+
+// Large card on the right of the dropdown showing the hovered category's image.
+function CategoryPreview({ slide }) {
+  if (!slide) return null;
+  return (
+    <div
+      className={styles.menuPreview}
+      style={{ '--card-from': slide.gradient[0], '--card-to': slide.gradient[1] }}
+      aria-hidden="true"
+    >
+      {slide.image ? (
+        <img src={slide.image} alt="" className={styles.menuPreviewImage} />
+      ) : (
+        <span className={styles.menuPreviewLabel}>{slide.label}</span>
+      )}
+    </div>
   );
 }

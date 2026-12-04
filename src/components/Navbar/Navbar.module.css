@@ -154,13 +154,14 @@
   transform: rotate(180deg);
 }
 
-/* Desktop: floating panel under the navbar. */
+/* Desktop: floating panel under the navbar: category list (left) + preview image (right). */
 .shopDesktop .menu {
   position: absolute;
   top: 100%;
   left: calc(-1 * var(--space-4));
-  min-width: 200px;
-  padding: var(--space-2);
+  display: flex;
+  gap: var(--space-3);
+  padding: var(--space-3);
   background: var(--color-nav-surface);
   border: 1px solid var(--color-nav-border);
   border-radius: var(--radius-sm);
@@ -180,18 +181,89 @@
   transform: translateY(0);
 }
 
+.menuList {
+  min-width: 220px;
+}
+
+.menuHeading {
+  margin: 0;
+  padding: var(--space-1) var(--space-2) var(--space-2);
+  color: var(--color-nav-muted);
+  font-size: var(--font-size-xs);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
 .menuLink {
-  display: block;
-  padding: var(--space-2) var(--space-3);
-  border-radius: calc(var(--radius-sm) - 2px);
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-2);
+  border-radius: var(--radius-sm);
   font-size: var(--font-size-md);
   color: var(--color-nav-text);
   transition: background var(--transition-fast);
 }
 
 .menuLink:hover,
-.menuLink:focus-visible {
+.menuLink:focus-visible,
+.menuLink[data-previewed='true'] {
   background: var(--color-nav-border);
+}
+
+/* Rounded box holding the category's icon. */
+.menuIconBox {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 36px;
+  height: 36px;
+  border: 1px solid var(--color-nav-border);
+  border-radius: 10px;
+  background: var(--color-nav-bg);
+  color: var(--color-nav-text);
+  transition:
+    background var(--transition-fast),
+    border-color var(--transition-fast),
+    color var(--transition-fast);
+}
+
+.menuLink:hover .menuIconBox,
+.menuLink:focus-visible .menuIconBox,
+.menuLink[data-previewed='true'] .menuIconBox {
+  background: var(--color-lavender);
+  border-color: var(--color-lavender);
+  color: var(--color-white);
+}
+
+/* Preview: the same image / placeholder as the home carousel card for that category. */
+.menuPreview {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  width: 220px;
+  padding: var(--space-4);
+  overflow: hidden;
+  background: linear-gradient(150deg, var(--card-from), var(--card-to));
+  border: 2px solid var(--color-lavender);
+  border-radius: var(--radius-md);
+  color: var(--color-white);
+}
+
+.menuPreviewImage {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.menuPreviewLabel {
+  position: relative;
+  font-size: var(--font-size-lg);
+  font-weight: 700;
 }
 
 /* Mobile: accordion inside the hamburger panel. */
