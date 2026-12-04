@@ -440,12 +440,30 @@
   position: relative;
 }
 
-/* Same black / white pill as "Sign in", with the name and a chevron. */
+/* Same black / white pill as "Sign in", with a letter circle, the name and a chevron. */
 .userButton {
   display: inline-flex;
   align-items: center;
   gap: var(--space-2);
+  /* Less padding on the left, so the circle sits snugly inside the rounded end. */
+  padding: var(--space-1) var(--space-4) var(--space-1) var(--space-1);
   cursor: pointer;
+}
+
+/* The lavender circle with the first letter of the user's name. */
+.userAvatar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 26px;
+  height: 26px;
+  background: var(--color-lavender);
+  border-radius: 50%;
+  color: var(--color-white);
+  font-size: var(--font-size-xs);
+  font-weight: 700;
+  line-height: 1;
 }
 
 .userName {

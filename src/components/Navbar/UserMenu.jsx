@@ -52,6 +52,10 @@ export default function UserMenu({ user, onSignOut }) {
         aria-controls={menuId}
         onClick={() => setOpen((value) => !value)}
       >
+        {/* Lavender circle with the first letter of the name. */}
+        <span className={styles.userAvatar} aria-hidden="true">
+          {user.name.trim().charAt(0).toUpperCase()}
+        </span>
         <span className={styles.userName}>{user.name}</span>
         <ChevronDownIcon className={`${styles.chevron} ${open ? styles.chevronOpen : ''}`} />
       </button>
