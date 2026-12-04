@@ -62,6 +62,9 @@ src/
 │   │   ├── TheEdit.jsx       # Title, pill of 3 tabs, four products that change per tab
 │   │   ├── editData.js       # Label, title, tabs and sample products
 │   │   └── TheEdit.module.css
+│   ├── LaunchBanner/
+│   │   ├── LaunchBanner.jsx  # Full-width lavender "Nexora launch special" box (reads the launch offer)
+│   │   └── LaunchBanner.module.css
 │   ├── Spotlight/
 │   │   ├── Spotlight.jsx     # Black band: "- Spotlight" label + big headline + scroll showcase
 │   │   ├── SpotlightShowcase.jsx # Pinned rounded panel; product cards roll right to left on scroll
@@ -820,3 +823,22 @@ npm run build    # production build into dist/
 - **Files changed:** `src/components/Spotlight/SpotlightShowcase.jsx`, `src/components/Spotlight/SpotlightShowcase.module.css`, `src/components/Spotlight/Spotlight.jsx`, `src/components/Spotlight/Spotlight.module.css`, `src/components/Spotlight/spotlightData.js`, `src/index.css`, `IMPLEMENTATION.md`
 - **Known gaps:** real images, names, and prices. The team should compare the panel size, card size, and scroll feel with the original.
 - **Checked:** with a real headless Chrome at 1440×900: the panel stays pinned at the navbar while scrolling, the row moves by exactly the distance scrolled (0, 346, 692, then 1384px at the end), only cards 1 and 2 show at the start, the last cards fill the panel at the end, the panel unsticks afterwards, and there is no sideways page scrolling. Screenshots at the start, middle, and end look as intended. Phone width was not checked.
+
+### 42. Full-width "Nexora launch special" box
+- **Date:** 2026-12-04
+- **What was built:** Below the Spotlight section, a **rectangular box across the entire width of the page**, in the brand lavender, announcing the **Nexora launch special** with its discount:
+  - small label **"Nexora launch special"**,
+  - big white headline **"Get 10% off on your first order"**,
+  - on the right: **"Use code NEXORA10 on orders above ₹5,000"**, with the code in a white chip, and a white **"See all offers"** button.
+- **How it was implemented:**
+  - **Component:** new `LaunchBanner`, rendered by `HomePage` right after `Spotlight`, so it sits between the black Spotlight band and the black footer.
+  - **Full width:** the `<section>` is a plain block with `background: var(--color-lavender)`, no side margins and no rounded corners, so it touches both edges of the window. The text inside is kept inside the normal page width (`--content-max-width`), lined up with the other sections. In a test at 1440px, it started at the left edge and matched the window width, with no sideways overflow.
+  - **Same offer as the Offers page:** the description, code, and minimum order are read from `OFFERS` (the `launch` offer) in `src/pages/Offers/offersData.js`, so the banner and the Offers page can never disagree. Only the "Nexora launch special" label is written in the banner.
+  - **Look:** white text on lavender, headline sized by the new `--launch-title-size` token (`clamp(2rem, 5vw, 4.5rem)`), the code chip in the same monospace style as the Offers cards, and a white pill button. The button is a router `Link` to `/offers`, a real page.
+  - **Phones (≤768px):** the copy and the code and button stack vertically.
+- **Key decisions / assumptions:**
+  - "Some discount" wasn't specified, so the existing launch offer (10% off the first order, code NEXORA10, minimum ₹5,000) was used. If the original says a different discount, change it in `offersData.js`, and both places update.
+  - Lavender was picked as the box colour, to stand out between the black Spotlight band and the black footer, and because it's the brand colour. The team didn't say which colour.
+  - Small white text on lavender has modest contrast (the same trade-off as entry 8).
+- **Files changed:** `src/components/LaunchBanner/*`, `src/pages/Home/HomePage.jsx`, `src/index.css`, `IMPLEMENTATION.md`
+- **Known gaps:** the team should compare the colour, height, and wording with the original. Checked at 1440px in a headless-Chrome screenshot only, not at phone width.

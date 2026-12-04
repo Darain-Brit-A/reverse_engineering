@@ -1,5 +1,6 @@
 import Departments from '../../components/Departments/Departments';
 import HeroCarousel from '../../components/HeroCarousel/HeroCarousel';
+import LaunchBanner from '../../components/LaunchBanner/LaunchBanner';
 import Starfield from '../../components/Starfield/Starfield';
 import Spotlight from '../../components/Spotlight/Spotlight';
 import TextMarquee from '../../components/TextMarquee/TextMarquee';
@@ -28,6 +29,9 @@ export default function HomePage() {
 
       {/* Black again from the Spotlight section down to the footer. */}
       <Spotlight />
+
+      {/* Full-width launch offer box under the Spotlight section. */}
+      <LaunchBanner />
     </div>
   );
 }

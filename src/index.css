@@ -106,6 +106,7 @@
   --dept-large-name-size: clamp(1.75rem, 3.2vw, 3rem);
   --edit-title-size: clamp(2.25rem, 4.8vw, 4.25rem);
   --spotlight-title-size: clamp(3rem, 9vw, 8.5rem);
+  --launch-title-size: clamp(2rem, 5vw, 4.5rem);
   --color-spotlight-panel: #0e0e11;
   --spotlight-card-width: clamp(220px, 23vw, 340px);
   /* Fainter than the carousel so it stays a background detail (was 0.6). */
