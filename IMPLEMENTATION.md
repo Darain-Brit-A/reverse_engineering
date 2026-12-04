@@ -63,7 +63,9 @@ src/
 │   │   ├── editData.js       # Label, title, tabs and sample products
 │   │   └── TheEdit.module.css
 │   ├── Spotlight/
-│   │   ├── Spotlight.jsx     # Black band: "- Spotlight" label + big headline
+│   │   ├── Spotlight.jsx     # Black band: "- Spotlight" label + big headline + scroll showcase
+│   │   ├── SpotlightShowcase.jsx # Pinned rounded panel; product cards roll right to left on scroll
+│   │   ├── SpotlightShowcase.module.css
 │   │   ├── spotlightData.js
 │   │   └── Spotlight.module.css
 │   ├── WhyPoints/
@@ -793,3 +795,28 @@ npm run build    # production build into dist/
 - **Key decisions / assumptions:** the team wrote **"build to be held"**. This was read as a typo for **"Built to be held"**. If the original really says "Build to be held", change the one line in `spotlightData.js`. The section has only a label and a headline for now, because nothing else was described.
 - **Files changed:** `src/components/Spotlight/*`, `src/pages/Home/HomePage.jsx`, `src/index.css`, `IMPLEMENTATION.md`
 - **Known gaps:** the rest of the Spotlight content, if any. The team should compare the headline size and the spacing with the original. Checked in a 1440px headless-Chrome screenshot only.
+
+### 41. Spotlight showcase: product cards that roll right to left as you scroll
+- **Date:** 2026-12-04
+- **What was built:** Under "Built to be held", a **big rounded panel** that stays fixed on the screen while you scroll through it, following the team's two sketches:
+  - **At first** the left half of the panel is empty and **two product cards** sit on the right half.
+  - **As you scroll down, the cards roll from right to left**, so all the categories pass by. At the end, the last three or four cards fill the panel.
+  - Each card is a **full-bleed picture with only the name and price on it**. There are six cards, one per category: Smartphones, Laptops, Headphones, Smartwatches, Tablets, Accessories.
+- **How it was implemented:**
+  - **Component:** new `SpotlightShowcase`, rendered inside `Spotlight` below the headline.
+  - **Pinned panel:** the outer `.area` is a tall block, and the `.stage` inside it is `position: sticky` just under the navbar. So the panel stays on screen while the page scrolls through the tall area, then scrolls away at the end.
+  - **Right to left, 1:1:** inside the panel, a `.track` is a flex row of cards, as wide as all six cards. `SpotlightShowcase` measures how far the row has to travel (`track width − panel width`) and sets the area's height to exactly `stage height + that distance`. While the stage is stuck, every pixel scrolled moves the row one pixel left via `translate3d(-Npx, 0, 0)`. So the cards move at the pace of the scrolling, and scrolling back moves them back. The row stops at its end, when the stage unsticks.
+  - **Empty left half:** the track has `padding-left: 48%` (a percentage of the panel's width), so at the start only the first two cards show on the right, as in sketch 1.
+  - **Performance:** the transform is written straight to the DOM in a `requestAnimationFrame` throttled `scroll` handler, so scrolling never re-renders React. A `ResizeObserver` re-measures when the window or content changes.
+  - **Cards:** each `.card` is a gradient (the category's placeholder colours from the carousel's `SLIDES`, so real images added later show here too), 23vw wide (`--spotlight-card-width`, 220–340px), with a soft dark fade at the bottom so the white name and price stay readable. The name is bold and the price is slightly dimmer. Cards have `data-cursor="view"`, so the cursor turns into the lavender "View" bubble.
+  - **Panel look:** `--color-spotlight-panel` (`#0e0e11`), a faint border, and `--radius-xl` corners, so it reads as a rounded container on the black background.
+  - **Phones (≤768px):** no empty left half, and cards are `min(72vw, 300px)` wide.
+  - **Data:** `spotlightData.js` picks one sample product per category from the sample products in `editData.js`.
+- **Key decisions / assumptions:**
+  - The sketches were read as one **scroll-driven** gallery: the panel pins while the cards slide (like a horizontal scroll inside a vertical page), not an automatic or draggable carousel. The team said "when we scroll", "after scrolling", and "rolling from right to left".
+  - **"All the categories"** = the six categories in the Shop menu, one card each. Product names and prices are samples, reused from "The edit".
+  - The empty left half was kept empty, as in the sketch. If it's meant to hold text, tell us what.
+  - The cards have no keyboard tab stop (`tabIndex={-1}`), because they repeat the category links in the department boxes above, and focusing a card that is clipped off-screen would scroll the panel sideways and break the effect.
+- **Files changed:** `src/components/Spotlight/SpotlightShowcase.jsx`, `src/components/Spotlight/SpotlightShowcase.module.css`, `src/components/Spotlight/Spotlight.jsx`, `src/components/Spotlight/Spotlight.module.css`, `src/components/Spotlight/spotlightData.js`, `src/index.css`, `IMPLEMENTATION.md`
+- **Known gaps:** real images, names, and prices. The team should compare the panel size, card size, and scroll feel with the original.
+- **Checked:** with a real headless Chrome at 1440×900: the panel stays pinned at the navbar while scrolling, the row moves by exactly the distance scrolled (0, 346, 692, then 1384px at the end), only cards 1 and 2 show at the start, the last cards fill the panel at the end, the panel unsticks afterwards, and there is no sideways page scrolling. Screenshots at the start, middle, and end look as intended. Phone width was not checked.

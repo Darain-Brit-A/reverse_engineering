@@ -1,5 +1,6 @@
 /* Full-width black band; the content stays inside the normal page width. */
 .spotlight {
+  padding-bottom: calc(var(--space-10) * 2);
   background: var(--color-space-bg);
   color: var(--color-white);
 }
@@ -7,7 +8,7 @@
 .inner {
   max-width: var(--content-max-width);
   margin: 0 auto;
-  padding: calc(var(--space-10) * 2) var(--space-6);
+  padding: calc(var(--space-10) * 2) var(--space-6) var(--space-8);
 }
 
 .title {
@@ -20,7 +21,11 @@
 }
 
 @media (max-width: 768px) {
+  .spotlight {
+    padding-bottom: var(--space-10);
+  }
+
   .inner {
-    padding: var(--space-10) var(--space-4);
+    padding: var(--space-10) var(--space-4) var(--space-6);
   }
 }
