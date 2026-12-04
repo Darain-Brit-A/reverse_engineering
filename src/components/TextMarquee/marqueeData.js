@@ -9,5 +9,7 @@ export const MARQUEE_ROWS = [
   {
     words: ['New launches', 'Restocks', 'Exclusive offers', 'Build your PC', 'Honest picks'],
     duration: 55,
+    // Moves the opposite way to the first row (left to right).
+    reverse: true,
   },
 ];

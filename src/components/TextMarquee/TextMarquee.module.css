@@ -17,7 +17,7 @@
   animation: marquee-scroll var(--marquee-duration, 45s) linear infinite;
 }
 
-/* Opposite direction (left to right), unused for now. */
+/* Opposite direction: the same loop played backwards, so the row moves left to right. */
 .reverse {
   animation-direction: reverse;
 }

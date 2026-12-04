@@ -104,7 +104,7 @@
   --color-light-surface: #f4f4f6;
   --hero-wordmark-size: 22vw;
   /* Scrolling text rows under the hero */
-  --marquee-font-size: clamp(3rem, 8vw, 7rem);
+  --marquee-font-size: clamp(2rem, 5vw, 4.5rem);
   --marquee-gap: 0.4em;
   /* "why nexora" heading */
   --why-heading-size: clamp(1.75rem, 4.2vw, 3.75rem);

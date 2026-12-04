@@ -17,17 +17,18 @@ function Group({ words, hidden }) {
 }
 
 /**
- * Big rows of text that scroll from right to left forever, with a sparkle symbol between
- * every two words. Each row holds the same group twice and slides left by exactly one group's
- * width (-50%), so when the animation restarts it looks identical = a seamless loop.
+ * Rows of text that scroll forever, with a sparkle symbol between every two words. Each row
+ * holds the same group twice and slides by exactly one group's width (-50%), so when the
+ * animation restarts it looks identical = a seamless loop. A row moves right to left unless its
+ * data says `reverse: true`, which makes it move left to right instead.
  */
-export default function TextMarquee({ reverse = false }) {
+export default function TextMarquee() {
   return (
     <section className={styles.marquee} aria-label="Highlights">
       {MARQUEE_ROWS.map((row) => (
         <div key={row.words[0]} className={styles.viewport}>
           <div
-            className={`${styles.track} ${reverse ? styles.reverse : ''}`}
+            className={`${styles.track} ${row.reverse ? styles.reverse : ''}`}
             style={{ '--marquee-duration': `${row.duration}s` }}
           >
             <Group words={row.words} />

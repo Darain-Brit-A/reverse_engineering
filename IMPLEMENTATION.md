@@ -41,7 +41,7 @@ src/
 │   │   ├── footerData.js     # Footer link columns, contact details, social links
 │   │   └── Footer.module.css
 │   ├── TextMarquee/
-│   │   ├── TextMarquee.jsx   # Two big rows of text scrolling right to left, sparkle between words
+│   │   ├── TextMarquee.jsx   # Two rows of text scrolling in opposite directions, sparkle between words
 │   │   ├── marqueeData.js    # The words for each row and its speed (placeholders for now)
 │   │   └── TextMarquee.module.css
 │   ├── WhyNexora/
@@ -1041,3 +1041,15 @@ npm run build    # production build into dist/
   - "Priya Metha" is written exactly as the team typed it. "Mehta" is the more common spelling, so it's worth checking that it isn't a typo.
 - **Files changed:** `src/components/Customers/Customers.jsx`, `src/components/Customers/Customers.module.css`, `src/components/Customers/customersData.js`, `src/index.css`, `IMPLEMENTATION.md`
 - **Known gaps:** real reviews for the three customers. The team should compare the circle and name sizes with the original. Checked in a real headless Chrome at 1440px: clicking each customer swaps the review, the arrow keys wrap, and there is no sideways overflow. Phone width was not checked.
+
+### 51. Smaller scrolling text, second row in the opposite direction
+- **Date:** 2026-12-04
+- **What was built:** Two changes to the two scrolling text rows under the outlined "nexora" on the home page:
+  - the **text is smaller**,
+  - the **second row now moves in the opposite direction to the first**. The first row still moves right to left, and the second now moves **left to right**. This replaces the "both rows move right to left" decision in entry 32.
+- **How it was implemented:**
+  - **Size:** `--marquee-font-size` in `src/index.css` went from `clamp(3rem, 8vw, 7rem)` to `clamp(2rem, 5vw, 4.5rem)`, which is 72px instead of 112px at 1440px wide. The sparkle size, the gaps, and the row spacing are all in `em`, so they shrink with it.
+  - **Direction:** each row in `marqueeData.js` can now have `reverse: true`. The second row has it. `TextMarquee` adds the existing `.reverse` class (`animation-direction: reverse`) to that row's track. The loop is the same `translateX(0 → -50%)`, played backwards, so it is still seamless: the row starts at the half-way position and slides back to the start, and the two copies of the words line up in both directions. The old component-wide `reverse` prop, which was never used, was replaced by this per-row setting.
+- **Key decisions:** "smaller" was read as roughly two thirds of the previous size. The size is one value to tune. The speeds are unchanged (45s and 55s per loop).
+- **Files changed:** `src/components/TextMarquee/TextMarquee.jsx`, `src/components/TextMarquee/TextMarquee.module.css`, `src/components/TextMarquee/marqueeData.js`, `src/index.css`, `IMPLEMENTATION.md`
+- **Known gaps:** the team should compare the text size with the original. Checked in a real headless Chrome at 1440px: measuring the rows two seconds apart showed row 1 moving right to left and row 2 moving left to right, the text measured 72px, and a screenshot looks as intended. Phone width was not checked.
