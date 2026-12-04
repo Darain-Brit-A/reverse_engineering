@@ -44,6 +44,10 @@ src/
 │   │   ├── TextMarquee.jsx   # Two big rows of text scrolling right to left, sparkle between words
 │   │   ├── marqueeData.js    # The words for each row and its speed (placeholders for now)
 │   │   └── TextMarquee.module.css
+│   ├── WhyNexora/
+│   │   ├── WhyNexora.jsx     # "— why nexora" label (left 1/4) + big heading (right 3/4)
+│   │   ├── whyNexoraData.js  # Label and heading text (heading is a placeholder for now)
+│   │   └── WhyNexora.module.css
 │   ├── Starfield/
 │   │   ├── Starfield.jsx     # Black space background with twinkling stars
 │   │   └── Starfield.module.css
@@ -624,3 +628,22 @@ npm run build    # production build into dist/
   - The text is solid white. It wasn't said whether it should be outlined or coloured.
 - **Files changed:** `src/components/TextMarquee/*`, `src/components/Icons/Icons.jsx`, `src/pages/Home/HomePage.jsx`, `src/index.css`, `IMPLEMENTATION.md`
 - **Known gaps:** real words, and the team should compare the text size, scroll speed, sparkle size and colour, and the gap between the two rows with the original. Checked in a 1440px-wide headless-Chrome screenshot, which shows both rows and the sparkles. The scrolling itself and phone widths haven't been checked.
+
+### 33. "Why nexora" section
+- **Date:** 2026-12-04
+- **What was built:** Below the scrolling text rows on the home page, a new section with:
+  - a **small lavender "— why nexora" label** in the left quarter, and
+  - a **big heading of about four lines**, indented to the right so it fills the right three quarters of the width.
+- **How it was implemented:**
+  - **Component:** new `WhyNexora`, added to `HomePage` after `TextMarquee`. It's a `<section aria-labelledby>` with a `<p>` label and an `<h2>` heading.
+  - **Layout:** a CSS grid with `grid-template-columns: 1fr 3fr`, so exactly 1/4 of the width is left for the label and 3/4 for the heading, inside the same max width and side padding as the rest of the site. The label's top padding lines it up with the first line of the big heading.
+  - **Label:** `--font-size-sm`, semi-bold, `--color-lavender`, with a short 24px dash in front (the same `currentColor` dash approach as the footer's "THE DROP"). It reads "why nexora" in lowercase, as the team typed it.
+  - **Heading:** white, bold, tight tracking, line height 1.12, with a fluid size of `clamp(1.75rem, 4.2vw, 3.75rem)` in the new `--why-heading-size` token. At 1440px wide the placeholder text wraps to exactly four lines.
+  - **Phones (≤768px):** the grid becomes one column, with the label above the heading.
+  - **Text:** the label and heading live in `whyNexoraData.js`.
+- **Key decisions / assumptions:**
+  - **The heading text is a placeholder** ("One shop for every device worth owning. Phones, laptops and more from every brand, with honest advice and fair prices."). The team said it will be custom text. The real text is needed, ideally about the same length so it stays at about four lines.
+  - "3/4 of the vertical page" was read as three quarters of the page width, with the label in the remaining quarter. "Right indexed" was read as the heading block starting at the right-hand column.
+  - The extra space under the section (`padding-bottom` of 128px) separates it from the footer.
+- **Files changed:** `src/components/WhyNexora/*`, `src/pages/Home/HomePage.jsx`, `src/index.css`, `IMPLEMENTATION.md`
+- **Known gaps:** real heading text. The team should compare the heading size, the label's position, and the spacing with the original. Checked in a 1440px headless-Chrome screenshot only, not at phone width.
