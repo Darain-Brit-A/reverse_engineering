@@ -1339,3 +1339,16 @@ npm run build    # production build into dist/
 - **Files changed:** `src/components/BrandMarquee/BrandMarquee.jsx`, `src/components/BrandMarquee/BrandMarquee.module.css`, `src/components/BrandMarquee/brandData.js`, `IMPLEMENTATION.md`
 - **Known gaps:** the team should compare the pace and the hover colour with the original.
 - **Checked in a real headless Chrome:** the band has the five links ("Shop Sony", "Shop Samsung", "Shop Bose", "Shop Dell", "Shop OnePlus"), all to `/new-in`, and the repeated runs are not tab stops. At 1440px and at 2560px, half of the track is 4,376px, wider than the screen. The animation runs, pauses with the mouse over the row, and runs again when the mouse leaves. Clicking "Shop Bose" opened the "Explore Catalogue" page. Phone width was not checked.
+
+### 64. Smaller departments title and numbered department boxes
+- **Date:** 2026-12-04
+- **What was built:** Two changes to "The departments" on the home page:
+  - the title **"Six aisles. Nothing filler." is smaller** (52px at 1440px wide, instead of 88px),
+  - each of the six department boxes shows its **number, 1 to 6, above its name**, in the order of the boxes: **1** Smartphones, **2** Laptops, **3** Headphones, **4** Smartwatches, **5** Tablets, **6** Accessories.
+- **How it was implemented:**
+  - **Title size:** `--departments-title-size` in `src/index.css` went from `clamp(2.5rem, 6vw, 5.5rem)` to `clamp(1.75rem, 3.6vw, 3.25rem)`. The paragraph beside it is unchanged.
+  - **Numbers:** `DepartmentGrid` numbers the boxes from the position in the `SHOP_CATEGORIES` list (the same order as the Shop menu), so the numbers always match the order of the boxes. The number and the name now sit together in a small column (`.text`), with the number above the name. The number is `--font-size-md`, semi-bold, and slightly see-through, and it is a bit bigger (`--font-size-lg`) in the large Smartphones box. The number is `aria-hidden`, because the order is already clear from the list. The dark shade at the bottom of each box keeps it readable on the photos.
+- **Key decisions:** the numbers are written as plain digits ("1"), as the team typed them, not as "01". If the team wants "01", it's a one-line change.
+- **Files changed:** `src/components/DepartmentGrid/DepartmentGrid.jsx`, `src/components/DepartmentGrid/DepartmentGrid.module.css`, `src/index.css`, `IMPLEMENTATION.md`
+- **Known gaps:** the team should compare the new title size and the number style with the original.
+- **Checked in a real headless Chrome at 1440px:** the title measures 51.84px; the six boxes show 1 to 6 with the right names, and each number sits above its name; and there is no sideways overflow. A screenshot looks as intended. Phone width was not checked.

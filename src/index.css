@@ -112,7 +112,7 @@
   --why-heading-size: clamp(1.75rem, 4.2vw, 3.75rem);
   --color-reveal-grey: #c2c2c8;
   --why-stat-size: clamp(2.75rem, 5vw, 4.5rem);
-  --departments-title-size: clamp(2.5rem, 6vw, 5.5rem);
+  --departments-title-size: clamp(1.75rem, 3.6vw, 3.25rem);
   /* Department boxes: two 240px rows on the left/right, a shorter bottom row */
   --dept-row-height: 240px;
   --dept-bottom-height: 280px;

@@ -8,13 +8,13 @@ const slideFor = (label) => SLIDES.find((slide) => slide.label === label);
 /**
  * Six rounded boxes in a bento layout. Their order is the order of SHOP_CATEGORIES:
  * the largest box is Smartphones, followed by Laptops, Headphones, Smartwatches, Tablets and Accessories.
- * The grid positions (large left box, two wide boxes on the right, three along the bottom)
+ * Each box shows its number (1 to 6) above its name. The grid positions (large left box, two wide boxes on the right, three along the bottom)
  * are set per box in the CSS.
  */
 export default function DepartmentGrid() {
   return (
     <ul className={styles.grid}>
-      {SHOP_CATEGORIES.map((category) => {
+      {SHOP_CATEGORIES.map((category, index) => {
         const slide = slideFor(category.label);
         return (
           <li key={category.label} className={styles.cell}>
@@ -25,7 +25,13 @@ export default function DepartmentGrid() {
               style={{ '--card-from': slide?.gradient[0], '--card-to': slide?.gradient[1] }}
             >
               {slide?.image && <img src={slide.image} alt="" className={styles.image} />}
-              <span className={styles.name}>{category.label}</span>
+              {/* The number (1 to 6, in the order of the boxes) sits above the name. */}
+              <span className={styles.text}>
+                <span className={styles.number} aria-hidden="true">
+                  {index + 1}
+                </span>
+                <span className={styles.name}>{category.label}</span>
+              </span>
             </a>
           </li>
         );
