@@ -8,16 +8,7 @@
 .inner {
   max-width: var(--content-max-width);
   margin: 0 auto;
-  padding: calc(var(--space-10) * 2) var(--space-6) var(--space-8);
-}
-
-.title {
-  margin: var(--space-6) 0 0;
-  color: var(--color-white);
-  font-size: var(--spotlight-title-size);
-  font-weight: 700;
-  letter-spacing: -0.045em;
-  line-height: 1;
+  padding: calc(var(--space-10) * 2) var(--space-6) var(--space-6);
 }
 
 @media (max-width: 768px) {

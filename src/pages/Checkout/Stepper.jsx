@@ -1,12 +1,12 @@
 import { CheckIcon } from '../../components/Icons/Icons';
 import styles from './Checkout.module.css';
 
-// The four circles across the top of the checkout. The 4th step's name is still to come.
+// The four circles across the top of the checkout.
 export const STEPS = [
   { number: 1, label: 'Customer details' },
   { number: 2, label: 'Shipping address' },
   { number: 3, label: 'Delivery method' },
-  { number: 4, label: 'Step 4' },
+  { number: 4, label: 'Payment' },
 ];
 
 /**

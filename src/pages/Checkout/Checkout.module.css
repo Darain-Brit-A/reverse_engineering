@@ -272,3 +272,273 @@
     flex-direction: column-reverse;
   }
 }
+
+/* ---------- Step 4: the "Simulated Payment" box ---------- */
+
+.cardTitleRow {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+/* The folder icon before "Simulated Payment". */
+.cardTitleIcon {
+  display: inline-flex;
+  color: var(--color-lavender);
+}
+
+/* Three white rounded boxes in a row, all the same width. */
+.methods {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-3);
+  margin: var(--space-5) 0 0;
+  padding: 0;
+  border: 0;
+}
+
+.method {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 56px;
+  padding: var(--space-3) var(--space-4);
+  background: var(--color-light-bg);
+  border: 1px solid var(--color-light-line);
+  border-radius: var(--radius-lg);
+  font-size: var(--font-size-md);
+  font-weight: 600;
+  text-align: center;
+  cursor: pointer;
+  transition:
+    border-color var(--transition-fast),
+    background var(--transition-fast);
+}
+
+.method:focus-within {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+.methodSelected {
+  background: var(--color-lavender-light);
+  border-color: var(--color-lavender);
+  color: var(--color-lavender);
+}
+
+/* The grey rounded box with the virtual payment address. */
+.vpa {
+  padding: var(--space-4) var(--space-5);
+  background: var(--color-light-surface);
+  border-radius: var(--radius-lg);
+}
+
+.vpaLabel {
+  margin: 0 0 var(--space-3);
+  color: var(--color-light-muted);
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+}
+
+/* The white rectangle holding the address. */
+.vpaValue {
+  margin: 0;
+  padding: var(--space-3) var(--space-4);
+  background: var(--color-light-bg);
+  border: 1px solid var(--color-light-line);
+  border-radius: var(--radius-md);
+  font-family: var(--font-mono);
+  font-size: var(--font-size-md);
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.vpaNote {
+  margin: var(--space-3) 0 0;
+  color: var(--color-light-muted);
+  font-size: var(--font-size-sm);
+}
+
+/* The white box with the figures, the total, the delivery date and the sandbox note. */
+.bill {
+  padding: var(--space-5);
+  background: var(--color-light-bg);
+  border: 1px solid var(--color-light-line);
+  border-radius: var(--radius-lg);
+}
+
+.billRows {
+  margin: 0;
+}
+
+.billRow {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-4);
+  margin-bottom: var(--space-3);
+  font-size: var(--font-size-md);
+}
+
+.billRow dt {
+  color: var(--color-light-muted);
+}
+
+.billRow dd {
+  margin: 0;
+  font-weight: 600;
+  text-align: right;
+}
+
+.billSavings dd {
+  color: var(--color-success);
+}
+
+/* Total Payable: bold and a little bigger, under a line across the box. */
+.payable {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-4);
+  margin-top: var(--space-4);
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--color-light-line);
+  font-size: var(--font-size-lg);
+  font-weight: 700;
+}
+
+.expected {
+  margin: var(--space-3) 0 var(--space-4);
+  color: var(--color-light-muted);
+  font-size: var(--font-size-sm);
+}
+
+/* The light green "Secure sandbox payment" box. */
+.sandbox {
+  margin: 0;
+  padding: var(--space-3) var(--space-4);
+  background: color-mix(in srgb, var(--color-success) 12%, transparent);
+  border-radius: var(--radius-md);
+  color: var(--color-success);
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+  text-align: center;
+}
+
+/* Back at the far left, Confirm at the far right. */
+.paymentActions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin-top: var(--space-2);
+}
+
+.back,
+.confirm {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  height: 52px;
+  padding: 0 var(--space-6);
+  border-radius: var(--radius-pill);
+  font-size: var(--font-size-md);
+  font-weight: 700;
+  cursor: pointer;
+  transition: opacity var(--transition-fast);
+}
+
+.back {
+  background: none;
+  border: 1px solid var(--color-light-line);
+  color: var(--color-light-text);
+}
+
+.confirm {
+  background: var(--color-lavender);
+  border: 0;
+  color: var(--color-white);
+}
+
+.back:hover,
+.confirm:hover {
+  opacity: 0.85;
+}
+
+/* A black and white tick: a white circle with a black tick. */
+.tick {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  background: var(--color-white);
+  border-radius: 50%;
+  color: var(--color-black);
+}
+
+/* ---------- After the order is placed ---------- */
+
+.placed {
+  max-width: 560px;
+  margin: 0 auto;
+  padding: var(--space-8);
+  background: var(--color-light-bg);
+  border: 1px solid var(--color-light-line);
+  border-radius: var(--radius-xl);
+  text-align: center;
+}
+
+.placedIcon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  margin-bottom: var(--space-4);
+  background: var(--color-success);
+  border-radius: 50%;
+  color: var(--color-white);
+}
+
+.placedTitle {
+  margin: 0;
+  font-size: var(--font-size-title);
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  line-height: 1.05;
+}
+
+.placedText {
+  margin: var(--space-3) 0 var(--space-5);
+  color: var(--color-light-muted);
+  font-size: var(--font-size-md);
+  line-height: 1.6;
+}
+
+.placedLink {
+  display: inline-flex;
+  align-items: center;
+  height: 52px;
+  padding: 0 var(--space-6);
+  background: var(--color-lavender);
+  border-radius: var(--radius-pill);
+  color: var(--color-white);
+  font-size: var(--font-size-md);
+  font-weight: 700;
+}
+
+@media (max-width: 600px) {
+  .methods {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  /* On phones the buttons stack, with Confirm on top. */
+  .paymentActions {
+    flex-direction: column-reverse;
+    align-items: stretch;
+  }
+
+  .back,
+  .confirm {
+    justify-content: center;
+  }
+}

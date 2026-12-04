@@ -415,6 +415,9 @@
 }
 
 .heartButton {
+  padding: 0;
+  border: 0;
+  cursor: pointer;
   position: absolute;
   top: var(--space-3);
   right: var(--space-3);
@@ -430,6 +433,11 @@
 
 .heartButton:hover {
   transform: scale(1.08);
+}
+
+/* A saved product: the heart is filled in lavender. */
+.heartButtonSaved {
+  color: var(--color-lavender);
 }
 
 .tileBody {

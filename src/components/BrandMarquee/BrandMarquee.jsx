@@ -35,7 +35,7 @@ function Group({ hidden }) {
 
 /**
  * A band closed in by a line on the top and one on the bottom: a "— Authorized partner" label,
- * then big outlined brand names scrolling from right to left, with a dot between every two brands.
+ * then big black brand names scrolling from right to left, with a dot between every two brands.
  * Each brand is a link to the shop, and the row pauses while the mouse is over it (or a brand has
  * focus), so a moving name is easy to click. The track holds the same group several times and slides
  * left by half its width (-50%), so the loop restarts without a visible jump.

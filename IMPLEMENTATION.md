@@ -129,6 +129,8 @@ src/
 │           ├── partModels.js # Which 3D model each slot uses
 │           ├── BuildPart.jsx # Positions a part (assembled ↔ exploded) and grows it in
 │           └── CpuModel.jsx  # Processor model built from simple shapes
+├── wishlist/
+│   └── WishlistContext.jsx   # The wishlist kept in the browser: items, toggle, remove
 ├── cart/
 │   ├── CartContext.jsx       # The cart kept in the browser: items, quantities, promo code
 │   └── pricing.js            # Promo code rules, delivery methods, subtotal / discount / total
@@ -158,6 +160,9 @@ src/
     │   ├── CustomerStep.jsx  # Step 1: name, email, phone
     │   ├── ShippingStep.jsx  # Step 2: address
     │   ├── DeliveryStep.jsx  # Step 3: delivery method
+    │   ├── PaymentStep.jsx   # Step 4: the "Simulated Payment" box
+    │   ├── paymentData.js    # Payment methods, the VPA, the delivery date text
+    │   ├── OrderPlaced.jsx   # The simulated "Order placed" screen
     │   └── Checkout.module.css
     ├── Home/
     │   ├── HomePage.jsx      # / page (black space background + hero carousel)
@@ -170,6 +175,9 @@ src/
     │   ├── OffersPage.jsx    # /offers page
     │   ├── offersData.js     # Offer content (titles, codes, minimum orders)
     │   └── OffersPage.module.css
+    ├── Wishlist/
+    │   ├── WishlistPage.jsx  # /wishlist: saved items on the left, summary on the right, empty state
+    │   └── Wishlist.module.css
     └── PcBuilder/
         ├── PcBuilderPage.jsx # /pc-builder page and all build state
         ├── pcBuilderData.js  # Slots, products, 3D positions
@@ -185,7 +193,8 @@ src/
 | `/offers` | Deals & Promotions (Offers)   |
 | `/pc-builder` | Build your PC (PC Builder) |
 | `/cart` | Your cart (items + order summary) |
-| `/checkout` | Checkout: 4 steps (customer details, shipping address, delivery method, step 4 to come) |
+| `/checkout` | Checkout: 4 steps (customer details, shipping address, delivery method, simulated payment) |
+| `/wishlist` | Your wishlist (saved products, like the cart) |
 | `/login` | Sign in (demo login) |
 | `/create-account` | Create account (demo login) |
 
@@ -1420,7 +1429,107 @@ npm run build    # production build into dist/
 - **Files changed:** `IMPLEMENTATION.md`
 - **Known gaps:** none known. The "white navbar on hover" from the teammate and the signed-in pill (a black pill on the white navbar) should be looked at together.
 
-### 67. Shop dropdown redesign: coloured category icons, descriptions, photo with "Browse collection"
+### 67. Checkout step 4: the "Simulated Payment" box
+- **Date:** 2026-12-04
+- **What was built:** Step 4 of the checkout, laid out from the team's description. The fourth circle is now labelled **Payment**, and its box is titled **"Simulated Payment"** with a **folder icon** before the title. Inside the box, from top to bottom:
+  - **Three white rounded boxes in a row, all the same width:** **UPI/QR**, **Credit/Debit**, and **Cash on Delivery**. One is chosen at a time (UPI/QR to start), outlined in lavender.
+  - A **grey rounded box** headed **"Virtual Payment Address (VPA)"**, with a **white rectangle** under it holding **nexora.customer@okhdfcbank**, and under that the line **"Simulated transaction: Instant confirmation will be issued"**.
+  - A **white box** with the figures, label on the left and value on the right: **Subtotal**, **Quantity**, **Savings** (in green), **Shipping**, and **Tax (GST 18%)**. Under a line across the box: **Total Payable**, in bold and a little bigger (22px against 15px for the rows). Then **"Expected delivery: 7th Dec 2026"**, and a **light green box** saying **"Secure sandbox payment"**.
+  - At the bottom, **Back** with a backward arrow at the far left, and **"Confirm and place order"** with a black-and-white tick (a white circle with a black tick) at the far right.
+- **How it was implemented:**
+  - **New files:** `PaymentStep.jsx` (the whole inside of the box), `paymentData.js` (the three methods, the VPA, and the delivery date text), and `OrderPlaced.jsx`. `CheckoutPage` shows `PaymentStep` at step 4 with a `FolderIcon` title row. Two icons were added to `Icons.jsx`: `FolderIcon` and `ArrowLeftIcon`. The payment method the person picked is kept by the checkout page, so it stays chosen after going Back and forward again.
+  - **The figures** come from the same `getPricing` as the order summary on the right, so the two always agree. **Subtotal** is the price total of the cart, **Quantity** is the number of items, **Savings** is the promo-code discount, and **Shipping** is the delivery fee from step 3 (Free or ₹199). Checked with a cart of 3 items and the code NEXORA10: ₹99,898, 3 items, −₹9,990, Free, and a total of ₹89,908, the same as the summary box.
+  - **GST:** the prices on the site are taken to **include** 18% GST, so the Tax line shows the part of the price that is GST (`price × 18 ÷ 118`, here ₹13,715 "included"), and it is **not added on top**. That keeps Total Payable equal to the total in the order summary. `pricing.js` gained `GST_RATE`, `includedGst`, and a `gst` figure in `getPricing`.
+  - **Layout:** the three methods are a 3-column grid (214px each at 1440px, all on one line); the Back and Confirm buttons sit at the two ends of one flex row, 49px from the edges of the box. On phones the methods stack and the buttons stack, with Confirm on top.
+- **Key decisions / assumptions:**
+  - **Quantity and Savings were read as two separate rows** ("Subtotal, Quantity [and] Savings"), which also covers the other reading.
+  - **"Confirm and place order" places a simulated order**, which the team did not describe. It shows an **"Order placed"** screen (the first name, an order number like NX-935057, the total, the payment method, the expected delivery date, and a "Continue shopping" link to the shop) and **empties the cart**. Nothing is sent or charged. This is easy to change when the team describes what should happen next.
+  - The **VPA box and the "Simulated transaction" line show for every payment method**, as in the description, even for Credit/Debit and Cash on Delivery.
+  - **"Expected delivery: 7th Dec 2026" is fixed text**, as written, and does not change with the delivery method. The team typed "conformation" and "address", which are shown as "confirmation" and "Address".
+  - The summary box on the right stays on this step, as on the other steps.
+- **Files changed:** `src/pages/Checkout/PaymentStep.jsx`, `src/pages/Checkout/paymentData.js`, `src/pages/Checkout/OrderPlaced.jsx`, `src/pages/Checkout/CheckoutPage.jsx`, `src/pages/Checkout/Stepper.jsx`, `src/pages/Checkout/Checkout.module.css`, `src/cart/pricing.js`, `src/components/Icons/Icons.jsx`, `IMPLEMENTATION.md`
+- **Known gaps:** what "Confirm and place order" should really do, and whether the VPA should show only for UPI/QR. The team should compare the box with the original.
+- **Checked in a real headless Chrome at 1440px, with a cart of 3 items and NEXORA10:** the title is "Simulated Payment" with a folder icon before it; the three methods are 214px wide each and on one line, with UPI/QR chosen, and choosing Credit/Debit moves the choice; the VPA box is grey with a white address field and the simulation line; the five rows read ₹99,898, 3 items, −₹9,990 (green, `rgb(31,157,85)`), Free, and ₹13,715 included; Total Payable is ₹89,908 and matches the summary on the right; the delivery line and the light green box are there; Back is at the left with an arrow and Confirm at the right with a white circle holding a black tick; Back returns to the delivery step and forward comes back to this one; Confirm shows "Order placed" and empties the cart, with no redirect; Continue shopping opens the shop; and `/checkout` with an empty cart goes to `/cart`. The step-4 screenshot looks as described. Phone width was not checked.
+
+### 68. Spotlight: smaller title beside the images, fading away on scroll
+- **Date:** 2026-12-04
+- **What was built:** In the Spotlight section, **"Built to be held" is now smaller and sits side by side with the images**: it is in the left half of the rounded panel, with the first two product cards beside it on the right (this is the empty left half of the team's first sketch in entry 41). **As you scroll, the title disappears**: it fades out and slides away to the left together with the row, while the cards roll past. This replaces the large headline above the panel from entry 40.
+- **How it was implemented:**
+  - **Smaller title:** `--spotlight-title-size` in `src/index.css` went from `clamp(3rem, 9vw, 8.5rem)` to `clamp(1.75rem, 3.6vw, 3.25rem)`, which is 52px at 1440px wide instead of 136px (the same size as the "Six aisles" title).
+  - **Beside the images:** `Spotlight` now only holds the "— Spotlight" label above the panel, and passes the title to `SpotlightShowcase`. Inside the panel, the sliding row (`.track`) is now a flex row with the title block first (`.intro`, `--spotlight-intro-width`, `clamp(300px, 44vw, 640px)` wide, with the title centred up and down) and the list of cards after it. This replaces the 48% empty left padding of entry 41. At 1440px the title is at 37–379px of the panel and the first two cards are at 675–1006px and 1022–1353px, so they are side by side and never overlap.
+  - **Disappearing on scroll:** the title is part of the row, so it slides left with the cards. In addition, `SpotlightShowcase` fades it as the row starts to move: its opacity is `1 − shift ÷ (title width × 0.6)`, so it is fully gone after about 400px of scrolling, before it has left the panel (opacity 1 at the start, then 0.69, 0.21, and 0 at 120px, 300px, and 420px of scrolling). Like the sliding, the fade is written straight to the DOM on scroll, with no React re-renders, and it reverses when you scroll back up.
+  - **Phones (≤768px):** the title block is `min(78vw, 300px)` wide at the start of the row, with the cards after it.
+- **Key decisions / assumptions:**
+  - "Side to side" was read as the title and the images side by side in the same panel, with the title on the left. The label "— Spotlight" stays above the panel, because only the title was meant to disappear.
+  - The size and the fade distance weren't specified: the title is the same size as the departments title, and it fades over 60% of its own width of scrolling. Both are single values to change.
+- **Files changed:** `src/components/Spotlight/Spotlight.jsx`, `src/components/Spotlight/Spotlight.module.css`, `src/components/Spotlight/SpotlightShowcase.jsx`, `src/components/Spotlight/SpotlightShowcase.module.css`, `src/index.css`, `IMPLEMENTATION.md`
+- **Known gaps:** the team should compare the title size and the fade with the original.
+- **Checked in a real headless Chrome at 1440px:** the title measures 51.84px and reads "Built to be held"; at the start it is in the left half and the first two cards are side by side on the right with no overlap; at 120, 300, and 420px of scrolling its opacity is 0.69, 0.21, and 0 while it slides left; the row still moves the full 1,406px, so the last cards still reach the panel; and there is no sideways overflow. Screenshots of the start and the fading state look as intended. Phone width was not checked.
+
+### 69. Launch special as a rounded box in the middle, with a "— nexora launch special" label
+- **Date:** 2026-12-04
+- **What was built:** The launch special (entry 42) changed in two ways:
+  - its label is now **"— nexora launch special"**, written as the team typed it (lowercase, with a short dash in front), in the same style as the other section labels but in white, because it sits on lavender,
+  - the lavender area is **a box in the middle of the page, with rounded edges**, instead of a strip across the full width. The box is on a white band, between the black Spotlight section and the four columns.
+- **How it was implemented:**
+  - **Box:** `LaunchBanner` now has a white band (`.band`) with the lavender box (`.box`) inside it. The box is as wide as the page content (1361px at 1440px wide), with equal 32px gaps on both sides, **28px rounded corners** (`--radius-xl`), and more padding than before. The text inside is the same as before: the headline "Get 10% off on your first order", the code NEXORA10 with the minimum order, and the "See all offers" button. They still come from the Offers data. On phones the box's content stacks.
+  - **Label:** `SectionLabel` (entry 36b) got a `tone` option: the default is lavender, and `tone="white"` makes the label and its dash white. The banner uses it with the text "nexora launch special". This replaces the plain "Nexora launch special" line from entry 42.
+  - **Spacing:** the band only has padding above the box. The four columns below keep their own spacing.
+- **Key decisions / assumptions:**
+  - "A middle box" was read as a box in the centre of the page, inside the normal page width, not a narrower box with big gaps on both sides. If it should be narrower, change the `max-width` of `.box`.
+  - The white band behind the box was needed, because the banner now sits between a black section above and a white one below.
+- **Files changed:** `src/components/LaunchBanner/LaunchBanner.jsx`, `src/components/LaunchBanner/LaunchBanner.module.css`, `src/components/SectionLabel/SectionLabel.jsx`, `src/components/SectionLabel/SectionLabel.module.css`, `IMPLEMENTATION.md`
+- **Known gaps:** the team should compare the box width and padding with the original.
+- **Checked in a real headless Chrome at 1440px:** the label reads "nexora launch special", is white (`rgb(255,255,255)`), and has a dash; the box is 1361px wide with 32px on each side (so it is centred and not full width), has a 28px radius, is lavender (`rgb(90,112,240)`) on a white band, and shows the headline and code; and there is no sideways overflow. A screenshot looks as intended. Phone width was not checked.
+
+### 70. The four columns under the launch box: the team's titles, with small paragraphs
+- **Date:** 2026-12-04
+- **What was built:** The four columns directly under the launch special box (entry 43) now have the team's titles, each with a small paragraph of about two lines under it. This replaces the sample titles (Free delivery, Genuine products, Secure payments, Real support):
+  1. **Sealed & genuine**: "Factory-sealed boxes with the full manufacturer warranty and a serial number you can check."
+  2. **Express by default**: "Orders ship within 24 hours, and express delivery is free over ₹5,000."
+  3. **7 day replacement**: "Not what you expected? Swap it within 7 days of delivery, with no fuss."
+  4. **Humans on call**: "Talk to a real person from 9am to 9pm, every day of the week."
+- **How it was implemented:**
+  - **Text:** `serviceColumnsData.js` has the four titles and paragraphs. The titles are written as the team typed them, with "&" in the first and capital first letters ("humans on call" is shown as "Humans on call").
+  - **Small paragraphs:** the paragraph style in `ServiceColumns.module.css` went from `--font-size-md` (15px) to `--font-size-sm` (13px), grey, under the bold 22px title. The sample paragraphs were written to fit about two lines in a column.
+  - The lines between the columns, the column heights, and the tablet and phone layouts are unchanged.
+- **Key decisions / assumptions:**
+  - **The paragraphs are samples**: the team gave only the four titles. They agree with what the team told us before (sealed boxes with the manufacturer warranty, shipping within 24 hours, free express over ₹5,000, 7-day replacement, and phone support from 9am to 9pm). The team should replace them with the real wording.
+  - "Below the nexora launch special" was read as the strip that is already there, under the launch box, now with the new text.
+- **Files changed:** `src/components/ServiceColumns/serviceColumnsData.js`, `src/components/ServiceColumns/ServiceColumns.module.css`, `IMPLEMENTATION.md`
+- **Known gaps:** the real paragraph wording. The team should compare the text sizes with the original.
+- **Checked in a real headless Chrome:** at 1440px wide, the four titles are 22px, each paragraph is 13px and sits under its title, and each comes to exactly 2 lines. At 900px wide (two columns), three come to 2 lines and the last to 1 line, with no overflow at either width. A screenshot looks as intended. Phone width was not checked.
+
+### 71. Solid black brand names in the "Authorized partner" band
+- **Date:** 2026-12-04
+- **What was built:** The brand names in the "Authorized partner" band (entries 44 and 63) are now **solid black** instead of outlined letters (transparent inside, with a thin outline). They are still big and bold, still scroll from right to left, still have a lavender dot between them, still link to the shop, and still turn lavender on hover.
+- **How it was implemented:** in `BrandMarquee.module.css`, `.brand` now has `color: var(--color-black)` and no `-webkit-text-stroke`. The hover and focus rule only changes the colour to lavender. The `--brand-stroke` token in `src/index.css`, which is no longer used, was removed, and the comments were updated.
+- **Key decisions:** pure black (`#000`) was used, as the team said "black". The page's other dark text is a very dark grey, `#0a0a0a`, which looks the same.
+- **Files changed:** `src/components/BrandMarquee/BrandMarquee.module.css`, `src/components/BrandMarquee/BrandMarquee.jsx`, `src/index.css`, `IMPLEMENTATION.md`
+- **Known gaps:** the team should compare the weight and size of the names with the original.
+- **Checked in a real headless Chrome at 1440px:** the five names (Sony, Samsung, Bose, Dell, OnePlus) all have the colour `rgb(0,0,0)` and a text outline width of 0; the hover rule still sets lavender; and there is no sideways overflow. A screenshot looks as intended.
+
+### 72. Wishlist page, laid out like the cart
+- **Date:** 2026-12-04
+- **What was built:** A **wishlist page** at `/wishlist`, laid out like the cart (the team said it should show "like cart and all"), with a real wishlist behind it:
+  - **Boxes on the left**, one per saved product, in the same style as the cart's item boxes: the photo, the brand in lavender, the name, the category, the price, a **Move to cart** button, and a **Remove** button.
+  - **A summary box on the right**, in the same style as the cart's order summary: **Saved items** (the number), **Total value**, a **Move all to cart** button, and a **Keep shopping** link.
+  - **An empty state** when nothing is saved: "Your wishlist is empty", "Tap the heart on a product to save it here for later.", and a **Browse new arrivals** link to the shop.
+  - **The heart on each New in product now saves it**: it fills in lavender when the product is saved, and clicking it again takes it out.
+  - **The navbar heart** goes to the page and shows a **lavender count badge** like the cart icon. The "Wishlist" item in the signed-in dropdown, the one in the phone menu, and the footer's "Wishlist" link all go to the page.
+- **How it was implemented:**
+  - **The wishlist (`src/wishlist/WishlistContext.jsx`):** a React context, `WishlistProvider`, around the app, with `useWishlist()` giving `items`, `count`, `has(id)`, `toggleItem`, `removeItem`, and `clearWishlist`. It is kept in `localStorage` (`nexora-wishlist`), so it survives a reload, like the cart.
+  - **Hearts:** in `ProductTile`, the heart was a link to a details page that doesn't exist (`#product-<id>`). It is now a real `<button>` with `aria-pressed` and the label "Add X to wishlist" or "Remove X from wishlist", and it draws a filled heart (`fill="currentColor"`, in lavender) when the product is saved.
+  - **The page (`src/pages/Wishlist/WishlistPage.jsx`):** it reuses the cart page's styles for its boxes, picture, title, and empty state (importing `Cart.module.css`), so the two stay alike. Its own `Wishlist.module.css` has the summary box, the dark "Move to cart" pill, and the lavender "Move all to cart" button. **Move to cart** adds the product to the cart and takes it off the wishlist; **Move all to cart** does that for every saved product. On narrow screens the summary goes under the boxes.
+- **Key decisions / assumptions:**
+  - "Wishlist is showing like cart and all" was read as: build the wishlist page in the layout of the cart. The team didn't say how items get into it, so the heart on the New in products does it, as proposed earlier. This replaces the heart's old link to a details page that didn't exist yet. If a details link is still wanted, it needs its own button.
+  - Only the New in products have a heart so far, so only they can be saved. The home page's sample products (The edit, Spotlight) have no wishlist button yet.
+  - "Move to cart" removes the product from the wishlist (a move, not a copy). If the product is already in the cart, its quantity goes up by one.
+- **Files changed:** `src/wishlist/WishlistContext.jsx`, `src/pages/Wishlist/*`, `src/components/NewIn/ProductTile.jsx`, `src/components/NewIn/NewIn.module.css`, `src/components/Navbar/Navbar.jsx`, `src/components/Navbar/UserMenu.jsx`, `src/components/Footer/footerData.js`, `src/App.jsx`, `src/main.jsx`, `IMPLEMENTATION.md`
+- **Known gaps:** the team should compare the wishlist page with the original. The wishlist is only in this browser (no accounts or backend), like the cart.
+- **Checked in a real headless Chrome at 1440px:** an empty wishlist shows its message and the navbar label is just "Wishlist"; hearting OnePlus Buds Pro 2 and Apple iPhone 16 on New in sets `aria-pressed`, fills the hearts, and makes the navbar say "Wishlist, 2 items"; the navbar heart opens `/wishlist` with both boxes (₹9,999 and ₹79,900) and a summary of 2 saved items and ₹89,899; Move to cart on the first leaves 1 item in the wishlist and 1 in the cart; the wishlist survives a reload; Remove brings back the empty state; clicking a filled heart again takes the product out; Move all to cart empties the wishlist and leaves the three products in the cart; the dropdown's Wishlist item opens `/wishlist`; the footer has a link to it; and there is no sideways overflow. Screenshots of the items and the empty state look as intended. Phone width was not checked.
+
+### 73. Shop dropdown redesign: coloured category icons, descriptions, photo with "Browse collection"
 - **Date:** 2026-12-04
 - **What was built:** A new look for the navbar's Shop dropdown:
   - a white box with a grey **"CATEGORIES"** title at the top left

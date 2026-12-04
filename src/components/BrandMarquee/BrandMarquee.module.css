@@ -65,25 +65,21 @@
   border-radius: var(--radius-md);
 }
 
-/* Only the edge of each letter is drawn: transparent inside, dark outline. */
+/* Solid black brand names. */
 .brand {
   display: block;
-  transition:
-    -webkit-text-stroke-color var(--transition-fast),
-    color var(--transition-fast);
-  color: transparent;
-  -webkit-text-stroke: var(--brand-stroke) var(--color-light-text);
+  transition: color var(--transition-fast);
+  color: var(--color-black);
   font-weight: 800;
   letter-spacing: -0.03em;
   line-height: 1.15;
   white-space: nowrap;
 }
 
-/* Hover or focus: the outline and the letters turn lavender. */
+/* Hover or focus: the letters turn lavender. */
 .brandLink:hover .brand,
 .brandLink:focus-visible .brand {
   color: var(--color-lavender);
-  -webkit-text-stroke-color: var(--color-lavender);
 }
 
 /* A small solid dot (a point) between every two brands. */

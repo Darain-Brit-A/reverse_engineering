@@ -1,4 +1,5 @@
 import { useEffect, useId, useRef, useState } from 'react';
+import { Link } from 'react-router-dom';
 import { ChevronDownIcon, HeartIcon, OrdersIcon, ProfileIcon, SignOutIcon } from '../Icons/Icons';
 import styles from './Navbar.module.css';
 
@@ -6,7 +7,7 @@ import styles from './Navbar.module.css';
 const ACCOUNT_LINKS = [
   { label: 'Profile', href: '#profile', Icon: ProfileIcon },
   { label: 'Orders', href: '#orders', Icon: OrdersIcon },
-  { label: 'Wishlist', href: '#wishlist', Icon: HeartIcon },
+  { label: 'Wishlist', to: '/wishlist', Icon: HeartIcon },
 ];
 
 /**
@@ -67,12 +68,19 @@ export default function UserMenu({ user, onSignOut }) {
         </div>
 
         <ul className={styles.userList}>
-          {ACCOUNT_LINKS.map(({ label, href, Icon }) => (
+          {ACCOUNT_LINKS.map(({ label, href, to, Icon }) => (
             <li key={label}>
-              <a href={href} className={styles.userItem} onClick={() => setOpen(false)}>
-                <Icon />
-                {label}
-              </a>
+              {to ? (
+                <Link to={to} className={styles.userItem} onClick={() => setOpen(false)}>
+                  <Icon />
+                  {label}
+                </Link>
+              ) : (
+                <a href={href} className={styles.userItem} onClick={() => setOpen(false)}>
+                  <Icon />
+                  {label}
+                </a>
+              )}
             </li>
           ))}
         </ul>

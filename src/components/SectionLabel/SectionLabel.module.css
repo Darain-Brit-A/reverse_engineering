@@ -18,6 +18,10 @@
   background: currentColor;
 }
 
+.white {
+  color: var(--color-white);
+}
+
 @media (max-width: 768px) {
   .label {
     padding-top: 0;
