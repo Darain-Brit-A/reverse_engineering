@@ -1102,3 +1102,11 @@ npm run build    # production build into dist/
     - scroll-out progress
     - no console errors and no sideways scrolling
   - Not compared with the original yet.
+
+### 51. Readable names on department photos
+- **Date:** 2026-12-04
+- **What was built:** A soft dark shade at the bottom of each department box, so the white category name stays readable now that the boxes show real photos (entry 50). Without it, "Laptops" disappeared into the white laptop photo.
+- **How it was implemented:** a `.box::after` overlay in `DepartmentGrid.module.css`: a gradient from transparent to `rgb(0 0 0 / 0.55)` over the bottom 55% of the box. The `.name` sits above it (`z-index: 1`), and the overlay ignores clicks.
+- **Key decisions:** a gradient instead of a solid label background keeps the photos visible and matches the overlay used on the hero wheel slides.
+- **Files changed:** `src/components/DepartmentGrid/DepartmentGrid.module.css`, `IMPLEMENTATION.md`
+- **Known gaps:** the Shop dropdown preview also shows the photos now; its label was not checked against every photo.
