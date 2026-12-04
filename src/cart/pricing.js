@@ -39,11 +39,20 @@ export function deliveryFee(methodId, subtotal) {
   return method.freeOver && subtotal >= method.freeOver ? 0 : method.fee;
 }
 
+export const GST_RATE = 18;
+
+/** The GST that is already included in an amount (prices on the site include 18% GST). */
+export function includedGst(amount) {
+  return Math.round((amount * GST_RATE) / (100 + GST_RATE));
+}
+
 /** Everything the order summary shows, worked out from the cart items. */
 export function getPricing(items, promoCode, deliveryId = 'standard') {
   const subtotal = items.reduce((sum, item) => sum + item.price * item.quantity, 0);
   const count = items.reduce((sum, item) => sum + item.quantity, 0);
   const discount = promoDiscount(promoCode, subtotal);
   const delivery = deliveryFee(deliveryId, subtotal);
-  return { count, subtotal, discount, delivery, total: subtotal - discount + delivery };
+  // GST is already inside the prices, so it is shown as a part of the total, not added on top.
+  const gst = includedGst(subtotal - discount);
+  return { count, subtotal, discount, delivery, gst, total: subtotal - discount + delivery };
 }

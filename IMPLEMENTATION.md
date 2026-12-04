@@ -158,6 +158,9 @@ src/
     │   ├── CustomerStep.jsx  # Step 1: name, email, phone
     │   ├── ShippingStep.jsx  # Step 2: address
     │   ├── DeliveryStep.jsx  # Step 3: delivery method
+    │   ├── PaymentStep.jsx   # Step 4: the "Simulated Payment" box
+    │   ├── paymentData.js    # Payment methods, the VPA, the delivery date text
+    │   ├── OrderPlaced.jsx   # The simulated "Order placed" screen
     │   └── Checkout.module.css
     ├── Home/
     │   ├── HomePage.jsx      # / page (black space background + hero carousel)
@@ -185,7 +188,7 @@ src/
 | `/offers` | Deals & Promotions (Offers)   |
 | `/pc-builder` | Build your PC (PC Builder) |
 | `/cart` | Your cart (items + order summary) |
-| `/checkout` | Checkout: 4 steps (customer details, shipping address, delivery method, step 4 to come) |
+| `/checkout` | Checkout: 4 steps (customer details, shipping address, delivery method, simulated payment) |
 | `/login` | Sign in (demo login) |
 | `/create-account` | Create account (demo login) |
 
@@ -1419,3 +1422,25 @@ npm run build    # production build into dist/
 - **Key decisions:** merged instead of rebasing, so shared history isn't rewritten (Rule 2).
 - **Files changed:** `IMPLEMENTATION.md`
 - **Known gaps:** none known. The "white navbar on hover" from the teammate and the signed-in pill (a black pill on the white navbar) should be looked at together.
+
+### 67. Checkout step 4: the "Simulated Payment" box
+- **Date:** 2026-12-04
+- **What was built:** Step 4 of the checkout, laid out from the team's description. The fourth circle is now labelled **Payment**, and its box is titled **"Simulated Payment"** with a **folder icon** before the title. Inside the box, from top to bottom:
+  - **Three white rounded boxes in a row, all the same width:** **UPI/QR**, **Credit/Debit**, and **Cash on Delivery**. One is chosen at a time (UPI/QR to start), outlined in lavender.
+  - A **grey rounded box** headed **"Virtual Payment Address (VPA)"**, with a **white rectangle** under it holding **nexora.customer@okhdfcbank**, and under that the line **"Simulated transaction: Instant confirmation will be issued"**.
+  - A **white box** with the figures, label on the left and value on the right: **Subtotal**, **Quantity**, **Savings** (in green), **Shipping**, and **Tax (GST 18%)**. Under a line across the box: **Total Payable**, in bold and a little bigger (22px against 15px for the rows). Then **"Expected delivery: 7th Dec 2026"**, and a **light green box** saying **"Secure sandbox payment"**.
+  - At the bottom, **Back** with a backward arrow at the far left, and **"Confirm and place order"** with a black-and-white tick (a white circle with a black tick) at the far right.
+- **How it was implemented:**
+  - **New files:** `PaymentStep.jsx` (the whole inside of the box), `paymentData.js` (the three methods, the VPA, and the delivery date text), and `OrderPlaced.jsx`. `CheckoutPage` shows `PaymentStep` at step 4 with a `FolderIcon` title row. Two icons were added to `Icons.jsx`: `FolderIcon` and `ArrowLeftIcon`. The payment method the person picked is kept by the checkout page, so it stays chosen after going Back and forward again.
+  - **The figures** come from the same `getPricing` as the order summary on the right, so the two always agree. **Subtotal** is the price total of the cart, **Quantity** is the number of items, **Savings** is the promo-code discount, and **Shipping** is the delivery fee from step 3 (Free or ₹199). Checked with a cart of 3 items and the code NEXORA10: ₹99,898, 3 items, −₹9,990, Free, and a total of ₹89,908, the same as the summary box.
+  - **GST:** the prices on the site are taken to **include** 18% GST, so the Tax line shows the part of the price that is GST (`price × 18 ÷ 118`, here ₹13,715 "included"), and it is **not added on top**. That keeps Total Payable equal to the total in the order summary. `pricing.js` gained `GST_RATE`, `includedGst`, and a `gst` figure in `getPricing`.
+  - **Layout:** the three methods are a 3-column grid (214px each at 1440px, all on one line); the Back and Confirm buttons sit at the two ends of one flex row, 49px from the edges of the box. On phones the methods stack and the buttons stack, with Confirm on top.
+- **Key decisions / assumptions:**
+  - **Quantity and Savings were read as two separate rows** ("Subtotal, Quantity [and] Savings"), which also covers the other reading.
+  - **"Confirm and place order" places a simulated order**, which the team did not describe. It shows an **"Order placed"** screen (the first name, an order number like NX-935057, the total, the payment method, the expected delivery date, and a "Continue shopping" link to the shop) and **empties the cart**. Nothing is sent or charged. This is easy to change when the team describes what should happen next.
+  - The **VPA box and the "Simulated transaction" line show for every payment method**, as in the description, even for Credit/Debit and Cash on Delivery.
+  - **"Expected delivery: 7th Dec 2026" is fixed text**, as written, and does not change with the delivery method. The team typed "conformation" and "address", which are shown as "confirmation" and "Address".
+  - The summary box on the right stays on this step, as on the other steps.
+- **Files changed:** `src/pages/Checkout/PaymentStep.jsx`, `src/pages/Checkout/paymentData.js`, `src/pages/Checkout/OrderPlaced.jsx`, `src/pages/Checkout/CheckoutPage.jsx`, `src/pages/Checkout/Stepper.jsx`, `src/pages/Checkout/Checkout.module.css`, `src/cart/pricing.js`, `src/components/Icons/Icons.jsx`, `IMPLEMENTATION.md`
+- **Known gaps:** what "Confirm and place order" should really do, and whether the VPA should show only for UPI/QR. The team should compare the box with the original.
+- **Checked in a real headless Chrome at 1440px, with a cart of 3 items and NEXORA10:** the title is "Simulated Payment" with a folder icon before it; the three methods are 214px wide each and on one line, with UPI/QR chosen, and choosing Credit/Debit moves the choice; the VPA box is grey with a white address field and the simulation line; the five rows read ₹99,898, 3 items, −₹9,990 (green, `rgb(31,157,85)`), Free, and ₹13,715 included; Total Payable is ₹89,908 and matches the summary on the right; the delivery line and the light green box are there; Back is at the left with an arrow and Confirm at the right with a white circle holding a black tick; Back returns to the delivery step and forward comes back to this one; Confirm shows "Order placed" and empties the cart, with no redirect; Continue shopping opens the shop; and `/checkout` with an empty cart goes to `/cart`. The step-4 screenshot looks as described. Phone width was not checked.

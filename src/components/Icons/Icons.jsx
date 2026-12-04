@@ -334,3 +334,19 @@ export function TrashIcon(props) {
     </Icon>
   );
 }
+
+export function FolderIcon(props) {
+  return (
+    <Icon size={22} {...props}>
+      <path d="M3 7.5A2.5 2.5 0 0 1 5.5 5H9l2 2.5h7.5A2.5 2.5 0 0 1 21 10v7.5a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 17.5v-10Z" />
+    </Icon>
+  );
+}
+
+export function ArrowLeftIcon(props) {
+  return (
+    <Icon size={18} strokeWidth="2.2" {...props}>
+      <path d="M19 12H5M11 6l-6 6 6 6" />
+    </Icon>
+  );
+}
