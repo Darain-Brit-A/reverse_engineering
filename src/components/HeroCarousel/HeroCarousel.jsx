@@ -3,6 +3,13 @@ import { SLIDES } from './carouselData';
 import styles from './HeroCarousel.module.css';
 
 const COUNT = SLIDES.length;
+
+// Renders a headline made of plain strings and `{ italic }` parts.
+function Headline({ parts }) {
+  return parts.map((part, i) =>
+    typeof part === 'string' ? part : <em key={i}>{part.italic}</em>,
+  );
+}
 const ANGLE = 360 / COUNT;
 const AUTO_ADVANCE_MS = 3000;
 
@@ -72,7 +79,7 @@ export default function HeroCarousel() {
                   onClick={() => goTo(i)}
                   tabIndex={offset === 0 ? 0 : -1}
                 >
-                  {slide.label}
+                  {slide.headline ? <Headline parts={slide.headline} /> : slide.label}
                 </button>
               </li>
             );

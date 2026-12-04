@@ -359,3 +359,14 @@ npm run build    # production build into dist/
 - **Key decisions / assumptions:** the direction of movement wasn't described, so the stars drift **upward**, slowly enough to feel ambient. The parallax layers are my addition, to make the movement feel like depth in space rather than a flat sliding sheet. "A little below" was read as a 12% shift. Speed, brightness, and shift are each one value to tune.
 - **Files changed:** `src/components/Starfield/Starfield.jsx`, `src/components/Starfield/Starfield.module.css`, `src/components/HeroCarousel/HeroCarousel.module.css`, `src/index.css`, `IMPLEMENTATION.md`
 - **Known gaps:** the team should compare the star direction, speed, and brightness, and the wordmark position, with the original. Not checked visually, only with a clean production build.
+
+### 17. Carousel headline for Laptops
+- **Date:** 2026-12-04
+- **What was built:** The Laptops slide's text on the left is now **"Silicon that *thinks* faster"**, with **"thinks" in italics**. It replaces the placeholder "Laptops".
+- **How it was implemented:**
+  - Slides in `carouselData.js` can now have a `headline`, an array of parts: plain strings, plus `{ italic: '...' }` for italic words. Laptops is `['Silicon that ', { italic: 'thinks' }, ' faster']`. This keeps the text as data, so the other headlines can be added the same way, with italics anywhere.
+  - A small `Headline` helper in `HeroCarousel.jsx` renders strings as text and italic parts as `<em>`. The text wheel shows `headline` when a slide has one, and otherwise falls back to `label`. `label` is still used for the card's `aria-label` ("Show Laptops") and as the React key.
+  - The wheel's font size went from `clamp(2rem, 4.5vw, 3.5rem)` to `clamp(1.5rem, 3vw, 2.75rem)`, so a full headline fits on one line in the left column. The wheel's rows have a fixed height, so the texts can't wrap.
+- **Key decisions:** `<em>` was used for the italic word because it's the semantic tag for emphasis and italicises by default.
+- **Files changed:** `src/components/HeroCarousel/carouselData.js`, `src/components/HeroCarousel/HeroCarousel.jsx`, `src/components/HeroCarousel/HeroCarousel.module.css`, `IMPLEMENTATION.md`
+- **Known gaps:** the headlines for the other 5 slides (Smartphones, Headphones, Smartwatches, Tablets, Accessories) are still needed from the team. They show their category names for now. The team should check the headline font size against the original.
