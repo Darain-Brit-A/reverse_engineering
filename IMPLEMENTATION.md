@@ -48,6 +48,12 @@ src/
 │   │   ├── WhyNexora.jsx     # "— why nexora" label (left 1/4) + big heading (right 3/4)
 │   │   ├── whyNexoraData.js  # Label and heading text (heading is a placeholder for now)
 │   │   └── WhyNexora.module.css
+│   ├── SectionLabel/
+│   │   ├── SectionLabel.jsx  # Small lavender "— label" with a dash, shared by home sections
+│   │   └── SectionLabel.module.css
+│   ├── Departments/
+│   │   ├── Departments.jsx   # "— The departments" label (content for the right 3/4 comes later)
+│   │   └── Departments.module.css
 │   ├── WhyPoints/
 │   │   ├── WhyPoints.jsx     # Faint 3/4 line + four columns hanging from it, split by faint vertical lines
 │   │   ├── whyPointsData.js  # Title and paragraph of each column (first one given, rest are samples)
@@ -693,3 +699,15 @@ npm run build    # production build into dist/
 - **Key decisions / assumptions:** "24" and "Flagship devices in stock" were given. The other three are **samples to be replaced**, and their numbers aren't real shop facts. The title was made big because a stat like "24" reads best that way. Removing the index numbers is my own call.
 - **Files changed:** `src/components/WhyPoints/whyPointsData.js`, `src/components/WhyPoints/WhyPoints.jsx`, `src/components/WhyPoints/WhyPoints.module.css`, `src/index.css`, `IMPLEMENTATION.md`
 - **Known gaps:** real content for columns 2–4. The team should compare the title size and the spacing between the title and paragraph with the original.
+
+### 36b. "The departments" label
+- **Date:** 2026-12-04
+- **What was built:** Below the four columns on the home page, a small lavender **"— The departments"** label, in the same style as "— why nexora": lowercase-weight semi-bold small text, lavender, with a short dash in front, in the left quarter. The right 3/4 of this section is empty for now, because its content hasn't been described yet.
+- **How it was implemented:**
+  - The label's style was moved out of `WhyNexora.module.css` into a shared **`SectionLabel`** component (`SectionLabel.jsx` + `.module.css`), so both sections use exactly the same code. `WhyNexora` now renders `<SectionLabel>`, and its own `.label` and `.dash` styles were removed.
+  - `SectionLabel` renders a `<p>` by default and takes an `as` prop, so "The departments" renders as an `<h2>`, since that section has no other heading. This gives screen readers a proper heading for the section.
+  - New `Departments` component with the same `1fr / 3fr` grid as the sections above it, added to `HomePage` after `WhyPoints`. At ≤768px it's a single column.
+  - The text is written as the team typed it: "The departments" with a capital T. "why nexora" is lowercase, as typed.
+- **Key decisions:** reusing one `SectionLabel` component follows Rule 5 (reuse patterns) and keeps the two labels identical if the style is changed later.
+- **Files changed:** `src/components/SectionLabel/*`, `src/components/Departments/*`, `src/components/WhyNexora/WhyNexora.jsx`, `src/components/WhyNexora/WhyNexora.module.css`, `src/pages/Home/HomePage.jsx`, `IMPLEMENTATION.md`
+- **Known gaps:** the departments content is still needed (what goes in the right 3/4). Checked in a 1440px headless-Chrome screenshot only.

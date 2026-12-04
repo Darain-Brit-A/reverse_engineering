@@ -1,3 +1,4 @@
+import SectionLabel from '../SectionLabel/SectionLabel';
 import { WHY_NEXORA_HEADING, WHY_NEXORA_LABEL } from './whyNexoraData';
 import styles from './WhyNexora.module.css';
 
@@ -8,10 +9,7 @@ import styles from './WhyNexora.module.css';
 export default function WhyNexora() {
   return (
     <section className={styles.why} aria-labelledby="why-nexora-heading">
-      <p className={styles.label}>
-        <span className={styles.dash} aria-hidden="true" />
-        {WHY_NEXORA_LABEL}
-      </p>
+      <SectionLabel>{WHY_NEXORA_LABEL}</SectionLabel>
       <h2 id="why-nexora-heading" className={styles.heading}>
         {WHY_NEXORA_HEADING}
       </h2>

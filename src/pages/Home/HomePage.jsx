@@ -1,3 +1,4 @@
+import Departments from '../../components/Departments/Departments';
 import HeroCarousel from '../../components/HeroCarousel/HeroCarousel';
 import Starfield from '../../components/Starfield/Starfield';
 import TextMarquee from '../../components/TextMarquee/TextMarquee';
@@ -19,6 +20,7 @@ export default function HomePage() {
         <TextMarquee />
         <WhyNexora />
         <WhyPoints />
+        <Departments />
       </div>
     </div>
   );
