@@ -44,6 +44,9 @@ src/
 │   │   ├── TextMarquee.jsx   # Two rows of text scrolling in opposite directions, sparkle between words
 │   │   ├── marqueeData.js    # The words for each row and its speed (placeholders for now)
 │   │   └── TextMarquee.module.css
+│   ├── ScrollRevealText/
+│   │   ├── ScrollRevealText.jsx # Paragraph whose words turn from grey to black as you scroll
+│   │   └── ScrollRevealText.module.css
 │   ├── WhyNexora/
 │   │   ├── WhyNexora.jsx     # "— why nexora" label (left 1/4) + big heading (right 3/4)
 │   │   ├── whyNexoraData.js  # Label and heading text (heading is a placeholder for now)
@@ -1053,3 +1056,21 @@ npm run build    # production build into dist/
 - **Key decisions:** "smaller" was read as roughly two thirds of the previous size. The size is one value to tune. The speeds are unchanged (45s and 55s per loop).
 - **Files changed:** `src/components/TextMarquee/TextMarquee.jsx`, `src/components/TextMarquee/TextMarquee.module.css`, `src/components/TextMarquee/marqueeData.js`, `src/index.css`, `IMPLEMENTATION.md`
 - **Known gaps:** the team should compare the text size with the original. Checked in a real headless Chrome at 1440px: measuring the rows two seconds apart showed row 1 moving right to left and row 2 moving left to right, the text measured 72px, and a screenshot looks as intended. Phone width was not checked.
+
+### 52. "Why nexora" paragraph that turns from grey to black as you scroll
+- **Date:** 2026-12-04
+- **What was built:** In the "why nexora" section:
+  - the placeholder heading is replaced by the team's paragraph: **"We carry fewer devices than a marketplace — on purpose. Every one is sourced from the brand, checked against its serial, and shipped sealed with the full warranty. Less scrolling. More certainty."**
+  - the paragraph starts **grey**, and **turns black word by word as you scroll**, from the first word to the last.
+- **How it was implemented:**
+  - **Text:** `whyNexoraData.js`. The team typed "--" between "marketplace" and "on purpose". It is shown as a proper dash (an em dash, "—"). To use two hyphens, change the one character in that file.
+  - **New component `ScrollRevealText`:** the paragraph is split into words, each in its own `<span>`. On scroll, the component works out a progress value from where the paragraph sits on the screen: **0** when its top reaches 90% of the way down the screen, and **1** when its bottom reaches 55% of the way down. Each word gets a `--reveal` value (0 = grey, 1 = black) based on that progress and its position in the paragraph. Four words are partly faded at any moment, so the change sweeps smoothly instead of switching word by word.
+  - **Colour:** the CSS mixes the two colours with `color-mix()`: the dark text colour at `--reveal × 100%`, and the new `--color-reveal-grey` (`#c2c2c8`) for the rest. So the colours stay as tokens and nothing is hard-coded in the JavaScript.
+  - **Performance:** the `--reveal` values are written straight to the DOM from a `requestAnimationFrame`-throttled `scroll` handler, so scrolling never re-renders React. The words stay one normal heading, so screen readers read it as one paragraph.
+  - **Size:** the text is longer than the old placeholder, so `--why-heading-size` went from `clamp(1.75rem, 4.2vw, 3.75rem)` to `clamp(1.5rem, 2.8vw, 2.75rem)` (about 40px at 1440px wide). It wraps to about four lines in the right three quarters, as before.
+- **Key decisions / assumptions:**
+  - "When we scroll it will first be grey but as we scroll it becomes black" was read as the color following the scroll position (and going back to grey when scrolling up), word by word. A single colour change for the whole paragraph would also fit the words, but it would not feel tied to scrolling.
+  - The reveal speed (when it starts and ends) and the grey shade weren't specified, so they are values in `ScrollRevealText.jsx` and `index.css` that can be changed.
+- **Files changed:** `src/components/ScrollRevealText/*`, `src/components/WhyNexora/WhyNexora.jsx`, `src/components/WhyNexora/whyNexoraData.js`, `src/index.css`, `IMPLEMENTATION.md`
+- **Known gaps:** the team should compare the grey shade, text size, and when the reveal starts and ends with the original.
+- **Checked:** in a real headless Chrome at 1440px, scrolling through the paragraph: at the start the first, middle, and last words were all grey; a quarter of the way through, the first word was black; halfway, the middle word was between grey and black while the last was still grey; at the end all were black, and they stayed black after. The text has 32 words and no sideways overflow. A screenshot of the halfway point looks as intended. Phone width was not checked.

@@ -1,0 +1,4 @@
+/* Mixes grey into black according to the word's --reveal value (0 = all grey, 1 = all black). */
+.word {
+  color: color-mix(in srgb, var(--color-light-text) calc(var(--reveal, 0) * 100%), var(--color-reveal-grey));
+}

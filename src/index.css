@@ -107,7 +107,9 @@
   --marquee-font-size: clamp(2rem, 5vw, 4.5rem);
   --marquee-gap: 0.4em;
   /* "why nexora" heading */
-  --why-heading-size: clamp(1.75rem, 4.2vw, 3.75rem);
+  /* A long paragraph, so smaller than a short headline would be */
+  --why-heading-size: clamp(1.5rem, 2.8vw, 2.75rem);
+  --color-reveal-grey: #c2c2c8;
   --why-stat-size: clamp(2.75rem, 5vw, 4.5rem);
   --departments-title-size: clamp(2.5rem, 6vw, 5.5rem);
   /* Department boxes: two 240px rows on the left/right, a shorter bottom row */
