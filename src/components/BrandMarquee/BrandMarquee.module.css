@@ -19,11 +19,17 @@
   overflow: hidden;
 }
 
-/* Holds two identical groups side by side and slides left by one group's width. */
+/* Holds identical groups side by side and slides left by half its width (an even number of groups). */
 .track {
   display: flex;
   width: max-content;
   animation: brand-scroll var(--brand-loop, 60s) linear infinite;
+}
+
+/* The row stands still while the mouse is over it or a brand has keyboard focus, so a name can be clicked. */
+.viewport:hover .track,
+.viewport:focus-within .track {
+  animation-play-state: paused;
 }
 
 @keyframes brand-scroll {
@@ -53,14 +59,31 @@
   padding-right: var(--brand-gap);
 }
 
+/* The brand name is a link to the shop. */
+.brandLink {
+  display: block;
+  border-radius: var(--radius-md);
+}
+
 /* Only the edge of each letter is drawn: transparent inside, dark outline. */
 .brand {
+  display: block;
+  transition:
+    -webkit-text-stroke-color var(--transition-fast),
+    color var(--transition-fast);
   color: transparent;
   -webkit-text-stroke: var(--brand-stroke) var(--color-light-text);
   font-weight: 800;
   letter-spacing: -0.03em;
   line-height: 1.15;
   white-space: nowrap;
+}
+
+/* Hover or focus: the outline and the letters turn lavender. */
+.brandLink:hover .brand,
+.brandLink:focus-visible .brand {
+  color: var(--color-lavender);
+  -webkit-text-stroke-color: var(--color-lavender);
 }
 
 /* A small solid dot (a point) between every two brands. */

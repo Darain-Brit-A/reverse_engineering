@@ -1323,3 +1323,19 @@ npm run build    # production build into dist/
 - **Files changed:** `src/components/Navbar/UserMenu.jsx`, `src/components/Navbar/Navbar.module.css`, `IMPLEMENTATION.md`
 - **Known gaps:** the team should compare the circle's size with the original.
 - **Checked in a real headless Chrome at 1440px:** after creating the account "Darain Brit", the circle has the letter "D", is `rgb(90,112,240)` (lavender `#5a70f0`) with a white letter, is 26×26 and round, and the pill is 36px tall, on both the home page (white pill) and `/offers` (black pill); a name typed as "  rahul varma" gives "R"; and there is no sideways overflow. Crops of both pills look as intended.
+
+### 63. Real partner brands that link to the shop
+- **Date:** 2026-12-04
+- **What was built:** The "Authorized partner" band (entry 44) now lists the team's real brands, **Sony, Samsung, Bose, Dell, and OnePlus**, and **each brand is a link to the shop**. This replaces the made-up placeholder brands.
+- **How it was implemented:**
+  - **Brands:** `brandData.js` now has the five names. The team typed "one plus", which is written "OnePlus", the same as in the catalogue. The shop is the **New in catalogue** (`/new-in`), the only shop page there is, set once as `SHOP_PATH`.
+  - **Links:** each brand is a router `Link` with the label "Shop Sony" (and so on) for screen readers. The outlined letters turn **lavender** on hover and on keyboard focus. The mouse cursor also grows over them, as over any link.
+  - **Easy to click:** the scrolling row **pauses while the mouse is over it, or while a brand has keyboard focus**, because a moving name is hard to click. It runs again when the mouse leaves.
+  - **Wide screens:** with only five brands, one run of names is about 2,200px wide, which is shorter than a very wide screen, and a gap would show. The track now holds **four runs** instead of two and slides by half its width, so half of the track is always wider than the screen (checked at 1440px and 2560px). The runs after the first are hidden from screen readers and their links are not tab stops, so keyboard users meet each brand once.
+  - **Speed:** one loop takes 70s (the track is longer than before, so the pace is about 70 pixels a second).
+- **Key decisions / assumptions:**
+  - "Go to the shop" was read as going to the shop page, not to a page filtered to that brand. At the moment the catalogue only has **Apple, OnePlus, and Samsung** products, and its brand filter list has no Sony, so a brand filter would show "No products match" for Sony, Bose, and Dell. A filtered link (`/new-in?brand=Samsung`) can be added once those products exist.
+  - The real company names are text only, with no logos, as the team listed them.
+- **Files changed:** `src/components/BrandMarquee/BrandMarquee.jsx`, `src/components/BrandMarquee/BrandMarquee.module.css`, `src/components/BrandMarquee/brandData.js`, `IMPLEMENTATION.md`
+- **Known gaps:** the team should compare the pace and the hover colour with the original.
+- **Checked in a real headless Chrome:** the band has the five links ("Shop Sony", "Shop Samsung", "Shop Bose", "Shop Dell", "Shop OnePlus"), all to `/new-in`, and the repeated runs are not tab stops. At 1440px and at 2560px, half of the track is 4,376px, wider than the screen. The animation runs, pauses with the mouse over the row, and runs again when the mouse leaves. Clicking "Shop Bose" opened the "Explore Catalogue" page. Phone width was not checked.
