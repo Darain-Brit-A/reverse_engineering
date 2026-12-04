@@ -1,0 +1,14 @@
+/* The whole home page is black "space" with stars behind the content. */
+.home {
+  position: relative;
+  min-height: calc(100vh - var(--nav-height));
+  background: var(--color-space-bg);
+  color: var(--color-white);
+  overflow: hidden;
+}
+
+/* Content sits above the starfield. */
+.home > :not(:first-child) {
+  position: relative;
+  z-index: 1;
+}

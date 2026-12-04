@@ -1,27 +1,52 @@
-/* Half of the screen height, split into text (left) and 3D ring (right). */
+/* Hero on the black space background: texts (left), floating 3D ring (right). */
 .hero {
-  --card-width: 200px;
-  --card-height: 260px;
+  /* Tall "long" portrait cards. */
+  --card-width: 210px;
+  --card-height: 360px;
   /* Distance from the ring's centre to each card: wide enough that 6 cards don't overlap. */
-  --ring-radius: 260px;
+  --ring-radius: 280px;
   --text-line: 4.5rem;
 
+  position: relative;
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
   align-items: center;
   gap: var(--space-6);
   height: 50vh;
-  min-height: 380px;
+  min-height: 600px;
   max-width: var(--content-max-width);
   margin: 0 auto;
   padding: 0 var(--space-6);
   overflow: hidden;
 }
 
+/* ---------- Big outlined "nexora" ---------- */
+
+.wordmark {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  z-index: 0;
+  margin: 0;
+  transform: translateX(-50%);
+  /* Transparent inside, only a lavender edge. */
+  color: transparent;
+  -webkit-text-stroke: 2px var(--color-lavender);
+  font-size: var(--hero-wordmark-size);
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  line-height: 0.8;
+  white-space: nowrap;
+  opacity: 0.6;
+  pointer-events: none;
+  user-select: none;
+}
+
 /* ---------- Text wheel ---------- */
 
 .textColumn {
   position: relative;
+  z-index: 1;
   height: calc(var(--text-line) * 3);
   /* Fade the texts out towards the top and bottom edges. */
   mask-image: linear-gradient(transparent, #000 30%, #000 70%, transparent);
@@ -59,7 +84,7 @@
   padding: 0;
   background: none;
   border: 0;
-  color: var(--color-page-text);
+  color: var(--color-white);
   font-size: clamp(2rem, 4.5vw, 3.5rem);
   font-weight: 700;
   letter-spacing: -0.03em;
@@ -75,11 +100,44 @@
 
 .stage {
   position: relative;
+  z-index: 1;
   height: 100%;
   display: flex;
   align-items: center;
   justify-content: center;
-  perspective: 1100px;
+  perspective: 1200px;
+}
+
+/* Glowing lavender ellipse on the "floor" below the floating ring. */
+.floorRing {
+  position: absolute;
+  left: 50%;
+  bottom: 6%;
+  width: calc(var(--ring-radius) * 2.2);
+  height: calc(var(--ring-radius) * 0.45);
+  transform: translateX(-50%);
+  border: 2px solid var(--color-lavender);
+  border-radius: 50%;
+  box-shadow:
+    0 0 24px color-mix(in srgb, var(--color-lavender) 70%, transparent),
+    inset 0 0 24px color-mix(in srgb, var(--color-lavender) 50%, transparent);
+  pointer-events: none;
+}
+
+/* Bobs gently up and down, like floating in space. */
+.float {
+  transform-style: preserve-3d;
+  animation: float 4s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(-14px);
+  }
+  50% {
+    transform: translateY(14px);
+  }
 }
 
 .ring {
@@ -100,9 +158,10 @@
   padding: var(--space-4);
   overflow: hidden;
   background: linear-gradient(150deg, var(--card-from), var(--card-to));
-  border: 0;
+  /* Lavender edges with a soft glow. */
+  border: 2px solid var(--color-lavender);
   border-radius: var(--radius-lg);
-  box-shadow: 0 20px 40px rgb(0 0 0 / 0.18);
+  box-shadow: 0 0 24px color-mix(in srgb, var(--color-lavender) 45%, transparent);
   color: var(--color-white);
   cursor: pointer;
   /* Place each card around the circle. */
@@ -134,9 +193,9 @@
 
 @media (max-width: 900px) {
   .hero {
-    --card-width: 150px;
-    --card-height: 200px;
-    --ring-radius: 190px;
+    --card-width: 160px;
+    --card-height: 280px;
+    --ring-radius: 210px;
   }
 }
 
@@ -152,15 +211,19 @@
   }
 
   .stage {
-    height: 280px;
+    height: 400px;
   }
 }
 
 @media (max-width: 480px) {
   .hero {
     --card-width: 120px;
-    --card-height: 160px;
-    --ring-radius: 150px;
+    --card-height: 210px;
+    --ring-radius: 155px;
+  }
+
+  .stage {
+    height: 320px;
   }
 }
 
@@ -169,5 +232,9 @@
   .ring,
   .card {
     transition: none;
+  }
+
+  .float {
+    animation: none;
   }
 }

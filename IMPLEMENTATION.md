@@ -39,6 +39,9 @@ src/
 │   │   ├── Footer.jsx        # Black site-wide footer: newsletter, contact, link columns, wordmark
 │   │   ├── footerData.js     # Footer link columns, contact details, social links
 │   │   └── Footer.module.css
+│   ├── Starfield/
+│   │   ├── Starfield.jsx     # Black space background with twinkling stars
+│   │   └── Starfield.module.css
 │   ├── ScrollProgress/
 │   │   ├── ScrollProgress.jsx        # Purple → orange scroll progress bar on top of the navbar
 │   │   └── ScrollProgress.module.css
@@ -50,7 +53,8 @@ src/
 │   └── useInView.js          # True while an element (by id) is visible on screen
 └── pages/
     ├── Home/
-    │   └── HomePage.jsx      # / page
+    │   ├── HomePage.jsx      # / page (black space background + hero carousel)
+    │   └── HomePage.module.css
     └── Offers/
         ├── OffersPage.jsx    # /offers page
         ├── offersData.js     # Offer content (titles, codes, minimum orders)
@@ -301,3 +305,30 @@ npm run build    # production build into dist/
   - No 3D or carousel library. It's pure CSS 3D transforms plus a small React state.
 - **Files changed:** `src/components/HeroCarousel/*`, `src/pages/Home/HomePage.jsx`, `src/App.jsx`, `src/index.css`, `IMPLEMENTATION.md`
 - **Known gaps:** the real texts and images are still needed from the team. Not checked visually, only with a clean production build. The team should compare the card size, ring spacing, tilt, cycle speed, and text style with the original.
+
+### 14. Home page in space: black starfield, floating lavender carousel, outlined wordmark
+- **Date:** 2026-12-04
+- **What was built:** Team feedback on the home page:
+  - The **whole home page is black, like space**, with little **stars**.
+  - The 3D carousel cards are **longer** (taller) and have **lavender edges**.
+  - The carousel **floats**, gently bobbing up and down as if drifting in space.
+  - A glowing **lavender ring** lies below the carousel.
+  - A big **"nexora"** sits behind the hero, **outline only**: the inside is transparent and the edge is lavender.
+- **How it was implemented:**
+  - **Black page:** `HomePage` now wraps its content in a `.home` container (`HomePage.module.css`) with `background: var(--color-space-bg)` (`#000`), white text, `min-height` of the full screen below the navbar, and `overflow: hidden`. The page content sits above the stars with `z-index: 1`.
+  - **Stars (`Starfield` component):** 140 small white dots (1–3px), absolutely positioned at random spots across the page. Each one twinkles with an `opacity` keyframe animation (0.15 → 0.9) using its own random duration (2–5s) and delay, so they don't blink in unison. Positions come from a small **seeded** random generator inside `useMemo`, so the stars stay in the same places on every render instead of jumping around. It's `aria-hidden` and `pointer-events: none`.
+  - **Longer cards:** card size went from 200×260 to **210×360** (tall portrait), and the ring radius from 260 to 280px so they still don't overlap. The hero's minimum height went up to 600px to fit them. The tablet and phone sizes were scaled up to match.
+  - **Lavender edges:** each card has a `2px solid var(--color-lavender)` border plus a soft lavender glow (`box-shadow` using `color-mix` on the lavender token).
+  - **Floating:** a new `.float` wrapper around the ring runs a 4s `ease-in-out` keyframe loop, `translateY(-14px)` ↔ `translateY(14px)`. It's a separate element from the ring so the bobbing and the spinning (`rotateY`) don't fight over the same `transform`. It keeps `preserve-3d` so the cards stay 3D.
+  - **Lavender ring below:** a `.floorRing` element is an ellipse (`border-radius: 50%`, width 2.2× the ring radius, height 0.45×) with a 2px lavender border and outer and inner lavender glow. It sits near the bottom of the stage under the floating carousel, like a portal or orbit on the floor. It stays still while the carousel bobs above it.
+  - **Outlined "nexora":** a `<p aria-hidden>` absolutely centred at the bottom of the hero, behind the text and ring (`z-index: 0`). `color: transparent` with `-webkit-text-stroke: 2px var(--color-lavender)` gives the hollow, lavender-edged letters. Its size is a new `--hero-wordmark-size: 22vw` token, at 60% opacity so it doesn't compete with the carousel.
+  - The cycling texts are now white (lavender when active) to show on black.
+  - **Reduced motion:** stars stop twinkling and the carousel stops bobbing.
+- **Key decisions / assumptions:**
+  - "Entirely black" was applied to the home page content area. The **navbar stays white**, because the team earlier chose a white navbar across the whole site (entry 6). It's easy to change if the original's navbar is black on the home page.
+  - "Longer" was read as taller cards.
+  - The outlined wordmark is placed behind the hero, centred along the bottom. Its exact position in the original wasn't described.
+  - The floor ring is static and only the carousel floats.
+  - No library. Stars, floating, glow, and outline text are all plain CSS.
+- **Files changed:** `src/components/Starfield/*`, `src/pages/Home/HomePage.jsx`, `src/pages/Home/HomePage.module.css`, `src/components/HeroCarousel/HeroCarousel.jsx`, `src/components/HeroCarousel/HeroCarousel.module.css`, `src/index.css`, `IMPLEMENTATION.md`
+- **Known gaps:** not checked visually, only with a clean production build. The team should compare the star density, card size, glow strength, float speed and height, floor ring size and position, and the wordmark's position and size with the original.

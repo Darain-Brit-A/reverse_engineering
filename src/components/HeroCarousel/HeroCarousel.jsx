@@ -46,6 +46,11 @@ export default function HeroCarousel() {
         if (!e.currentTarget.contains(e.relatedTarget)) setPaused(false);
       }}
     >
+      {/* Big outlined "nexora" behind everything: transparent inside, lavender edge. */}
+      <p className={styles.wordmark} aria-hidden="true">
+        nexora
+      </p>
+
       {/* ---------- Left: texts cycling upward ---------- */}
       <div className={styles.textColumn}>
         <ul className={styles.textWheel} aria-live="polite">
@@ -77,29 +82,35 @@ export default function HeroCarousel() {
 
       {/* ---------- Right: 3D ring of images ---------- */}
       <div className={styles.stage}>
-        <div className={styles.ring} style={{ '--ring-rotation': `${-step * ANGLE}deg` }}>
-          {SLIDES.map((slide, i) => (
-            <button
-              key={slide.label}
-              type="button"
-              className={styles.card}
-              style={{
-                '--card-angle': `${i * ANGLE}deg`,
-                '--card-from': slide.gradient[0],
-                '--card-to': slide.gradient[1],
-              }}
-              data-active={i === active}
-              aria-label={`Show ${slide.label}`}
-              aria-current={i === active ? 'true' : undefined}
-              onClick={() => goTo(i)}
-            >
-              {slide.image ? (
-                <img src={slide.image} alt="" className={styles.cardImage} />
-              ) : (
-                <span className={styles.cardLabel}>{slide.label}</span>
-              )}
-            </button>
-          ))}
+        {/* Glowing lavender ring on the "floor" under the carousel. */}
+        <div className={styles.floorRing} aria-hidden="true" />
+
+        {/* The float wrapper bobs up and down like it's drifting in space; the ring inside spins. */}
+        <div className={styles.float}>
+          <div className={styles.ring} style={{ '--ring-rotation': `${-step * ANGLE}deg` }}>
+            {SLIDES.map((slide, i) => (
+              <button
+                key={slide.label}
+                type="button"
+                className={styles.card}
+                style={{
+                  '--card-angle': `${i * ANGLE}deg`,
+                  '--card-from': slide.gradient[0],
+                  '--card-to': slide.gradient[1],
+                }}
+                data-active={i === active}
+                aria-label={`Show ${slide.label}`}
+                aria-current={i === active ? 'true' : undefined}
+                onClick={() => goTo(i)}
+              >
+                {slide.image ? (
+                  <img src={slide.image} alt="" className={styles.cardImage} />
+                ) : (
+                  <span className={styles.cardLabel}>{slide.label}</span>
+                )}
+              </button>
+            ))}
+          </div>
         </div>
       </div>
     </section>
