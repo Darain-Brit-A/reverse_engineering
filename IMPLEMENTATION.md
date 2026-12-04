@@ -52,7 +52,8 @@ src/
 │   │   ├── SectionLabel.jsx  # Small lavender "— label" with a dash, shared by home sections
 │   │   └── SectionLabel.module.css
 │   ├── Departments/
-│   │   ├── Departments.jsx   # "— The departments" label (content for the right 3/4 comes later)
+│   │   ├── Departments.jsx   # "— The departments" label + big title (left) and paragraph (right)
+│   │   ├── departmentsData.js# Label, two-line title and intro paragraph
 │   │   └── Departments.module.css
 │   ├── WhyPoints/
 │   │   ├── WhyPoints.jsx     # Faint 3/4 line + four columns hanging from it, split by faint vertical lines
@@ -711,3 +712,19 @@ npm run build    # production build into dist/
 - **Key decisions:** reusing one `SectionLabel` component follows Rule 5 (reuse patterns) and keeps the two labels identical if the style is changed later.
 - **Files changed:** `src/components/SectionLabel/*`, `src/components/Departments/*`, `src/components/WhyNexora/WhyNexora.jsx`, `src/components/WhyNexora/WhyNexora.module.css`, `src/pages/Home/HomePage.jsx`, `IMPLEMENTATION.md`
 - **Known gaps:** the departments content is still needed (what goes in the right 3/4). Checked in a 1440px headless-Chrome screenshot only.
+
+### 37. Departments title and paragraph
+- **Date:** 2026-12-04
+- **What was built:** Under the "— The departments" label, a row with:
+  - a big **left-aligned title on two lines: "Six aisles." / "Nothing filler."**, and
+  - a short grey **paragraph pushed to the right: "Pick a department and see every device we have in stock."**
+- **How it was implemented:**
+  - **Text:** the label, the two title lines, and the paragraph live in the new `departmentsData.js`, so they can be edited without touching the layout.
+  - **Layout:** `Departments` is now a normal block (the old `1fr / 3fr` grid was dropped, because the title starts at the left edge). The label comes first, then an `.intro` flex row (`justify-content: space-between`, `align-items: flex-end`). The title is on the left and the paragraph on the right, with its bottom lined up to the bottom of the title. The paragraph is a fixed-width column (`min(100%, 360px)`) so it wraps into two lines and stays tucked against the right edge.
+  - **Title:** an `<h3>` (under the label's `<h2>`), bold 700, tight tracking, line height 1.05, sized by the new `--departments-title-size: clamp(2.5rem, 6vw, 5.5rem)` token. Each line is its own `display: block` `<span>`, so the line break is fixed.
+  - **Paragraph:** grey `--color-light-muted`, `--font-size-lg`, line height 1.5.
+  - `SectionLabel` now accepts an `id`, so the section can point `aria-labelledby` straight at its label heading, replacing a wrapper `<div>` used before.
+  - **Phones (≤768px):** the title and paragraph stack, left aligned, with a slightly smaller paragraph.
+- **Key decisions / assumptions:** "left indexed" and "right index" were read as the title hugging the left edge and the paragraph hugging the right edge of the row. The punctuation and capitalisation follow the team's text: "Six aisles. Nothing filler." and "Pick a department and see every device we have in stock."
+- **Files changed:** `src/components/Departments/*`, `src/components/SectionLabel/SectionLabel.jsx`, `src/index.css`, `IMPLEMENTATION.md`
+- **Known gaps:** the six department aisles themselves (what goes below this row) are still to come. The team should compare the title size and how far apart the title and paragraph are with the original. Checked in a 1440px headless-Chrome screenshot only, not at phone width.
