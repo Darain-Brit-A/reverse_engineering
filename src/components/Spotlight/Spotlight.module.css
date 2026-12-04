@@ -1,0 +1,26 @@
+/* Full-width black band; the content stays inside the normal page width. */
+.spotlight {
+  background: var(--color-space-bg);
+  color: var(--color-white);
+}
+
+.inner {
+  max-width: var(--content-max-width);
+  margin: 0 auto;
+  padding: calc(var(--space-10) * 2) var(--space-6);
+}
+
+.title {
+  margin: var(--space-6) 0 0;
+  color: var(--color-white);
+  font-size: var(--spotlight-title-size);
+  font-weight: 700;
+  letter-spacing: -0.045em;
+  line-height: 1;
+}
+
+@media (max-width: 768px) {
+  .inner {
+    padding: var(--space-10) var(--space-4);
+  }
+}

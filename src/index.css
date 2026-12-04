@@ -91,6 +91,7 @@
   --color-light-text: #0a0a0a;
   --color-light-muted: #6e6e73;
   --color-light-line: rgb(0 0 0 / 0.12);
+  --color-light-surface: #f4f4f6;
   --hero-wordmark-size: 22vw;
   /* Scrolling text rows under the hero */
   --marquee-font-size: clamp(3rem, 8vw, 7rem);
@@ -103,6 +104,8 @@
   --dept-row-height: 240px;
   --dept-bottom-height: 280px;
   --dept-large-name-size: clamp(1.75rem, 3.2vw, 3rem);
+  --edit-title-size: clamp(2.25rem, 4.8vw, 4.25rem);
+  --spotlight-title-size: clamp(3rem, 9vw, 8.5rem);
   /* Fainter than the carousel so it stays a background detail (was 0.6). */
   --hero-wordmark-opacity: 0.3;
   /* Stars: dim, and drifting upward (seconds for one full loop; far stars are slowest). */

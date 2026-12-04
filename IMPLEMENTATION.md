@@ -58,6 +58,14 @@ src/
 │   ├── DepartmentGrid/
 │   │   ├── DepartmentGrid.jsx # Six rounded boxes in a bento layout, one per category
 │   │   └── DepartmentGrid.module.css
+│   ├── TheEdit/
+│   │   ├── TheEdit.jsx       # Title, pill of 3 tabs, four products that change per tab
+│   │   ├── editData.js       # Label, title, tabs and sample products
+│   │   └── TheEdit.module.css
+│   ├── Spotlight/
+│   │   ├── Spotlight.jsx     # Black band: "- Spotlight" label + big headline
+│   │   ├── spotlightData.js
+│   │   └── Spotlight.module.css
 │   ├── WhyPoints/
 │   │   ├── WhyPoints.jsx     # Faint 3/4 line + four columns hanging from it, split by faint vertical lines
 │   │   ├── whyPointsData.js  # Title and paragraph of each column (first one given, rest are samples)
@@ -751,3 +759,37 @@ npm run build    # production build into dist/
   - Reading order for "followed by": large left box, top right, middle right, then the bottom row left to right.
 - **Files changed:** `src/components/DepartmentGrid/*`, `src/components/Departments/Departments.jsx`, `src/index.css`, `IMPLEMENTATION.md`
 - **Known gaps:** real images, and whether the boxes need more content (a count, an arrow, a short text). The team should compare the box sizes and gaps with the original. Checked in a 1440px headless-Chrome screenshot only, not at phone width.
+
+### 39. "The edit": title, tab pill, and four switching products
+- **Date:** 2026-12-04
+- **What was built:** Below the department boxes, a new section:
+  - a small lavender **"— The edit"** label, in the same style as the other section labels,
+  - a big left-aligned title, **"What people are actually buying"**,
+  - on the right, a **rounded pill container** (from the team's sketch) holding three tabs: **Editor's picks**, **Trending**, and **Just landed**,
+  - below, **four shopping items** that **change when a tab is clicked**.
+- **How it was implemented:**
+  - **Component:** new `TheEdit`, added to the white part of `HomePage` after `Departments`. Its text and sample products live in `editData.js`.
+  - **Tabs:** `activeTab` state, starting on Editor's picks. The pill is a flex container with a light grey fill, a faint border, and fully rounded ends (`--radius-pill`). The chosen tab is a solid dark pill inside it. They're built as a real ARIA tab list: `role="tablist"`, `role="tab"`, `aria-selected`, `aria-controls`, and a roving `tabIndex`, so only the chosen tab is in the Tab order. **Left and Right arrow keys** move between tabs and wrap around, like a native tab list. The product list is a `role="tabpanel"` labelled by the chosen tab.
+  - **Switching:** the product list has `key={activeTab}`, so React replaces it on every change, which replays a short CSS fade-and-rise animation (`--transition-fade`). With "reduce motion" on, the swap is instant.
+  - **Products:** four per tab in a 4-column grid (2 columns at ≤1000px). Each card is a link with a rounded picture box, the brand in lavender, the name in bold, and the price in grey. Prices use the existing `formatRupees` from the PC Builder data (e.g. ₹54,999). The picture box is the matching category's placeholder gradient from the home carousel's `SLIDES`, so real images added later show here too. Cards lift slightly on hover and use `data-cursor="view"`, so the cursor turns into the lavender "View" bubble.
+  - **Phones (≤768px):** the title sits above the pill, and the pill can scroll sideways inside itself if it doesn't fit.
+  - New tokens: `--edit-title-size` and `--color-light-surface`.
+- **Key decisions / assumptions:**
+  - **All product names, brands, and prices are samples** (invented brand names, such as Vertex, Aero, Nova, Horizon). The real products are needed from the team.
+  - "Right index a container like this" was read as the sketched pill, placed on the right of the title row, lined up with the title's bottom, like the departments row.
+  - The "4 shopping things" were read as simple product cards (picture, brand, name, price), since no design was given.
+  - Which products belong to which tab is up to the team.
+- **Files changed:** `src/components/TheEdit/*`, `src/pages/Home/HomePage.jsx`, `src/index.css`, `IMPLEMENTATION.md`
+- **Known gaps:** real products and images. The team should compare the pill, card sizes, and spacing with the original.
+- **Checked:** by driving a real headless Chrome: clicking Trending and Just landed each swapped in the right four products, ArrowRight from the last tab wrapped to the first, and the page had no sideways overflow at 1440px. A screenshot shows the layout. Phone width was not checked.
+
+### 40. Black "Spotlight" section: "Built to be held"
+- **Date:** 2026-12-04
+- **What was built:** Below "The edit", the **background becomes full black** again, with a lavender **"— Spotlight"** label (same style as the others) and the big white headline **"Built to be held"** below it. The black runs into the black footer.
+- **How it was implemented:**
+  - New `Spotlight` component with its text in `spotlightData.js`. It's rendered by `HomePage` after the white `.light` wrapper, as a full-width black band (`--color-space-bg`), with its content kept inside the normal page width.
+  - The headline is white, bold, tightly spaced, and one line at desktop width, with a fluid size of `clamp(3rem, 9vw, 8.5rem)` in the new `--spotlight-title-size` token. Generous padding (128px) above and below.
+  - The label reuses `SectionLabel` (an `<h2>` here), and its lavender shows well on black.
+- **Key decisions / assumptions:** the team wrote **"build to be held"**. This was read as a typo for **"Built to be held"**. If the original really says "Build to be held", change the one line in `spotlightData.js`. The section has only a label and a headline for now, because nothing else was described.
+- **Files changed:** `src/components/Spotlight/*`, `src/pages/Home/HomePage.jsx`, `src/index.css`, `IMPLEMENTATION.md`
+- **Known gaps:** the rest of the Spotlight content, if any. The team should compare the headline size and the spacing with the original. Checked in a 1440px headless-Chrome screenshot only.

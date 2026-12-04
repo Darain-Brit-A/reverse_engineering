@@ -1,0 +1,181 @@
+.edit {
+  max-width: var(--content-max-width);
+  margin: 0 auto;
+  padding: 0 var(--space-6) calc(var(--space-10) * 2);
+}
+
+/* Title on the left, tab pill pushed to the right and lined up with the title's bottom. */
+.intro {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-8);
+  margin-top: var(--space-6);
+}
+
+.title {
+  max-width: 14ch;
+  margin: 0;
+  color: var(--color-light-text);
+  font-size: var(--edit-title-size);
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  line-height: 1.05;
+}
+
+/* Rounded pill holding the three tabs. */
+.tabs {
+  display: flex;
+  flex-shrink: 0;
+  gap: var(--space-1);
+  padding: var(--space-1);
+  background: var(--color-light-surface);
+  border: 1px solid var(--color-light-line);
+  border-radius: var(--radius-pill);
+}
+
+.tab {
+  padding: var(--space-3) var(--space-5);
+  background: transparent;
+  border: 0;
+  border-radius: var(--radius-pill);
+  color: var(--color-light-muted);
+  font-size: var(--font-size-md);
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background var(--transition-fast),
+    color var(--transition-fast);
+}
+
+.tab:hover {
+  color: var(--color-light-text);
+}
+
+/* The chosen tab is a solid dark pill inside the container. */
+.tab[aria-selected='true'] {
+  background: var(--color-light-text);
+  color: var(--color-white);
+}
+
+/* ---------- Four products ---------- */
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-5);
+  margin: var(--space-8) 0 0;
+  padding: 0;
+  list-style: none;
+  /* Fades in each time a different tab is chosen. */
+  animation: edit-fade var(--transition-fade) both;
+}
+
+@keyframes edit-fade {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  color: var(--color-light-text);
+}
+
+/* Placeholder picture: the category's gradient in a rounded box. */
+.image {
+  display: block;
+  aspect-ratio: 4 / 5;
+  margin-bottom: var(--space-3);
+  background: linear-gradient(150deg, var(--card-from), var(--card-to));
+  border-radius: var(--radius-lg);
+  transition: transform var(--transition-slide);
+}
+
+.card:hover .image,
+.card:focus-visible .image {
+  transform: translateY(-4px);
+}
+
+.brand {
+  color: var(--color-lavender);
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+}
+
+.name {
+  font-size: var(--font-size-lg);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+.price {
+  color: var(--color-light-muted);
+  font-size: var(--font-size-md);
+}
+
+@media (max-width: 1000px) {
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 768px) {
+  .edit {
+    padding: 0 var(--space-4) var(--space-10);
+  }
+
+  .intro {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-5);
+  }
+
+  .title {
+    max-width: none;
+  }
+
+  /* Tabs can scroll sideways inside the pill on very narrow screens. */
+  .tabs {
+    max-width: 100%;
+    overflow-x: auto;
+  }
+
+  .tab {
+    padding: var(--space-3) var(--space-4);
+  }
+}
+
+@media (max-width: 480px) {
+  .grid {
+    gap: var(--space-4);
+  }
+
+  .name {
+    font-size: var(--font-size-md);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .grid {
+    animation: none;
+  }
+
+  .image {
+    transition: none;
+  }
+
+  .card:hover .image,
+  .card:focus-visible .image {
+    transform: none;
+  }
+}
