@@ -10,7 +10,7 @@ How the Nexora website was built and why. Every change is documented here (see R
 - **Styling:** CSS Modules (one `.module.css` per component) plus global design tokens in `src/index.css`
 - **Icons:** hand-written inline SVGs in `src/components/Icons/Icons.jsx` (no icon library)
 - **Routing:** `react-router-dom` 7 (`BrowserRouter` in `main.jsx`, routes in `App.jsx`)
-- **3D:** `three` 0.170, `@react-three/fiber` 8 and `@react-three/drei` 9 (the React 18 line), used only on the PC Builder page, which is lazy-loaded
+- **3D:** `three` 0.170, `@react-three/fiber` 8 and `@react-three/drei` 9 (the React 18 line), used on the PC Builder page (lazy-loaded) and in the product page's 3D view (loaded on first use)
 - **Extra libraries:** `react-router-dom`, `three`, `@react-three/fiber`, `@react-three/drei`
 
 ### Folder structure
@@ -1689,3 +1689,26 @@ npm run build    # production build into dist/
     - Add to cart storing the colour and quantity, and Buy now going to `/checkout`
     - an unknown product, no sideways scroll at 375px, and no console errors
   - Not compared with the original yet.
+### 75. Project report (Word) with screenshot placeholders
+- **Date:** 2026-12-04
+- **What was built:** A 23-page project report for the hackathon, `docs/Nexora_Project_Report.docx`. Wherever a picture belongs, it has a `<screenshot>` placeholder box saying exactly what to capture, so the team can drop in the pictures.
+- **How it was implemented:**
+  - **Contents:**
+    - Title page and contents list, then "How to finish this report" (how to run the site, set the width, take and insert screenshots, and update the contents).
+    - Introduction with key figures, how we worked (the AGENTS.md rules and the build loop), and the tech stack.
+    - Design system (colour tokens, spacing and shape).
+    - Site-wide elements, the home page section by section, the catalogue, the product page and its 3D view, the PC Builder, offers / cart / checkout / wishlist / sign-in, and responsive design.
+    - Challenges and solutions, known gaps, credits.
+    - Appendix A: a checklist table of all screenshots.
+  - **Placeholders:** 38 dashed lavender boxes. Each says `<screenshot>`, the figure number and screen width (1440 / 768 / 375 px), what to capture, and the URL or steps to reach it, with the figure caption underneath.
+  - **Generation:** written with the `docx` npm library from a script kept outside the repository, so no dependency was added to the project. The file was then opened and saved once in Word so the contents list is filled in. A4, Arial, lavender `#5a70f0` headings and table headers.
+  - **Facts:** all taken from this file, `AGENTS.md`, and the repository (88 commits, 77 `.jsx` files, 33 CSS Modules, 24 products, 10 routes).
+- **Key decisions:**
+  - The report covers the whole project, not only the latest change.
+  - Team name, member names and roles are left as `<team name>` / `<member names and roles>` placeholders.
+  - Screenshots of the original site are marked as to be taken by a team member, because the AI may not open the original (rule 4).
+  - Also fixed the Overview's 3D line, which still said 3D was used only on the PC Builder.
+- **Files changed:** `docs/Nexora_Project_Report.docx`, `IMPLEMENTATION.md`
+- **Known gaps:**
+  - The screenshots themselves still need to be taken and inserted.
+  - Page numbers in the contents list must be updated in Word after the pictures are added.
