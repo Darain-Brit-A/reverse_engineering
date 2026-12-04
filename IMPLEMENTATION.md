@@ -65,6 +65,10 @@ src/
 │   ├── LaunchBanner/
 │   │   ├── LaunchBanner.jsx  # Full-width lavender "Nexora launch special" box (reads the launch offer)
 │   │   └── LaunchBanner.module.css
+│   ├── ServiceColumns/
+│   │   ├── ServiceColumns.jsx # Four columns closed in by top/bottom lines and vertical dividers
+│   │   ├── serviceColumnsData.js # Column titles and text (placeholders for now)
+│   │   └── ServiceColumns.module.css
 │   ├── Spotlight/
 │   │   ├── Spotlight.jsx     # Black band: "- Spotlight" label + big headline + scroll showcase
 │   │   ├── SpotlightShowcase.jsx # Pinned rounded panel; product cards roll right to left on scroll
@@ -842,3 +846,18 @@ npm run build    # production build into dist/
   - Small white text on lavender has modest contrast (the same trade-off as entry 8).
 - **Files changed:** `src/components/LaunchBanner/*`, `src/pages/Home/HomePage.jsx`, `src/index.css`, `IMPLEMENTATION.md`
 - **Known gaps:** the team should compare the colour, height, and wording with the original. Checked at 1440px in a headless-Chrome screenshot only, not at phone width.
+
+### 43. Four columns closed in by lines
+- **Date:** 2026-12-04
+- **What was built:** Below the launch special box, a white band with **four columns** laid out like the team's sketch: a faint line along the **top**, a faint line along the **bottom**, and **three faint vertical lines** between them, so the columns are closed in on top and bottom.
+- **How it was implemented:**
+  - **Component:** new `ServiceColumns`, added to `HomePage` after `LaunchBanner`, so it sits between the lavender box and the black footer.
+  - **Layout:** a `<ul>` that is a 4-column CSS grid (`repeat(4, 1fr)`) inside the normal page width. The `<ul>` itself has a faint `border-top` and `border-bottom` (`--color-light-line`), which gives the closing lines across the full width. Each column after the first has a faint `border-left`, which gives the vertical lines. They run the full height of the columns, from the top line to the bottom line, as in the sketch. Columns are at least 280px tall. The first column has no left padding and the last has no right padding, so their text lines up with the ends of the lines.
+  - **Content:** each column has a bold title and a short grey paragraph. The text lives in `serviceColumnsData.js`.
+  - **Tablets (≤1000px):** two columns, with a faint vertical line between them and a faint horizontal line between the two rows. **Phones (≤768px):** one column, split by faint horizontal lines instead.
+- **Key decisions / assumptions:**
+  - **The text is placeholder.** The team gave only the shape. The four sample columns are service highlights: Free delivery, Genuine products, Secure payments, Real support, each with one line of text. Real content is needed.
+  - The columns are **equal width**. The sketch's columns are slightly uneven, which looks like hand-drawing.
+  - The band is white, so the faint lines show, and it separates the lavender box from the black footer.
+- **Files changed:** `src/components/ServiceColumns/*`, `src/pages/Home/HomePage.jsx`, `IMPLEMENTATION.md`
+- **Known gaps:** real content for the columns, and what the section is for in the original. The team should compare the heights and spacing. Checked at 1440px in a headless-Chrome screenshot only, not at tablet or phone width.

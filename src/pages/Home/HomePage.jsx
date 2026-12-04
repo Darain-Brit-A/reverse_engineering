@@ -2,6 +2,7 @@ import Departments from '../../components/Departments/Departments';
 import HeroCarousel from '../../components/HeroCarousel/HeroCarousel';
 import LaunchBanner from '../../components/LaunchBanner/LaunchBanner';
 import Starfield from '../../components/Starfield/Starfield';
+import ServiceColumns from '../../components/ServiceColumns/ServiceColumns';
 import Spotlight from '../../components/Spotlight/Spotlight';
 import TextMarquee from '../../components/TextMarquee/TextMarquee';
 import TheEdit from '../../components/TheEdit/TheEdit';
@@ -32,6 +33,9 @@ export default function HomePage() {
 
       {/* Full-width launch offer box under the Spotlight section. */}
       <LaunchBanner />
+
+      {/* Four columns closed in by lines, between the launch box and the footer. */}
+      <ServiceColumns />
     </div>
   );
 }

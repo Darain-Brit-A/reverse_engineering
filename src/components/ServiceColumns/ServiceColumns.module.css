@@ -1,0 +1,104 @@
+/* White band; the columns sit inside the normal page width. */
+.section {
+  padding: var(--space-10) var(--space-6);
+  background: var(--color-light-bg);
+  color: var(--color-light-text);
+}
+
+/* The faint lines along the top and bottom close the columns in. */
+.columns {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  max-width: var(--content-max-width);
+  margin: 0 auto;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--color-light-line);
+  border-bottom: 1px solid var(--color-light-line);
+}
+
+.column {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  min-height: 280px;
+  padding: var(--space-8) var(--space-5);
+}
+
+/* Faint vertical lines between the columns, running from the top line to the bottom line. */
+.column + .column {
+  border-left: 1px solid var(--color-light-line);
+}
+
+.column:first-child {
+  padding-left: 0;
+}
+
+.column:last-child {
+  padding-right: 0;
+}
+
+.title {
+  margin: 0;
+  font-size: var(--font-size-lg);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+.text {
+  margin: 0;
+  color: var(--color-light-muted);
+  font-size: var(--font-size-md);
+  line-height: 1.6;
+}
+
+/* Tablets: two columns, with a faint line between the two rows too. */
+@media (max-width: 1000px) {
+  .columns {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .column {
+    min-height: 0;
+  }
+
+  .column + .column {
+    border-left: 0;
+  }
+
+  .column:nth-child(even) {
+    border-left: 1px solid var(--color-light-line);
+    padding-right: 0;
+  }
+
+  .column:nth-child(odd) {
+    padding-left: 0;
+  }
+
+  .column:nth-child(n + 3) {
+    border-top: 1px solid var(--color-light-line);
+  }
+}
+
+/* Phones: one column, split by faint horizontal lines instead. */
+@media (max-width: 768px) {
+  .section {
+    padding: var(--space-8) var(--space-4);
+  }
+
+  .columns {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .column,
+  .column:nth-child(even),
+  .column:nth-child(odd) {
+    padding: var(--space-6) 0;
+    border-left: 0;
+  }
+
+  .column + .column {
+    border-top: 1px solid var(--color-light-line);
+  }
+}
