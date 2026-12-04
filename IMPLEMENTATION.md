@@ -1013,3 +1013,17 @@ npm run build    # production build into dist/
 - **Key decisions:** merged instead of rebasing, so shared history isn't rewritten (Rule 2).
 - **Files changed:** `IMPLEMENTATION.md`
 - **Known gaps:** None.
+
+### 49. Product pictures added to the repo
+- **Date:** 2026-12-04
+- **What was built:** The team added the pictures for the site in a new **`pics/`** folder at the root of the repository. This only stores the files. They are **not used by any page yet**, so the site still shows the coloured placeholder cards.
+- **What is in the folder (11 files, about 0.3 MB in total):**
+  - **Category pictures:** `smartphone front pic.jpg`, `Laptops_front pic.webp`, `headphones front pic.jpg`, `smartwatch front pic.jpg`, `tablets front pic.jpg`, `accessories front pic.jpg`
+  - **Product pictures:** `apple iphone 16.avif`, `iphone 16 pro max pic.jpg`, `samsung galaxy S25+.jpg`, `1 plus 13 pic.jpg`, `1 plus buds pro 2.jpeg`
+- **How it was implemented:** the files were committed as they are, with their original names, so that nothing the team may refer to by name is broken.
+- **Key decisions / notes for using them:**
+  - The `pics/` folder is outside `public/` and `src/`, so Vite does **not** serve these files yet. To show a picture on the site, it has to be moved (or copied) into `public/` (and used as `/name.jpg`) or into `src/` and imported.
+  - The names have **spaces and capital letters** and mixed formats (`.jpg`, `.jpeg`, `.webp`, `.avif`). Spaces work in a URL when written as `%20`, but simple names like `smartphone.jpg` would be safer when they are copied into `public/`.
+  - The six category pictures match the six categories used by the home carousel, the Shop dropdown, the department boxes, and the Spotlight cards, which all read the images from the carousel's `SLIDES` data (`image` field). Setting `image` there would update all of them together.
+- **Files changed:** `pics/*`, `IMPLEMENTATION.md`
+- **Known gaps:** the pictures are not wired into any page yet. They also need a check that they are free to use, and the product pictures show real phone models, so the team should make sure the site's sample product names match them.
