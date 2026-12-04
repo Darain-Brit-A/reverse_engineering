@@ -1,4 +1,5 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import FilterSidebar from '../../components/NewIn/FilterSidebar';
 import ProductTile from '../../components/NewIn/ProductTile';
 import SortMenu from '../../components/NewIn/SortMenu';
@@ -14,10 +15,24 @@ import {
 } from './newInData';
 import styles from './NewInPage.module.css';
 
+// Filters to start from: the defaults, plus the category from `?category=` when it's a real one.
+function filtersFor(category) {
+  return CATEGORIES.includes(category) ? { ...DEFAULT_FILTERS, category } : DEFAULT_FILTERS;
+}
+
 export default function NewInPage() {
+  // e.g. /new-in?category=Laptops from a home carousel slide opens with Laptops filtered.
+  const [searchParams] = useSearchParams();
+  const urlCategory = searchParams.get('category');
   // `draft` is what's ticked in the sidebar; `applied` is what the grid uses after "Apply Filters".
-  const [draft, setDraft] = useState(DEFAULT_FILTERS);
-  const [applied, setApplied] = useState(DEFAULT_FILTERS);
+  const [draft, setDraft] = useState(() => filtersFor(urlCategory));
+  const [applied, setApplied] = useState(() => filtersFor(urlCategory));
+
+  // Following another category link while already on this page switches the filter too.
+  useEffect(() => {
+    setDraft(filtersFor(urlCategory));
+    setApplied(filtersFor(urlCategory));
+  }, [urlCategory]);
   const [search, setSearch] = useState('');
   const [sortId, setSortId] = useState(SORT_OPTIONS[0].id);
 

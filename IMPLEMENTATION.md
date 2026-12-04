@@ -20,7 +20,7 @@ src/
 ├── main.jsx                  # React entry point (wraps App in BrowserRouter)
 ├── App.jsx                   # Page layout: navbar + routed <main>
 ├── assets/
-│   └── categories/           # The 6 category photos (copied from pics/ with simple names)
+│   └── categories/           # The 6 category photos (free Unsplash photos, credits in entry 59)
 ├── index.css                 # Design tokens (colours, spacing, fonts) and base styles
 ├── components/
 │   ├── BubbleCursor/
@@ -30,6 +30,8 @@ src/
 │   │   ├── HeroCarousel.jsx  # Home hero: rotation, 12s auto-switch, cursor tilt, scroll-out
 │   │   ├── CarouselWheel.jsx # Big 3D wheel of slides + draggable floor ring + light
 │   │   ├── HeroPanel.jsx     # Left info panel (index, label, title, text, Shop button)
+│   │   ├── HeroCategoryNav.jsx # Bottom bar: 01 Smartphones ... 06 Accessories, active one lit
+│   │   ├── ScrollCue.jsx     # "SCROLL" with a thin track and a sliding white thumb
 │   │   ├── carouselData.js   # The 6 slides (colour, texts, photo, gradient)
 │   │   └── HeroCarousel.module.css
 │   ├── Icons/Icons.jsx       # Inline SVG icons
@@ -1352,3 +1354,68 @@ npm run build    # production build into dist/
 - **Files changed:** `src/components/DepartmentGrid/DepartmentGrid.jsx`, `src/components/DepartmentGrid/DepartmentGrid.module.css`, `src/index.css`, `IMPLEMENTATION.md`
 - **Known gaps:** the team should compare the new title size and the number style with the original.
 - **Checked in a real headless Chrome at 1440px:** the title measures 51.84px; the six boxes show 1 to 6 with the right names, and each number sits above its name; and there is no sideways overflow. A screenshot looks as intended. Phone width was not checked.
+
+### 65. Home hero: category bar, scroll cue, bigger upright slides, sharper photos, white navbar on hover
+- **Date:** 2026-12-04
+- **What was built:**
+  - **Category bar** along the bottom of the hero: "01 Smartphones" to "06 Accessories". Each item has a thin line on top. Items are grey by default; the slide the wheel is showing gets a line in its category colour and a bold white number and name. Clicking an item turns the wheel to that slide.
+  - **"SCROLL" cue** at the right end of the bar: a thin line track with a white thumb that slides down it every few seconds.
+  - **Clicking a wheel slide opens the shop with that category filtered**, e.g. the Laptops slide opens `/new-in?category=Laptops` with Laptops already selected and applied. The panel's "Shop …" button goes to the same place.
+  - **Bigger slides that stand upright** instead of leaning back with the tilted ring.
+  - **Sharper photos:** six free Unsplash photos at 1200px wide replace the small category photos (the old ones were as small as 219px). They show on the wheel, in the Shop dropdown, and in the department boxes.
+  - **Home navbar turns white on hover:** it goes from black to the white navbar used on the other pages while the mouse is over it, and back to black when the mouse leaves.
+- **How it was implemented:**
+  - **Category bar:** new `HeroCategoryNav` component: a `<nav>` with an ordered list of buttons. The active one has `aria-current="true"`. Its colour comes from the slide's `--slide-color`, and the line is a 2px `border-top` in a six-column grid. It sits in a new `.bottomBar` at the bottom of the hero and fades out on scroll with the panel. On phones the row scrolls sideways inside itself, so the page never does.
+  - **Scroll cue:** new `ScrollCue` component: a 2px × 40px track holding a white thumb. A CSS keyframe slides the thumb down in the first 45% of a 3.2s loop, and it waits for the rest. Turned off for reduced-motion users.
+  - **Slide links:** slides are now router `<Link>`s to `shopHref(slide)`, a new helper in `carouselData.js`. They're kept out of the tab order, because the panel's "Shop …" link reaches the same page by keyboard. `NewInPage` reads `?category=` with `useSearchParams`; if it's a real category, both the ticked and the applied filters start with it. An effect re-applies it if the link changes while you're already on the page.
+  - **Upright slides:** each slide's transform ends with `rotateX(var(--ring-tilt))`, which cancels the wheel's 11° tip on the slide only, so the ring still looks like a tilted ellipse.
+  - **Sizes and layout:**
+    - Slides went from 260×370 to 320×450 px and the circle from 380 to 440 px.
+    - The ring is wider (2.64 × the circle radius), so its front edge sits in front of the big front slide and stays easy to grab. In testing, the bigger slide had covered the front of the ring.
+    - The wheel moved up and slightly left (centre at 57% / 31%) to make room for the bar.
+    - The two back slides are dimmer (22%), so they read as behind the side slides.
+  - **Photos:** the files in `src/assets/categories/` were replaced with the downloaded photos (all `.jpg`; `laptops.webp` became `laptops.jpg`). `pics/` is untouched. All are free under the Unsplash License, and no attribution is required. Credits:
+    - Smartphones: hand holding a black iPhone, by Thai Nguyen (unsplash.com/photos/nIcfX8g7VGA)
+    - Laptops: MacBook Pro on black, by AltumCode (fLEwqKoIQDo)
+    - Headphones: red Sony headphones on dark, by Mustafi Numann (KeI2g1r_R3s)
+    - Smartwatches: smartwatch with app display, by Simon Daoudi (2wFoa040m8g)
+    - Tablets: black iPad, by Roberto Nickson (hLgYtX0rPgw)
+    - Accessories: wireless earbuds and case on dark, by atelierbyvineeth (rN1hLIGV4gE)
+  - **Navbar hover:** the light navbar colours now have their own tokens (`--color-nav-light-*` in `index.css`); the default `--color-nav-*` values point to them. On the home page, `.headerDark:hover` switches the bar's variables back to the light set, so the bar, links, search, dropdown, and logo all flip together. The Sign in button's white-on-black override now only applies while the bar isn't hovered. Background, text, and border colours fade over 300ms.
+- **Key decisions:**
+  - Team answers (Rule 3):
+    - **Photos:** I found free-licence photos, showed the team each file and its source, and downloaded them only after approval.
+    - **Shop page:** the slides go to the New in catalogue with the category filter applied, since there's no separate Shop page yet.
+  - Assumptions:
+    - "More slight rather than at an incline" was read as "straight": the slides stand upright facing you while the ring stays tilted.
+    - Clicking an item in the category bar turns the wheel; it doesn't leave the page.
+    - The scroll cue sits at the right end of the bottom bar, with a vertical track.
+    - The navbar turns white on hover only, not when it gets keyboard focus.
+- **Files changed:**
+  - `src/components/HeroCarousel/HeroCategoryNav.jsx` (new) and `ScrollCue.jsx` (new)
+  - `CarouselWheel.jsx`, `HeroCarousel.jsx`, `HeroPanel.jsx`, `carouselData.js` and `HeroCarousel.module.css`, all in `src/components/HeroCarousel/`
+  - `src/assets/categories/*`
+  - `src/pages/NewIn/NewInPage.jsx`
+  - `src/components/Navbar/Navbar.module.css`
+  - `src/index.css`
+  - `IMPLEMENTATION.md`
+- **Known gaps:**
+  - The New in catalogue only has smartphone products so far, so filtered links for some categories show only one item or "No products match your filters".
+  - The two back slides still partly overlap each other, though they're dimmed.
+  - Checked in headless Chrome at 1440×900:
+    - the bar highlight and clicking "03" turning the wheel
+    - the scroll-thumb animation
+    - the white navbar and black Sign in button on hover
+    - a slide click opening `/new-in?category=Headphones` with Headphones applied
+    - dragging the ring 300px switching to the next slide
+    - the 12s auto-switch and scroll-out
+    - no console errors and no sideways scrolling
+  - Not compared with the original yet.
+
+### 66. Merge: home hero bar branch with the cart, login, and brand work
+- **Date:** 2026-12-04
+- **What was built:** Merged the teammate's `feat/home-hero-bar` branch (entry 65: the hero's category bar, scroll cue, upright slides, sharper photos, and white navbar on hover) into `main`, together with the work from entries 59–64 (sign in and the signed-in menu, the forgot password popup, the cart and checkout, the lavender letter circle, the brand links, and the numbered department boxes). It was the only remote branch not yet in `main`.
+- **How it was implemented:** only `IMPLEMENTATION.md` conflicted, because both sides numbered new entries 59 onward. The entries made here keep 59–64, and the teammate's entry was renumbered to **65**, with its text unchanged. `src/index.css` and `Navbar.module.css` merged automatically (the teammate's navbar change sits next to the cart badge and signed-in menu styles). No new packages. The production build passes.
+- **Key decisions:** merged instead of rebasing, so shared history isn't rewritten (Rule 2).
+- **Files changed:** `IMPLEMENTATION.md`
+- **Known gaps:** none known. The "white navbar on hover" from the teammate and the signed-in pill (a black pill on the white navbar) should be looked at together.

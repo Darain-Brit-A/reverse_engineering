@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import { ArrowRightIcon } from '../Icons/Icons';
+import { shopHref } from './carouselData';
 import styles from './HeroCarousel.module.css';
 
 // Renders title parts: plain strings, and `{ italic }` parts in italics.
@@ -42,7 +43,7 @@ export default function HeroPanel({ slides, active }) {
             </h2>
             <p className={styles.panelText}>{slide.description}</p>
             <div className={styles.panelActions}>
-              <Link to="/new-in" className={styles.panelCta}>
+              <Link to={shopHref(slide)} className={styles.panelCta}>
                 {slide.cta}
                 <ArrowRightIcon size={16} className={styles.panelCtaArrow} />
               </Link>

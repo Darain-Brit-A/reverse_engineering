@@ -1,9 +1,12 @@
 import accessoriesImage from '../../assets/categories/accessories.jpg';
 import headphonesImage from '../../assets/categories/headphones.jpg';
-import laptopsImage from '../../assets/categories/laptops.webp';
+import laptopsImage from '../../assets/categories/laptops.jpg';
 import smartphonesImage from '../../assets/categories/smartphones.jpg';
 import smartwatchesImage from '../../assets/categories/smartwatches.jpg';
 import tabletsImage from '../../assets/categories/tablets.jpg';
+
+// The shop catalogue with this slide's category filter already applied.
+export const shopHref = (slide) => `/new-in?category=${encodeURIComponent(slide.label)}`;
 
 /*
  * The six home-carousel slides, in order. Also read by the Shop dropdown, the department
