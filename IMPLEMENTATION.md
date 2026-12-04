@@ -90,3 +90,18 @@ npm run build    # production build into dist/
 - **Key decisions:** team feedback: the whole logo (box and text) goes lavender on hover.
 - **Files changed:** `src/components/Navbar/Navbar.module.css`, `IMPLEMENTATION.md`
 - **Known gaps:** None.
+
+### 5. Logo: bottom-to-top lavender fill, lowercase "nexora"
+- **Date:** 2026-12-04
+- **What was built:** Corrections from the team:
+  - The "nexora" text does **not** turn lavender on hover. This reverts entry 4.
+  - On hover, the lavender **fills the box slowly from bottom to top**, instead of an instant colour change.
+  - The brand name is lowercase: **"nexora"**. The box still shows a capital **N**.
+- **How it was implemented:**
+  - Removed the `.logo:hover { color }` rule, so the text stays white.
+  - The box now has a lavender `linear-gradient` background layer anchored to the bottom (`background-position: bottom`) at `background-size: 100% 0%`. On hover it animates to `100% 100%`, so the colour rises from the bottom edge to the top. The base white/black colour sits underneath as `background-color`. The N changes to white and the border to lavender at the same speed.
+  - Added a `--transition-fill: 400ms ease` token for this slower animation, separate from `--transition-fast`.
+  - Changed the link text in `Navbar.jsx` from "Nexora" to "nexora".
+- **Key decisions:** the fill uses an animated background layer instead of an extra element, so the markup stays the same and the rounded corners clip it automatically. 400ms was chosen for "slowly". The exact speed can be tuned in the token.
+- **Files changed:** `src/index.css`, `src/components/Navbar/Navbar.module.css`, `src/components/Navbar/Navbar.jsx`, `IMPLEMENTATION.md`
+- **Known gaps:** the team should compare the fill speed with the original.

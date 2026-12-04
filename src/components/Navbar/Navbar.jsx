@@ -42,7 +42,7 @@ export default function Navbar({ isHome = true }) {
           <span className={`${styles.logoMark} ${isHome ? styles.logoMarkLight : styles.logoMarkDark}`} aria-hidden="true">
             N
           </span>
-          Nexora
+          nexora
         </a>
 
         <ul className={styles.links}>

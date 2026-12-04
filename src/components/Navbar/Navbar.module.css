@@ -25,13 +25,6 @@
   font-weight: 700;
   letter-spacing: -0.02em;
   white-space: nowrap;
-  transition: color var(--transition-fast);
-}
-
-/* Hovering the logo turns the "Nexora" text lavender too. */
-.logo:hover,
-.logo:focus-visible {
-  color: var(--color-lavender);
 }
 
 /* Rounded box with a capital N, the opposite colour of the box. */
@@ -46,28 +39,33 @@
   font-weight: 800;
   letter-spacing: 0;
   line-height: 1;
+  /* Lavender layer that starts at 0% height, anchored to the bottom of the box. */
+  background-image: linear-gradient(var(--color-lavender), var(--color-lavender));
+  background-repeat: no-repeat;
+  background-position: bottom;
+  background-size: 100% 0%;
   transition:
-    background var(--transition-fast),
-    color var(--transition-fast),
-    border-color var(--transition-fast);
+    background-size var(--transition-fill),
+    color var(--transition-fill),
+    border-color var(--transition-fill);
 }
 
 .logoMarkLight {
-  background: var(--color-nav-text);
+  background-color: var(--color-nav-text);
   color: var(--color-nav-bg);
 }
 
 /* Black box: a thin border keeps it visible on the black navbar. */
 .logoMarkDark {
-  background: var(--color-nav-bg);
+  background-color: var(--color-nav-bg);
   color: var(--color-nav-text);
   border: 1px solid var(--color-nav-border);
 }
 
-/* ...and the box turns lavender with a white N (both home and other pages). */
+/* On hover the lavender fills the box slowly from bottom to top, and the N turns white. */
 .logo:hover .logoMark,
 .logo:focus-visible .logoMark {
-  background: var(--color-lavender);
+  background-size: 100% 100%;
   border-color: var(--color-lavender);
   color: #ffffff;
 }

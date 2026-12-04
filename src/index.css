@@ -28,6 +28,7 @@
   --nav-height: 64px;
   --content-max-width: 1440px;
   --transition-fast: 150ms ease;
+  --transition-fill: 400ms ease;
 }
 
 *,
