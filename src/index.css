@@ -10,6 +10,8 @@
   --color-page-text: #1d1d1f;
   --color-page-muted: #6e6e73;
   --color-accent: #0a84ff;
+  --color-black: #000000;
+  --color-white: #ffffff;
   /* Default lavender for the whole site (see AGENTS.md). */
   --color-lavender: #5a70f0;
   --color-lavender-light: #eef1fe;
@@ -63,6 +65,7 @@
   --content-max-width: 1440px;
   --transition-fast: 150ms ease;
   --transition-fill: 400ms ease;
+  --transition-slide: 300ms ease;
 }
 
 *,

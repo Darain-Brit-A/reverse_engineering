@@ -39,6 +39,8 @@ src/
 │       ├── OfferCard.jsx     # One promo-code card
 │       ├── CopyCodeButton.jsx# "Copy Code" button with "Copied!" feedback
 │       └── OfferCard.module.css
+├── hooks/
+│   └── useInView.js          # True while an element (by id) is visible on screen
 └── pages/
     └── Offers/
         ├── OffersPage.jsx    # /offers page
@@ -235,3 +237,20 @@ npm run build    # production build into dist/
   - Not checked visually. Verified with a clean production build only. The team needs to compare it with the original at 1440px, 768px, and 375px.
   - The wordmark width depends on the system font, so `25vw` is an estimate of "3/4 of the page". Adjust the token if it's too wide or narrow.
   - The social links point to `#` placeholders.
+
+### 11. Navbar slides away at the footer, black bold Sign in
+- **Date:** 2026-12-04
+- **What was built:** Two navbar changes from the team:
+  - When the footer scrolls into view, the navbar **slides up** out of the screen. It slides back down when you scroll up and the footer leaves the screen.
+  - The **Sign in** button is now **black with white, bold text**, replacing the outlined pill from entry 1.
+- **How it was implemented:**
+  - **New hook `useInView(id)`** in `src/hooks/useInView.js`. It finds the element by id and watches it with an `IntersectionObserver`, returning `true` while any part of it is on screen. It doesn't need scroll listeners, so it costs nothing while scrolling. A `-1px` bottom `rootMargin` stops a footer that only *touches* the bottom edge (as on the empty home page, where `<main>` fills exactly one screen) from counting as visible.
+  - `Footer` now has `id="site-footer"`, exported as `FOOTER_ID`, so the id is defined in one place. `Navbar` calls `useInView(FOOTER_ID)` and adds a `headerHidden` class to the `<header>` while the footer is visible.
+  - **Slide:** `.headerHidden { transform: translateY(-100%) }` on the sticky header, with a `transform` transition using a new `--transition-slide: 300ms ease` token. Because the scroll progress bar lives inside the header, it slides away with it.
+  - **Sign in:** background and border `--color-black` (`#000`), text `--color-white`, `font-weight: 700`. On hover it fades slightly (`opacity: 0.8`). New `--color-black` and `--color-white` tokens were added to `index.css`. The mobile menu's "Sign in" link is a plain text row and wasn't changed.
+- **Key decisions:**
+  - The navbar hides as soon as the first pixel of the footer appears ("when the footer enters").
+  - Sliding uses `transform`, not changing `top` or height, so the page doesn't jump and the animation is smooth.
+  - Hover for the black button wasn't described, so it fades slightly instead of changing colour.
+- **Files changed:** `src/hooks/useInView.js`, `src/components/Navbar/Navbar.jsx`, `src/components/Navbar/Navbar.module.css`, `src/components/Footer/Footer.jsx`, `src/index.css`, `IMPLEMENTATION.md`
+- **Known gaps:** the team should compare the slide speed (300ms) and the moment the navbar hides with the original. Not checked visually, only with a clean production build.

@@ -5,6 +5,12 @@
   background: var(--color-nav-bg);
   color: var(--color-nav-text);
   border-bottom: 1px solid var(--color-nav-border);
+  transition: transform var(--transition-slide);
+}
+
+/* Slid up above the screen while the footer is visible. */
+.headerHidden {
+  transform: translateY(-100%);
 }
 
 .nav {
@@ -287,19 +293,18 @@
 
 .signIn {
   padding: var(--space-2) var(--space-4);
-  border: 1px solid var(--color-nav-text);
+  background: var(--color-black);
+  color: var(--color-white);
+  border: 1px solid var(--color-black);
   border-radius: var(--radius-pill);
   font-size: var(--font-size-sm);
-  font-weight: 500;
+  font-weight: 700;
   white-space: nowrap;
-  transition:
-    background var(--transition-fast),
-    color var(--transition-fast);
+  transition: opacity var(--transition-fast);
 }
 
 .signIn:hover {
-  background: var(--color-nav-text);
-  color: var(--color-nav-bg);
+  opacity: 0.8;
 }
 
 .menuToggle {

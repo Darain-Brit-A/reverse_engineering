@@ -2,6 +2,8 @@ import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { CartIcon, CloseIcon, HeartIcon, MenuIcon } from '../Icons/Icons';
 import { NAV_LINKS } from './navData';
+import useInView from '../../hooks/useInView';
+import { FOOTER_ID } from '../Footer/Footer';
 import ScrollProgress from '../ScrollProgress/ScrollProgress';
 import NavItemLink from './NavItemLink';
 import SearchBar from './SearchBar';
@@ -17,6 +19,8 @@ const DESKTOP_QUERY = '(min-width: 1025px)';
 export default function Navbar({ isHome = true }) {
   const [mobileOpen, setMobileOpen] = useState(false);
   const closeMobile = () => setMobileOpen(false);
+  // Slide the navbar up out of view while the footer is on screen.
+  const footerInView = useInView(FOOTER_ID);
 
   // Close the mobile panel on Escape, or when the window grows to desktop size.
   useEffect(() => {
@@ -39,7 +43,7 @@ export default function Navbar({ isHome = true }) {
   }, [mobileOpen]);
 
   return (
-    <header className={styles.header}>
+    <header className={`${styles.header} ${footerInView ? styles.headerHidden : ''}`}>
       <ScrollProgress />
       <nav className={styles.nav} aria-label="Main">
         <Link to="/" className={styles.logo}>

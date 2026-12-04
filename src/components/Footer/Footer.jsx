@@ -19,9 +19,12 @@ const SOCIAL_ICONS = {
   linkedin: LinkedinIcon,
 };
 
+// The navbar watches this id to hide itself while the footer is visible.
+export const FOOTER_ID = 'site-footer';
+
 export default function Footer() {
   return (
-    <footer className={styles.footer}>
+    <footer id={FOOTER_ID} className={styles.footer}>
       <div className={styles.inner}>
         {/* ---------- Newsletter: "The Drop" ---------- */}
         <section className={styles.newsletter} aria-labelledby="footer-drop-title">
