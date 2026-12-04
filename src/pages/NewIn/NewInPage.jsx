@@ -15,24 +15,31 @@ import {
 } from './newInData';
 import styles from './NewInPage.module.css';
 
-// Filters to start from: the defaults, plus the category from `?category=` when it's a real one.
-function filtersFor(category) {
-  return CATEGORIES.includes(category) ? { ...DEFAULT_FILTERS, category } : DEFAULT_FILTERS;
+// Filters to start from: the defaults, plus the category from `?category=` and the brand from `?brand=`
+// when they are real ones.
+function filtersFor(category, brand) {
+  return {
+    ...DEFAULT_FILTERS,
+    category: CATEGORIES.includes(category) ? category : DEFAULT_FILTERS.category,
+    brand: BRANDS.includes(brand) ? brand : DEFAULT_FILTERS.brand,
+  };
 }
 
 export default function NewInPage() {
-  // e.g. /new-in?category=Laptops from a home carousel slide opens with Laptops filtered.
+  // e.g. /new-in?category=Laptops (a department or a hero slide) or /new-in?brand=Samsung (a partner
+  // brand) opens with only that filtered.
   const [searchParams] = useSearchParams();
   const urlCategory = searchParams.get('category');
+  const urlBrand = searchParams.get('brand');
   // `draft` is what's ticked in the sidebar; `applied` is what the grid uses after "Apply Filters".
-  const [draft, setDraft] = useState(() => filtersFor(urlCategory));
-  const [applied, setApplied] = useState(() => filtersFor(urlCategory));
+  const [draft, setDraft] = useState(() => filtersFor(urlCategory, urlBrand));
+  const [applied, setApplied] = useState(() => filtersFor(urlCategory, urlBrand));
 
-  // Following another category link while already on this page switches the filter too.
+  // Following another category or brand link while already on this page switches the filter too.
   useEffect(() => {
-    setDraft(filtersFor(urlCategory));
-    setApplied(filtersFor(urlCategory));
-  }, [urlCategory]);
+    setDraft(filtersFor(urlCategory, urlBrand));
+    setApplied(filtersFor(urlCategory, urlBrand));
+  }, [urlCategory, urlBrand]);
   const [search, setSearch] = useState('');
   const [sortId, setSortId] = useState(SORT_OPTIONS[0].id);
 

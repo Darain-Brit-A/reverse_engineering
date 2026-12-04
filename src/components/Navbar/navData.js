@@ -1,10 +1,16 @@
+// The shop is the New in page. A link with ?category=... or ?brand=... opens it already filtered.
+export const SHOP_PATH = '/new-in';
+export const categoryLink = (category) => `${SHOP_PATH}?category=${encodeURIComponent(category)}`;
+export const brandLink = (brand) => `${SHOP_PATH}?brand=${encodeURIComponent(brand)}`;
+
+// Each category links to the shop, showing only that category.
 export const SHOP_CATEGORIES = [
-  { label: 'Smartphones', href: '#smartphones', icon: 'smartphone' },
-  { label: 'Laptops', href: '#laptops', icon: 'laptop' },
-  { label: 'Headphones', href: '#headphones', icon: 'headphones' },
-  { label: 'Smartwatches', href: '#smartwatches', icon: 'smartwatch' },
-  { label: 'Tablets', href: '#tablets', icon: 'tablet' },
-  { label: 'Accessories', href: '#accessories', icon: 'accessories' },
+  { label: 'Smartphones', to: categoryLink('Smartphones'), icon: 'smartphone' },
+  { label: 'Laptops', to: categoryLink('Laptops'), icon: 'laptop' },
+  { label: 'Headphones', to: categoryLink('Headphones'), icon: 'headphones' },
+  { label: 'Smartwatches', to: categoryLink('Smartwatches'), icon: 'smartwatch' },
+  { label: 'Tablets', to: categoryLink('Tablets'), icon: 'tablet' },
+  { label: 'Accessories', to: categoryLink('Accessories'), icon: 'accessories' },
 ];
 
 // Plain links shown after "Shop". Only Shop has a dropdown.

@@ -1,4 +1,5 @@
 import { useEffect, useId, useRef, useState } from 'react';
+import { Link } from 'react-router-dom';
 import { SLIDES } from '../HeroCarousel/carouselData';
 import {
   AccessoriesIcon,
@@ -110,8 +111,8 @@ export default function ShopMenu({ variant = 'desktop', onNavigate }) {
               const CategoryIcon = CATEGORY_ICONS[category.icon];
               return (
                 <li key={category.label}>
-                  <a
-                    href={category.href}
+                  <Link
+                    to={category.to}
                     className={styles.menuLink}
                     data-previewed={isDesktop && preview === category.label}
                     onMouseEnter={() => setPreview(category.label)}
@@ -125,7 +126,7 @@ export default function ShopMenu({ variant = 'desktop', onNavigate }) {
                       <CategoryIcon />
                     </span>
                     {category.label}
-                  </a>
+                  </Link>
                 </li>
               );
             })}
