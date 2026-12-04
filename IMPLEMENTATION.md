@@ -97,6 +97,15 @@ src/
 │   │   ├── OfferCard.jsx     # One promo-code card
 │   │   ├── CopyCodeButton.jsx# "Copy Code" button with "Copied!" feedback
 │   │   └── OfferCard.module.css
+│   ├── NewIn/
+│   │   ├── FilterSidebar.jsx # Filters box: category, brand, price, rating, Apply / Reset
+│   │   ├── OptionGroup.jsx   # Bulleted single-choice group (CATEGORY, BRAND)
+│   │   ├── PriceInput.jsx    # Min/Max box with press-and-hold up/down triangles
+│   │   ├── RatingFilter.jsx  # "4 Stars & Above" options with lavender selected state
+│   │   ├── SortMenu.jsx      # "Newest First" sort dropdown
+│   │   ├── ProductTile.jsx   # Catalogue card: placeholder image, NEW, heart, rating, price
+│   │   ├── AddButton.jsx     # "+ Add" → spinner → green "Added"
+│   │   └── NewIn.module.css
 │   └── PcBuilder/
 │       ├── PartSlot.jsx      # Sidebar slot (Processor, Motherboard, ...) with green tick
 │       ├── ProductCard.jsx   # Selectable product card in the middle grid
@@ -109,17 +118,23 @@ src/
 │           └── CpuModel.jsx  # Processor model built from simple shapes
 ├── hooks/
 │   └── useInView.js          # True while an element (by id) is visible on screen
+├── utils/
+│   └── formatRupees.js       # ₹ with Indian digit grouping (shared by all pages)
 └── pages/
     ├── Home/
     │   ├── HomePage.jsx      # / page (black space background + hero carousel)
     │   └── HomePage.module.css
+    ├── NewIn/
+    │   ├── NewInPage.jsx     # /new-in page: header, search, sort, sidebar + product grid
+    │   ├── newInData.js      # Products, filter options, sort options, filtering/sorting
+    │   └── NewInPage.module.css
     ├── Offers/
     │   ├── OffersPage.jsx    # /offers page
     │   ├── offersData.js     # Offer content (titles, codes, minimum orders)
     │   └── OffersPage.module.css
     └── PcBuilder/
         ├── PcBuilderPage.jsx # /pc-builder page and all build state
-        ├── pcBuilderData.js  # Slots, products, 3D positions, rupee formatting
+        ├── pcBuilderData.js  # Slots, products, 3D positions
         └── PcBuilderPage.module.css
 ```
 
@@ -128,6 +143,7 @@ src/
 | Path      | Page                          |
 |-----------|-------------------------------|
 | `/`       | Home (3D hero carousel)       |
+| `/new-in` | Explore Catalogue (New in)    |
 | `/offers` | Deals & Promotions (Offers)   |
 | `/pc-builder` | Build your PC (PC Builder) |
 
@@ -910,3 +926,90 @@ npm run build    # production build into dist/
   - The circles have no automatic rotation, since it wasn't asked for.
 - **Files changed:** `src/components/Customers/*`, `src/pages/Home/HomePage.jsx`, `src/index.css`, `IMPLEMENTATION.md`
 - **Known gaps:** real customers and reviews. The team should compare the circle size, the box size, and the text size with the original. Checked in a real headless Chrome at 1440px: clicking a circle swaps the review, ArrowDown from the last circle wraps to the first, and there is no sideways overflow. A screenshot shows the layout. Phone width was not checked.
+
+### 46. New in page (Explore Catalogue)
+- **Date:** 2026-12-04
+- **What was built:** The **New in** page at `/new-in`, linked from **New in** in the navbar.
+  - **Header:** a small lavender line with **"ALL COLLECTIONS"** in lavender, **"Explore Catalogue"** in bold black, and "Showing 5 of 5 premium electronics" in grey. The count updates as products are filtered.
+  - **Header right:** a white **"Search in catalogue"** box and a white **"Newest First"** box (bold black, with a filter icon). A grey line runs underneath, across the page width.
+  - **Left sidebar:** a tall rounded white box with:
+    - **Filters** (filter icon) and a lavender **Reset** (refresh icon) on one row, then a grey divider
+    - **CATEGORY**: All categories (default), Accessories, Headphones, Laptops, Smartphones, Smartwatches, Tablets
+    - **BRAND**: All Brands (default), Apple, Bose, Dell, OnePlus, Samsung
+    - **PRICE RANGE (₹)**: grey **Min** / **Max** boxes with dark-grey up and down triangles
+    - **CUSTOMER RATING**: 4, 3, and 2 Stars & Above
+    - a lavender **Apply Filters** button at the bottom
+  - **Products:** a 3-column grid of 5 cards: OnePlus Buds Pro 2, Apple iPhone 16, Samsung Galaxy S25+, OnePlus 13, iPhone 16 Pro Max.
+    - Each card has a placeholder image with a white **NEW** pill (top left) and a heart in a white circle (top right).
+    - Below the image is a white footer with the brand in small grey caps, a gold star with the rating and review count, the name in bold black, the price, the old price struck through in grey, and a black rounded **+ Add** button.
+- **How it was implemented:**
+  - **Data (`newInData.js`):** `PRODUCTS` (newest first), `CATEGORIES`, `BRANDS`, `RATINGS`, `SORT_OPTIONS`, `DEFAULT_FILTERS`, and `selectProducts()`. That one function applies the filters, the search text, and the sort order, so the page only renders its result.
+    - Buds Pro 2 is categorised as Headphones and the four phones as Smartphones.
+    - Adding products later means only adding objects to `PRODUCTS`.
+  - **State (`NewInPage`):**
+    - `draft` is what's selected in the sidebar. `applied` is what the grid uses, and it only changes when **Apply Filters** is pressed (or Enter in a price box), as the team described.
+    - **Reset** clears both straight away.
+    - **Search** filters live by brand, name, or category.
+    - **Sort** re-orders instantly.
+  - **Sort (`SortMenu`):** the box opens a dropdown with **Newest First, Price: Low to High, Price: High to Low, Highest Rated, Most Popular**.
+    - Highest Rated breaks ties by review count. Most Popular sorts by review count.
+    - The box label shows the current choice, and the current option is lavender with a tick.
+    - The menu closes on a choice, an outside click, or Escape.
+  - **CATEGORY / BRAND (`OptionGroup`):** real radio inputs in a `fieldset`, styled as grey ring bullets that fill lavender. The chosen label turns lavender and bold. Radios give arrow-key navigation and screen-reader support for free.
+  - **Price boxes (`PriceInput`):**
+    - Each triangle click steps by **1** and values can go **negative** (e.g. 0, −1, −2), as the team specified.
+    - **Pressing and holding** a triangle keeps stepping (first step on press, repeat every 60ms after 400ms) until release. Hovering alone does nothing.
+    - Pressing a triangle focuses the box, which gives it the black outline (`:focus-within`).
+    - You can also type a number, and the arrow keys step it.
+    - The triangles are CSS-border triangles on the right of each box.
+  - **CUSTOMER RATING (`RatingFilter`):** toggle buttons. Hover gives a grey background. The selected one becomes lavender with white text and a white tick on the right. Clicking it again clears it.
+  - **Sidebar box:** sticky under the navbar and sized to the window height. The filter list scrolls inside it with a thin custom scrollbar (light grey `--color-scroll-track`, darker grey `--color-scroll-thumb`). Apply Filters stays pinned to the bottom of the box.
+  - **Product card (`ProductTile`):**
+    - The placeholder image is a soft lavender gradient with the category's line icon, reusing the Shop dropdown icons. Nothing is downloaded or licensed.
+    - Hovering the image makes it **tilt from side to side** (CSS keyframes, ±4°, looping). It is turned off for reduced-motion users. The site's bubble cursor follows the real mouse, so it works alongside it.
+    - Prices use the new shared `formatRupees` util, so 134900 shows as ₹1,34,900.
+  - **+ Add (`AddButton`):** on click it shows a white spinner for 0.9s, then turns green with a white tick and **"Added"**, and stays that way.
+  - **Heart:** a link to `#product-<id>`. The team will point it at the device specifications page once that's built.
+  - **Shared util:** moved `formatRupees` from `pcBuilderData.js` to `src/utils/formatRupees.js`, and the PC Builder now imports it from there too.
+  - **Tokens and icons:** added `--color-star`, `--color-field-bg`, `--color-hover-bg`, `--color-triangle`, `--color-scroll-track`, `--color-scroll-thumb`, and the placeholder gradient colours. Added `FilterIcon` and `StarIcon`.
+- **Key decisions:**
+  - Team answers (Rule 3):
+    - **Sort:** a dropdown with the 5 options listed above.
+    - **Price:** steps of 1 that can go negative, on click and click-and-hold, not on hover.
+    - **Screen size:** **laptop only**, so this page has no tablet or mobile breakpoints.
+    - **+ Add:** spinner, then green "Added".
+    - **Heart:** goes to a product details page later.
+  - Assumptions:
+    - Filters on the left of the sidebar header and Reset on the right. The description said "top right" for Filters, then Reset "to the right" of it.
+    - The triangles sit on the right of each price box, the usual spot for steppers. The description could be read as left; easy to move.
+    - The grey line under the header spans the content width, not the full window.
+    - Search filters as you type.
+    - "OnePlus13" is written "OnePlus 13".
+- **Files changed:** `src/App.jsx`, `src/index.css`, `src/components/Icons/Icons.jsx`, `src/components/Navbar/navData.js`, `src/components/NewIn/*`, `src/pages/NewIn/*`, `src/utils/formatRupees.js`, `src/pages/PcBuilder/pcBuilderData.js`, `src/components/PcBuilder/ProductCard.jsx`, `src/components/PcBuilder/BuildSummary.jsx`, `IMPLEMENTATION.md`
+- **Known gaps:**
+  - The images are placeholders, there is no real cart, and the heart doesn't go anywhere yet.
+  - The rating filter has no visible effect for now, because all 5 products are rated 4.5 or higher.
+  - At the top of the page the sidebar's bottom (Apply Filters) is below the fold until you scroll a little. After that it sticks and fits the window.
+  - Checked locally in headless Chrome at 1440px:
+    - default list and count, search, all 5 sort orders, and the sort label
+    - Apply Filters (category, brand, price range) and Reset
+    - press-and-hold (stepped to 14 in about 1.2s) and negative steps
+    - + Add spinner → Added
+    - no console errors and no sideways scrolling
+  - Not compared with the original yet.
+
+### 47. Merge fix: shared formatRupees in Spotlight and The edit
+- **Date:** 2026-12-04
+- **What was built:** No visual change. This fixes a build error after merging `main` into the New in branch.
+- **How it was implemented:** entry 46 moved `formatRupees` from `pcBuilderData.js` to `src/utils/formatRupees.js`. Meanwhile the new home page sections `SpotlightShowcase.jsx` and `TheEdit.jsx` (entries 39 and 41) imported it from the old place, so the merged build failed. Both now import the shared util.
+- **Key decisions:** kept the shared util, rather than adding the function back to the PC Builder data file, so every page formats rupees from one place.
+- **Files changed:** `src/components/Spotlight/SpotlightShowcase.jsx`, `src/components/TheEdit/TheEdit.jsx`, `IMPLEMENTATION.md`
+- **Known gaps:** None.
+
+### 48. Merge: New in page with the home page sections
+- **Date:** 2026-12-04
+- **What was built:** Merged the teammate's New in page (PR #3) with the home page work from entries 42–45 (launch special box, four columns, authorized partner band, customers).
+- **How it was implemented:** only `IMPLEMENTATION.md` conflicted, because both sides appended entries numbered 42 onward. The home page entries keep 42–45, and the teammate's two entries were renumbered to 46 and 47 (their text is unchanged, apart from their reference to "entry 42", which now says 46). `src/index.css` merged automatically. The teammate had already switched `TheEdit` and `SpotlightShowcase` to the shared `formatRupees` helper, and no file still imports it from the PC Builder data. The production build passes.
+- **Key decisions:** merged instead of rebasing, so shared history isn't rewritten (Rule 2).
+- **Files changed:** `IMPLEMENTATION.md`
+- **Known gaps:** None.

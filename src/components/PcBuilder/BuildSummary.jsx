@@ -1,6 +1,6 @@
 import { useId } from 'react';
 import { BoltIcon, CartIcon } from '../Icons/Icons';
-import { formatRupees } from '../../pages/PcBuilder/pcBuilderData';
+import formatRupees from '../../utils/formatRupees';
 import styles from './PcBuilder.module.css';
 
 /**
