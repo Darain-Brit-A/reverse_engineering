@@ -172,11 +172,11 @@ export function InstagramIcon(props) {
   );
 }
 
-// Classic Twitter bird, drawn as a filled shape.
+// Classic Twitter bird, drawn as an outline (not filled), like the other icons.
 export function TwitterIcon(props) {
   return (
-    <Icon size={18} {...props}>
-      <path fill="currentColor" stroke="none" d="M22 5.8c-.7.3-1.5.6-2.3.7.8-.5 1.5-1.3 1.8-2.2-.8.5-1.7.8-2.6 1A4.1 4.1 0 0 0 12 8.9 11.6 11.6 0 0 1 3.6 4.6a4.1 4.1 0 0 0 1.3 5.5c-.7 0-1.3-.2-1.9-.5 0 2 1.4 3.7 3.3 4.1-.6.2-1.2.2-1.9.1.5 1.6 2.1 2.8 3.9 2.9A8.2 8.2 0 0 1 2 18.3a11.6 11.6 0 0 0 6.3 1.8c7.5 0 11.7-6.3 11.7-11.7v-.5c.8-.6 1.5-1.3 2-2.1Z" />
+    <Icon size={18} strokeWidth="1.5" {...props}>
+      <path d="M22 5.8c-.7.3-1.5.6-2.3.7.8-.5 1.5-1.3 1.8-2.2-.8.5-1.7.8-2.6 1A4.1 4.1 0 0 0 12 8.9 11.6 11.6 0 0 1 3.6 4.6a4.1 4.1 0 0 0 1.3 5.5c-.7 0-1.3-.2-1.9-.5 0 2 1.4 3.7 3.3 4.1-.6.2-1.2.2-1.9.1.5 1.6 2.1 2.8 3.9 2.9A8.2 8.2 0 0 1 2 18.3a11.6 11.6 0 0 0 6.3 1.8c7.5 0 11.7-6.3 11.7-11.7v-.5c.8-.6 1.5-1.3 2-2.1Z" />
     </Icon>
   );
 }
@@ -192,9 +192,9 @@ export function YoutubeIcon(props) {
 
 export function LinkedinIcon(props) {
   return (
-    <Icon size={18} {...props}>
-      <rect x="3" y="3" width="18" height="18" rx="3" />
-      <path d="M8 10.5V16M8 7.5v.01M12 16v-5.5M12 13a2.5 2.5 0 0 1 5 0v3" />
+    <Icon size={18} strokeWidth="2.2" {...props}>
+      {/* Just the letters "in", no box around them. */}
+      <path d="M6 10v9M6 5.5v.01M11 19v-9M11 14a4 4 0 0 1 8 0v5" />
     </Icon>
   );
 }

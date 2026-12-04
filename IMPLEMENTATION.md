@@ -520,3 +520,16 @@ npm run build    # production build into dist/
 - **Key decisions:** the outline the team saw was most likely a stale page in the browser, because the fill was already in the code. Putting the fill on the path removes any doubt.
 - **Files changed:** `src/components/Icons/Icons.jsx`, `IMPLEMENTATION.md`
 - **Known gaps:** None. If the outline still shows, do a hard refresh (Ctrl+Shift+R).
+
+### 25. Outline Twitter bird, LinkedIn "in" without a box
+- **Date:** 2026-12-04
+- **What was built:** Corrections to the footer social icons, to match the original:
+  - The **Twitter bird is an outline only** (white border, not solid white). This reverses entries 23–24, which had misread the request as wanting a filled bird.
+  - **LinkedIn is just the letters "in"**, with no rounded box around them.
+- **How it was implemented:**
+  - `TwitterIcon`: the bird `<path>` no longer has `fill="currentColor" stroke="none"`. It uses the shared `Icon` defaults (`fill="none"`, `stroke="currentColor"`) with a slightly thinner `strokeWidth="1.5"`, so the bird's detailed outline doesn't look heavy.
+  - `LinkedinIcon`: removed the `<rect>`. One `<path>` draws the "i" (a dot plus a stem) and the "n" (a stem plus an arch), with `strokeWidth="2.2"` so the letters have similar visual weight to the other icons, now that there's no box.
+  - Checked by rendering the local page in headless Chrome and screenshotting all four social icons enlarged: Instagram (rounded square, lens, dot), outlined bird, YouTube (rounded rectangle and play triangle), and a box-less "in".
+- **Key decisions:** none beyond matching the team's description.
+- **Files changed:** `src/components/Icons/Icons.jsx`, `IMPLEMENTATION.md`
+- **Known gaps:** None.
