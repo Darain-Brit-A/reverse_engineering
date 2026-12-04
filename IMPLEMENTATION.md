@@ -1493,3 +1493,12 @@ npm run build    # production build into dist/
 - **Files changed:** `src/components/ServiceColumns/serviceColumnsData.js`, `src/components/ServiceColumns/ServiceColumns.module.css`, `IMPLEMENTATION.md`
 - **Known gaps:** the real paragraph wording. The team should compare the text sizes with the original.
 - **Checked in a real headless Chrome:** at 1440px wide, the four titles are 22px, each paragraph is 13px and sits under its title, and each comes to exactly 2 lines. At 900px wide (two columns), three come to 2 lines and the last to 1 line, with no overflow at either width. A screenshot looks as intended. Phone width was not checked.
+
+### 71. Solid black brand names in the "Authorized partner" band
+- **Date:** 2026-12-04
+- **What was built:** The brand names in the "Authorized partner" band (entries 44 and 63) are now **solid black** instead of outlined letters (transparent inside, with a thin outline). They are still big and bold, still scroll from right to left, still have a lavender dot between them, still link to the shop, and still turn lavender on hover.
+- **How it was implemented:** in `BrandMarquee.module.css`, `.brand` now has `color: var(--color-black)` and no `-webkit-text-stroke`. The hover and focus rule only changes the colour to lavender. The `--brand-stroke` token in `src/index.css`, which is no longer used, was removed, and the comments were updated.
+- **Key decisions:** pure black (`#000`) was used, as the team said "black". The page's other dark text is a very dark grey, `#0a0a0a`, which looks the same.
+- **Files changed:** `src/components/BrandMarquee/BrandMarquee.module.css`, `src/components/BrandMarquee/BrandMarquee.jsx`, `src/index.css`, `IMPLEMENTATION.md`
+- **Known gaps:** the team should compare the weight and size of the names with the original.
+- **Checked in a real headless Chrome at 1440px:** the five names (Sony, Samsung, Bose, Dell, OnePlus) all have the colour `rgb(0,0,0)` and a text outline width of 0; the hover rule still sets lavender; and there is no sideways overflow. A screenshot looks as intended.

@@ -127,9 +127,8 @@
   --spotlight-title-size: clamp(1.75rem, 3.6vw, 3.25rem);
   --spotlight-intro-width: clamp(300px, 44vw, 640px);
   --launch-title-size: clamp(2rem, 5vw, 4.5rem);
-  /* Authorized-partner brand names: big, outline only, with a dot between them */
+  /* Authorized-partner brand names: big, solid black, with a dot between them */
   --brand-font-size: clamp(3rem, 8vw, 7rem);
-  --brand-stroke: 1.5px;
   --brand-gap: 0.45em;
   --brand-dot-size: 14px;
   /* Customer reviews */
