@@ -50,20 +50,14 @@
   padding-right: 0;
 }
 
-.number {
-  color: var(--color-lavender);
-  font-size: var(--font-size-sm);
-  font-weight: 600;
-  letter-spacing: 0.04em;
-}
-
+/* Big bold title (a number such as "24"), with the paragraph below it. */
 .title {
   margin: 0;
   color: var(--color-light-text);
-  font-size: var(--font-size-lg);
-  font-weight: 700;
-  letter-spacing: -0.02em;
-  line-height: 1.2;
+  font-size: var(--why-stat-size);
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  line-height: 1;
 }
 
 .text {

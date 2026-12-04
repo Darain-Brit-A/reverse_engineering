@@ -50,7 +50,7 @@ src/
 │   │   └── WhyNexora.module.css
 │   ├── WhyPoints/
 │   │   ├── WhyPoints.jsx     # Faint 3/4 line + four columns hanging from it, split by faint vertical lines
-│   │   ├── whyPointsData.js  # Title and text of each division (placeholders for now)
+│   │   ├── whyPointsData.js  # Title and paragraph of each column (first one given, rest are samples)
 │   │   └── WhyPoints.module.css
 │   ├── Starfield/
 │   │   ├── Starfield.jsx     # Black space background with twinkling stars
@@ -682,3 +682,14 @@ npm run build    # production build into dist/
 - **Key decisions:** the sketch showed 3 vertical lines (so 4 columns) hanging from a line that stretches across the right of the page, so the columns span the same right 3/4 as the line and the heading above it. The sketch's lines are hand-drawn and slightly wobbly. They're drawn straight here.
 - **Files changed:** `src/components/WhyPoints/WhyPoints.module.css`, `src/components/WhyPoints/WhyPoints.jsx`, `IMPLEMENTATION.md`
 - **Known gaps:** real text for the four columns. The team should compare the column heights and spacing with the original. Checked in a 1440px headless-Chrome screenshot only, so the tablet and phone layouts haven't been checked.
+
+### 36. Stat-style content for the four columns
+- **Date:** 2026-12-04
+- **What was built:** Each of the four columns now has a **big bold title** with a **paragraph** below it. The first column reads **"24"** with **"Flagship devices in stock"** under it, as the team asked. The other three have sample content in the same style:
+  - **30+**: Brands under one roof, from phones to laptops and more
+  - **48h**: Average delivery time to most cities across India
+  - **7 days**: Easy returns on every order, no questions asked
+- **How it was implemented:** `whyPointsData.js` now has `{ title, text }` entries with these values. In `WhyPoints.jsx`, the small lavender index numbers (01–04) from entry 34 were removed, because they'd sit confusingly above the new numbers like "24". The `.title` style in `WhyPoints.module.css` is now a large, extra-bold stat (`font-weight: 800`, tight tracking, line height 1) sized by a new `--why-stat-size` token (`clamp(2.75rem, 5vw, 4.5rem)`) in `src/index.css`. The paragraph under it keeps the grey `--font-size-md` style. The faint vertical lines between the columns are unchanged.
+- **Key decisions / assumptions:** "24" and "Flagship devices in stock" were given. The other three are **samples to be replaced**, and their numbers aren't real shop facts. The title was made big because a stat like "24" reads best that way. Removing the index numbers is my own call.
+- **Files changed:** `src/components/WhyPoints/whyPointsData.js`, `src/components/WhyPoints/WhyPoints.jsx`, `src/components/WhyPoints/WhyPoints.module.css`, `src/index.css`, `IMPLEMENTATION.md`
+- **Known gaps:** real content for columns 2–4. The team should compare the title size and the spacing between the title and paragraph with the original.

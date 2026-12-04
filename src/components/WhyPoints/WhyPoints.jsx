@@ -11,9 +11,8 @@ export default function WhyPoints() {
       <div className={styles.column}>
         <hr className={styles.line} />
         <ol className={styles.list}>
-          {WHY_POINTS.map((point, i) => (
+          {WHY_POINTS.map((point) => (
             <li key={point.title} className={styles.item}>
-              <span className={styles.number}>{String(i + 1).padStart(2, '0')}</span>
               <h3 className={styles.title}>{point.title}</h3>
               <p className={styles.text}>{point.text}</p>
             </li>
