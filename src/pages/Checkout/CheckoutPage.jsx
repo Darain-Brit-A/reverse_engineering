@@ -7,7 +7,6 @@ import { FolderIcon } from '../../components/Icons/Icons';
 import OrderSummary from '../../components/OrderSummary/OrderSummary';
 import CustomerStep from './CustomerStep';
 import DeliveryStep from './DeliveryStep';
-import OrderPlaced from './OrderPlaced';
 import PaymentStep from './PaymentStep';
 import { PAYMENT_METHODS } from './paymentData';
 import ShippingStep from './ShippingStep';
@@ -24,18 +23,16 @@ const STEP_TEXT = {
  * /checkout: four numbered circles across the top (customer details, shipping address, delivery
  * method, and the simulated payment), the step's form on the left and the order summary on the right.
  * Nothing is sent anywhere: the answers are only kept while this page is open, and "Confirm and place
- * order" only shows a simulated confirmation.
+ * order" always ends in a simulated payment error, so no order is ever placed and the cart is kept.
  */
 export default function CheckoutPage() {
   const { user } = useAuth();
-  const { items, promoCode, clearCart } = useCart();
+  const { items, promoCode } = useCart();
   const [step, setStep] = useState(1);
   const [customer, setCustomer] = useState({ fullName: user?.name ?? '', email: user?.email ?? '', phone: '' });
   const [address, setAddress] = useState({ line: '', city: '', state: '', pin: '' });
   const [deliveryId, setDeliveryId] = useState('standard');
   const [paymentId, setPaymentId] = useState(PAYMENT_METHODS[0].id);
-  // Set when the order is "placed"; the cart is emptied then, so its details are kept here.
-  const [order, setOrder] = useState(null);
   const headingRef = useRef(null);
   const firstRender = useRef(true);
 
@@ -49,26 +46,11 @@ export default function CheckoutPage() {
     headingRef.current?.focus({ preventScroll: true });
   }, [step]);
 
-  // After "Confirm and place order": the simulated confirmation.
-  if (order) return <OrderPlaced order={order} />;
-
   // Nothing to check out.
   if (items.length === 0) return <Navigate to="/cart" replace />;
 
   const { subtotal } = getPricing(items, promoCode);
   const current = STEPS.find((item) => item.number === step);
-
-  // Places the simulated order: remembers what to show, then empties the cart.
-  function placeOrder(method) {
-    const { total } = getPricing(items, promoCode, deliveryId);
-    setOrder({
-      number: `NX-${Math.floor(100000 + Math.random() * 900000)}`,
-      name: customer.fullName,
-      total,
-      method: method.label,
-    });
-    clearCart();
-  }
 
   return (
     <section className={styles.page} aria-labelledby="checkout-title">
@@ -133,7 +115,6 @@ export default function CheckoutPage() {
               methodId={paymentId}
               onMethodChange={setPaymentId}
               onBack={() => setStep(3)}
-              onConfirm={placeOrder}
             />
           )}
         </div>

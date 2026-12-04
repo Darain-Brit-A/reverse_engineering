@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { PROMO_RULES, getPricing } from '../../cart/pricing';
 import { useCart } from '../../cart/CartContext';
 import formatRupees from '../../utils/formatRupees';
+import AvailableOffers from './AvailableOffers';
 import styles from './OrderSummary.module.css';
 
 /**
@@ -18,11 +19,15 @@ export default function OrderSummary({ deliveryId = 'standard', showItems = fals
   // The code is saved, but the items in the cart no longer reach its minimum order.
   const belowMinimum = Boolean(rule) && pricing.discount === 0;
 
-  function handleApply(e) {
-    e.preventDefault();
-    const result = applyPromo(input);
+  function apply(code) {
+    const result = applyPromo(code);
     setFeedback(result);
     if (result.ok) setInput('');
+  }
+
+  function handleApply(e) {
+    e.preventDefault();
+    apply(input);
   }
 
   function handleRemove() {
@@ -91,6 +96,9 @@ export default function OrderSummary({ deliveryId = 'standard', showItems = fals
           ? `Add ${formatRupees(rule.minimum - pricing.subtotal)} more to use ${promoCode}.`
           : (feedback?.message ?? '')}
       </p>
+
+      {/* The Offers page codes, one click to apply. Hidden once a code is in use. */}
+      {!rule && <AvailableOffers subtotal={pricing.subtotal} onApply={apply} />}
 
       {/* ---------- Totals ---------- */}
       <dl className={styles.rows}>

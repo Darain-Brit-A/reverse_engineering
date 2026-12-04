@@ -1784,3 +1784,99 @@ npm run build    # production build into dist/
 - **Known gaps:**
   - The screenshots themselves still need to be taken and inserted.
   - Page numbers in the contents list must be updated in Word after the pictures are added.
+
+### 81. PC Builder: every slot filled with products and 3D models, one-click offer codes at checkout, and payments that always fail
+- **Date:** 2026-12-04
+- **What was built:**
+  - **PC Builder:** all eight slots now have products in the same card format as the processors (brand, name, spec chips, price, "60 left"), and every product has a 3D model in the viewer.
+    - **Motherboard** (as the team listed them, 60 in stock each):
+      - Vertex V650 Micro: Micro-ATX · Socket V7 · DDR5 · Wi-Fi 6, ₹14,900
+      - Vertex V650 Mini: Mini-ITX · Socket V7 · DDR5 · Wi-Fi 6E, ₹21,900
+      - Auron X870 Pro: ATX · Socket V7 · PCIe 5.0 · Wi-Fi 7, ₹28,900
+      - Corex 760 B760: Micro-ATX · Socket C17 · DDR5, ₹12,900
+      - Auron Z790 Max: ATX · Socket C17 · PCIe 5.0 · Wi-Fi 7, ₹42,900
+    - **Memory:** Strata Flux 16 GB (₹4,900), Strata Flux 32 GB (₹9,400), Kyro Pulse RGB 32 GB (₹12,900), Strata Pro 48 GB (₹17,900), Kyro Pulse RGB 64 GB (₹21,900). All DDR5 kits of two sticks.
+    - **Graphics card:** Vertex VX 7600 (₹27,900, 165 W), Nebula N4060 (₹29,900, 115 W), Vertex VX 7800 XT (₹49,900, 263 W), Nebula N4070 Super (₹62,900, 220 W), Nebula N4090 (₹1,74,900, 450 W).
+    - **Cooler:** Glacier T120 air tower (₹2,400), Polaris L47 Low Profile (₹3,200), Glacier T240 Dual Tower (₹6,900), Polaris Liquid 240 (₹8,900), Polaris Liquid 360 ARGB (₹13,900).
+    - **Power supply:** Voltix B550 Bronze (₹4,200), G750 Gold (₹8,900), G850 White Gold (₹11,900), P1000 Platinum (₹18,900), T1200 Titanium (₹27,900).
+    - **Case:** Halo Core 300 (₹4,600), H5 Airflow (₹6,900), H5 Airflow White (₹7,400), Panorama 9 with dual glass and RGB fans (₹13,900), Atlas XL ARGB (₹16,900).
+    - **Storage:** Orbit Q 1 TB (₹4,600), Lumen L3 1 TB (₹6,400), Lumen L3 2 TB (₹11,900), Lumen L5 Pro 2 TB with heatsink (₹19,900), Orbit Q 4 TB with heatsink (₹24,900). All M.2 NVMe.
+    - With every slot filled, **Add PC to Cart** now works and puts the whole build in the cart as one item.
+  - **Checkout offers:** the order summary (cart and checkout) lists the Offers page codes under **Available offers**, each with an **Apply** button.
+  - **Payment:** "Confirm and place order" never places the order. It shows "Processing payment…" and then a random payment error.
+- **How it was implemented:**
+  - **Data (`pcBuilderData.js`):**
+    - Each product has `price`, `watts` (added to Power use), `stock: 60`, and a `look` object that the 3D model reads (form factor, colours, fan count, card length, and so on).
+    - Power supplies add 0 W, since they supply power rather than use it; their wattage is in the spec chips.
+  - **3D layout:** the build now lies on its back like an open case seen through its glass side.
+    - The motherboard is flat with the CPU socket at the origin.
+    - The memory stands in the DIMM slots and the graphics card in the PCIe slot. The cooler sits on the CPU, the SSD lies in the M.2 slot, and the power supply is in the bottom chamber. The case surrounds everything.
+    - Each slot got new `position` / `explode` values so the parts sit where they would in a real PC. "Open up" pulls everything out:
+      - the case drops away
+      - the power supply slides out of the bottom
+      - the graphics card, cooler and memory lift off the board
+  - **Models** (`src/components/PcBuilder/models/`), all built in code from simple shapes like the processor:
+    - Shared pieces: `Box` (a coloured box, which can glow or be see-through), `Fan` (a ring, hub and seven blades that spin), and `Tube` (a straight hose between two points).
+    - `MotherboardModel`:
+      - a board sized by form factor (ATX, Micro-ATX, or Mini-ITX with only two DIMM slots and no chipset heatsink)
+      - the socket frame
+      - VRM heatsinks and a lit rear I/O cover in the brand colour (lavender for Vertex, grey for Corex, red or gold for Auron)
+      - DIMM and PCIe slots, the M.2 connector, and the power connectors
+    - `MemoryModel`: two sticks with gold contacts and a heat spreader. Plain kits get a coloured stripe; RGB kits get a glowing bar.
+    - `GpuModel`:
+      - board, bracket and backplate
+      - a shroud in the card's colour with 2 or 3 spinning fans
+      - a lit accent strip and the power connector
+      - length, height and thickness come from the product, so the N4090 is clearly the biggest
+    - `CoolerModel`:
+      - air tower: copper base and heatpipes, 28 instanced fins, a cap and a side fan
+      - dual tower: two fin stacks with two fans
+      - low profile: a short fin block with the fan on top
+      - liquid: a round pump with a glowing ring, two hoses, and a 240 or 360 mm radiator with RGB fans on the case's top panel
+    - `PsuModel`: a rounded box with a fan and grille facing the glass and a strip in its 80+ rating colour. Modular units get sockets on the front.
+    - `CaseModel`:
+      - the tray, back, top and bottom walls in the case colour
+      - a glass side panel with a frame
+      - a mesh, solid or glass front with 1 to 3 intake fans, plus a rear fan on the Atlas XL
+    - `StorageModel`: an M.2 stick with chips and a label, or a ridged heatsink.
+  - **Viewer (`BuildViewer`):**
+    - The build is now fitted to the window. Each slot has a `bounds` box (liquid coolers have their own bigger one).
+    - The viewer works out the box around every chosen part at its current "Open up" position. It centres on that box and scales the build down until it fits, easing as parts are added or opened up.
+    - A lone processor still shows at full size, as before. The floor shadow follows the bottom of the build.
+    - The camera is a little higher (same distance) so you look into the case through the glass rather than at its walls.
+  - **Available offers (`AvailableOffers.jsx` in `OrderSummary`):**
+    - Lists `OFFERS` from `offersData.js` (the same list the Offers page shows), with the code in lavender, the offer text, and an **Apply** pill.
+    - Apply goes through the same `applyPromo` as typing the code, so the minimum-order rules and messages are shared.
+    - If the order is below an offer's minimum, the line says "Add ₹X more to use this" and Apply is disabled.
+    - The list hides once a code is applied, and the existing applied box with **Remove** shows instead.
+    - Typing a code still works as before.
+  - **Payment failure (`PaymentStep.jsx`, `paymentData.js`):**
+    - Confirming shows "Processing payment…" for 1.6 s, with both buttons disabled.
+    - It then shows a red box with `role="alert"`: "Payment failed: <reason>", a line saying the order was not placed and nothing was charged, and an error code with a random reference number.
+    - The reason is picked at random from six (gateway timeout, bank declined, payment server unreachable, security hold, session expired, service unavailable), never the same one twice in a row.
+    - The cart is kept, so the user can try again (it fails again).
+    - The old "Order placed" screen (`OrderPlaced.jsx` and its `.placed*` styles) could no longer be reached, so it was removed.
+- **Key decisions:**
+  - Asked by the team in this task: the five motherboards with 60 in stock each, 4–5 products with 3D models for every other slot, the offer codes usable at checkout, and a random error on confirming payment.
+  - Assumptions (minor, decided without asking):
+    - "Vertex V65o Mini" is read as **Vertex V650 Mini**.
+    - Prices are realistic Indian street prices for comparable real parts (B650M, B650-ITX, X870, B760M, Z790 boards and so on). The brand and model names are made up, like the processors.
+    - Socket V7 boards pair with Vertex CPUs and Socket C17 boards with Corex CPUs, but the builder **does not block** mismatched parts or warn when the power supply is too small. That wasn't asked for.
+    - All other parts also show "60 left".
+    - The offer codes were already usable at checkout by typing them in; this change makes them one click.
+    - The payment error also happens for Cash on Delivery, since the team asked that no order can be placed.
+- **Files changed:** `src/pages/PcBuilder/pcBuilderData.js`, `src/components/PcBuilder/BuildViewer.jsx`, `src/components/PcBuilder/models/*` (new: `Box`, `Fan`, `Tube`, `MotherboardModel`, `MemoryModel`, `GpuModel`, `CoolerModel`, `PsuModel`, `CaseModel`, `StorageModel`), `src/components/OrderSummary/AvailableOffers.jsx`, `src/components/OrderSummary/OrderSummary.jsx`, `src/components/OrderSummary/OrderSummary.module.css`, `src/pages/Checkout/PaymentStep.jsx`, `src/pages/Checkout/paymentData.js`, `src/pages/Checkout/CheckoutPage.jsx`, `src/pages/Checkout/Checkout.module.css`, `src/pages/Checkout/OrderPlaced.jsx` (removed), `IMPLEMENTATION.md`
+- **Known gaps:**
+  - No compatibility checks (socket, form factor, power supply wattage).
+  - The 3D models are stylised stand-ins, not the real products. The Mini-ITX board sits in the same mid-tower case as the others.
+  - With five products, the 2-column product grid has a single card on its last row.
+  - Checked in Chrome at desktop width (1536px):
+    - every slot shows 5 cards (4 for processors)
+    - a full build shows all eight models, and Open up separates them
+    - a Mini-ITX + air tower + N4090 build looks right
+    - Add PC to Cart works
+    - at checkout, Apply on NEXORA10 takes ₹27,370 off ₹2,73,700
+    - Confirm shows "Processing payment…" then a different error each time
+    - no console errors
+  - Tablet and mobile widths were **not** checked this time (the browser window could not be resized). The PC Builder's layout CSS did not change.
+  - Not compared with the original yet.
