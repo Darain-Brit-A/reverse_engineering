@@ -907,3 +907,11 @@ npm run build    # production build into dist/
     - + Add spinner → Added
     - no console errors and no sideways scrolling
   - Not compared with the original yet.
+
+### 43. Merge fix: shared formatRupees in Spotlight and The edit
+- **Date:** 2026-12-04
+- **What was built:** No visual change. This fixes a build error after merging `main` into the New in branch.
+- **How it was implemented:** entry 42 moved `formatRupees` from `pcBuilderData.js` to `src/utils/formatRupees.js`. Meanwhile the new home page sections `SpotlightShowcase.jsx` and `TheEdit.jsx` (entries 39 and 41) imported it from the old place, so the merged build failed. Both now import the shared util.
+- **Key decisions:** kept the shared util, rather than adding the function back to the PC Builder data file, so every page formats rupees from one place.
+- **Files changed:** `src/components/Spotlight/SpotlightShowcase.jsx`, `src/components/TheEdit/TheEdit.jsx`, `IMPLEMENTATION.md`
+- **Known gaps:** None.
