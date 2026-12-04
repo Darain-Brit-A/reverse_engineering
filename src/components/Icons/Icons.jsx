@@ -94,3 +94,74 @@ export function CloseIcon(props) {
     </Icon>
   );
 }
+
+export function MapPinIcon(props) {
+  return (
+    <Icon size={18} {...props}>
+      <path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21Z" />
+      <circle cx="12" cy="9.5" r="2.5" />
+    </Icon>
+  );
+}
+
+export function PhoneIcon(props) {
+  return (
+    <Icon size={18} {...props}>
+      <path d="M5 3.5h3.2l1.6 4.2-2.1 1.4a11 11 0 0 0 5.2 5.2l1.4-2.1 4.2 1.6V17a2 2 0 0 1-2.2 2A15.5 15.5 0 0 1 3 5.7a2 2 0 0 1 2-2.2Z" />
+    </Icon>
+  );
+}
+
+export function MailIcon(props) {
+  return (
+    <Icon size={18} {...props}>
+      <rect x="3" y="5" width="18" height="14" rx="2" />
+      <path d="m3.5 6.5 8.5 6.5 8.5-6.5" />
+    </Icon>
+  );
+}
+
+export function ArrowRightIcon(props) {
+  return (
+    <Icon size={18} strokeWidth="2.2" {...props}>
+      <path d="M5 12h14M13 6l6 6-6 6" />
+    </Icon>
+  );
+}
+
+export function InstagramIcon(props) {
+  return (
+    <Icon size={18} {...props}>
+      <rect x="3" y="3" width="18" height="18" rx="5" />
+      <circle cx="12" cy="12" r="4" />
+      <circle cx="17.3" cy="6.7" r="0.6" fill="currentColor" stroke="none" />
+    </Icon>
+  );
+}
+
+// Twitter is now X, so this uses the X mark.
+export function TwitterIcon(props) {
+  return (
+    <Icon size={16} {...props}>
+      <path d="M4 4l16 16M20 4 4 20" />
+    </Icon>
+  );
+}
+
+export function YoutubeIcon(props) {
+  return (
+    <Icon size={18} {...props}>
+      <rect x="2.5" y="5.5" width="19" height="13" rx="4" />
+      <path d="m10 9 5 3-5 3V9Z" fill="currentColor" />
+    </Icon>
+  );
+}
+
+export function LinkedinIcon(props) {
+  return (
+    <Icon size={18} {...props}>
+      <rect x="3" y="3" width="18" height="18" rx="3" />
+      <path d="M8 10.5V16M8 7.5v.01M12 16v-5.5M12 13a2.5 2.5 0 0 1 5 0v3" />
+    </Icon>
+  );
+}

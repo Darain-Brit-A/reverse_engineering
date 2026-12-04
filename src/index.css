@@ -20,6 +20,15 @@
   --color-progress-end: #f97316;
   --scroll-progress-height: 3px;
 
+  /* Footer (black, on every page) */
+  --color-footer-bg: #000000;
+  --color-footer-text: #ffffff;
+  --color-footer-muted: #8e8e93;
+  --color-footer-surface: #1c1c1e;
+  --color-footer-border: #2c2c2e;
+  /* "nexora" spans roughly 3/4 of the viewport width at this size. */
+  --footer-wordmark-size: 25vw;
+
   /* Offers */
   --color-code-bg: #e5e5ea;
   --color-glass: rgb(255 255 255 / 0.55);

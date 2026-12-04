@@ -28,6 +28,10 @@ src/
 │   │   ├── SearchBar.jsx     # Search input (reused on desktop and mobile)
 │   │   ├── navData.js        # Shop categories and nav links
 │   │   └── Navbar.module.css
+│   ├── Footer/
+│   │   ├── Footer.jsx        # Black site-wide footer: newsletter, contact, link columns, wordmark
+│   │   ├── footerData.js     # Footer link columns, contact details, social links
+│   │   └── Footer.module.css
 │   ├── ScrollProgress/
 │   │   ├── ScrollProgress.jsx        # Purple → orange scroll progress bar on top of the navbar
 │   │   └── ScrollProgress.module.css
@@ -200,3 +204,34 @@ npm run build    # production build into dist/
   - The bar sits in the navbar, not in each page, so every page gets it without extra code.
 - **Files changed:** `src/components/ScrollProgress/ScrollProgress.jsx`, `src/components/ScrollProgress/ScrollProgress.module.css`, `src/components/Navbar/Navbar.jsx`, `src/index.css`, `IMPLEMENTATION.md`
 - **Known gaps:** the home page has no content yet, so it doesn't scroll and the bar stays empty there. It can be seen on pages that are taller than the screen. The team should compare the shades and thickness with the original.
+
+### 10. Black site-wide footer
+- **Date:** 2026-12-04
+- **What was built:** A black footer on every page, built from the team's description, from top to bottom:
+  1. **Newsletter ("The Drop"):** a 1cm horizontal dash plus the label **THE DROP**, then the large white headline **"One email a week."** Below that, one row with the grey line **"Only when it's worth it."** on the left, a **you@domain.com** email field to its right, and a **black arrow in a white circle** at the far right. A divider line runs under that row, then the grey fine print: *New launches, restocks and the occasional honest "skip this one". Unsubscribe at any time.*
+  2. **Four evenly spaced columns:**
+     - **Contact:** lavender location pin + "NEXORA HQ, Koramangala, Banglore 560034", lavender phone + "+91 1800-NEXORA", lavender mail + "support@nexora.com", then Instagram, Twitter, YouTube, and LinkedIn icons in white, each in a round bubble.
+     - **Shop:** Smartphone, Laptops, Headphones, Smartwatches, Tablets, Accessories.
+     - **Account:** Profile, Order, Wishlist, Cart, Sign in, Create account.
+     - **Company:** About, Contact, FAQ, Offers.
+  3. **Giant "nexora" wordmark** in white, about 3/4 of the page width.
+- **How it was implemented:**
+  - **Structure:** `Footer` renders a `<footer>`, added to `App.jsx` after `<main>`, so it's on every route. The newsletter is a `<section>` with an `<h2>`, and the email form has a visually hidden `<label>`, `type="email"`, `required`, and a submit `<button aria-label="Subscribe">`. The contact details use `<address>`. Phone and email are real `tel:` and `mailto:` links. Each link column is a `<nav aria-label>` with an `<h3>` and a `<ul>`. The wordmark is `aria-hidden`, since it's decorative.
+  - **Data:** column links, contact details, and social links live in `footerData.js`. Links reuse the teammate's `NavItemLink`, so **Offers** is a real router link to `/offers` (it turns white when you're on that page). The rest are `#` placeholders for now.
+  - **Styling:** all colours are new tokens in `src/index.css`: `--color-footer-bg #000`, `--color-footer-text #fff`, `--color-footer-muted #8e8e93` (grey), `--color-footer-surface`, and `--color-footer-border`. Following the description, everything after the headline is grey, while the symbols use lavender (contact icons, via `--color-lavender`) or white (social icons, arrow bubble). The dash is literally `width: 1cm`. The headline reuses `--font-size-title`. The four columns are a CSS grid of `repeat(4, minmax(0, 1fr))`, so they're evenly spaced. The wordmark size is a `--footer-wordmark-size: 25vw` token, so its width scales with the window. The footer has `overflow: hidden`, so it can never cause sideways scrolling.
+  - **Hover/focus:** grey links and contact links turn white on hover, social bubbles get a dark fill, and the arrow nudges right. While the email field is focused, the arrow bubble gets a lavender ring, since the field itself has no border.
+  - **Icons:** `MapPinIcon`, `PhoneIcon`, `MailIcon`, `ArrowRightIcon`, `InstagramIcon`, `TwitterIcon`, `YoutubeIcon`, and `LinkedinIcon` were added to `Icons.jsx` as inline SVG outlines (no icon library).
+  - **Responsive:** 2×2 columns at 900px and below. At 768px and below, the email field drops under "Only when it's worth it." and goes full width. A single column at 480px and below.
+- **Key decisions / assumptions:**
+  - The "large line break" is read as a thin divider line under the email row, with spacing around it, matching how "line break" was read on the Offers page (entry 6).
+  - The email field has no visible box. The divider line under the row acts as its underline.
+  - "Email symbol in purple" uses the same lavender as the other two contact icons, for consistency (AGENTS.md: lavender is `#5a70f0`). It can be split into a separate purple if the original differs.
+  - Twitter uses the X mark, since that's its current logo.
+  - The "THE DROP" label and dash are white, and the column headings (Shop / Account / Company) are grey, following "from here everything is in grey".
+  - Text is copied exactly as given, including "Smartphone" (singular), "Order", and "Banglore".
+  - The subscribe form doesn't send anything yet. The browser checks the email format, then nothing happens.
+- **Files changed:** `src/components/Footer/*`, `src/components/Icons/Icons.jsx`, `src/App.jsx`, `src/index.css`, `IMPLEMENTATION.md`
+- **Known gaps:**
+  - Not checked visually. Verified with a clean production build only. The team needs to compare it with the original at 1440px, 768px, and 375px.
+  - The wordmark width depends on the system font, so `25vw` is an estimate of "3/4 of the page". Adjust the token if it's too wide or narrow.
+  - The social links point to `#` placeholders.
