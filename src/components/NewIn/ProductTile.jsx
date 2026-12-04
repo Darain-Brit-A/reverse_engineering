@@ -1,39 +1,24 @@
-import {
-  AccessoriesIcon,
-  HeadphonesIcon,
-  HeartIcon,
-  LaptopIcon,
-  SmartphoneIcon,
-  SmartwatchIcon,
-  StarIcon,
-  TabletIcon,
-} from '../Icons/Icons';
+import { Link } from 'react-router-dom';
+import { HeartIcon, StarIcon } from '../Icons/Icons';
 import { useWishlist } from '../../wishlist/WishlistContext';
 import formatRupees from '../../utils/formatRupees';
 import AddButton from './AddButton';
 import styles from './NewIn.module.css';
 
-// Placeholder artwork until real product photos are added: a soft gradient with the category icon.
-const CATEGORY_ICONS = {
-  Accessories: AccessoriesIcon,
-  Headphones: HeadphonesIcon,
-  Laptops: LaptopIcon,
-  Smartphones: SmartphoneIcon,
-  Smartwatches: SmartwatchIcon,
-  Tablets: TabletIcon,
-};
+// The product's detail page.
+export const productHref = (product) => `/product/${product.id}`;
 
 export default function ProductTile({ product }) {
-  const PlaceholderIcon = CATEGORY_ICONS[product.category] ?? SmartphoneIcon;
   const { has, toggleItem } = useWishlist();
   const saved = has(product.id);
 
   return (
     <article className={styles.tile}>
       <div className={styles.tileImage}>
-        <div className={styles.placeholder} role="img" aria-label={`${product.name} (placeholder image)`}>
-          <PlaceholderIcon size={72} strokeWidth="1.2" />
-        </div>
+        {/* The photo opens the product page. It repeats the name link, so it's skipped by Tab. */}
+        <Link to={productHref(product)} className={styles.tileImageLink} tabIndex={-1} data-cursor="view">
+          <img src={product.image} alt={product.name} className={styles.tilePhoto} loading="lazy" />
+        </Link>
         {product.isNew && <span className={styles.newBadge}>NEW</span>}
         {/* The heart saves the product to the wishlist, or takes it out again. */}
         <button
@@ -56,7 +41,11 @@ export default function ProductTile({ product }) {
             <span className={styles.tileReviews}>({product.reviews})</span>
           </span>
         </div>
-        <h3 className={styles.tileName}>{product.name}</h3>
+        <h3 className={styles.tileName}>
+          <Link to={productHref(product)} className={styles.tileNameLink}>
+            {product.name}
+          </Link>
+        </h3>
         <div className={styles.tileFooter}>
           <div>
             <p className={styles.tilePrice}>{formatRupees(product.price)}</p>

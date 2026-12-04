@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import FilterSidebar from '../../components/NewIn/FilterSidebar';
+import Pagination from '../../components/NewIn/Pagination';
 import ProductTile from '../../components/NewIn/ProductTile';
 import SortMenu from '../../components/NewIn/SortMenu';
 import { SearchIcon } from '../../components/Icons/Icons';
@@ -8,6 +9,7 @@ import {
   BRANDS,
   CATEGORIES,
   DEFAULT_FILTERS,
+  PAGE_SIZE,
   PRODUCTS,
   RATINGS,
   SORT_OPTIONS,
@@ -35,8 +37,22 @@ export default function NewInPage() {
   }, [urlCategory]);
   const [search, setSearch] = useState('');
   const [sortId, setSortId] = useState(SORT_OPTIONS[0].id);
+  const [page, setPage] = useState(1);
 
   const visible = selectProducts(PRODUCTS, applied, search, sortId);
+  const pageCount = Math.max(1, Math.ceil(visible.length / PAGE_SIZE));
+  const currentPage = Math.min(page, pageCount);
+  const pageItems = visible.slice((currentPage - 1) * PAGE_SIZE, currentPage * PAGE_SIZE);
+
+  // New filters, search or sort start again from page 1.
+  useEffect(() => {
+    setPage(1);
+  }, [applied, search, sortId]);
+
+  function goToPage(next) {
+    setPage(next);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
 
   function resetFilters() {
     setDraft(DEFAULT_FILTERS);
@@ -86,13 +102,16 @@ export default function NewInPage() {
         />
 
         {visible.length > 0 ? (
-          <ul className={styles.grid}>
-            {visible.map((product) => (
-              <li key={product.id}>
-                <ProductTile product={product} />
-              </li>
-            ))}
-          </ul>
+          <div>
+            <ul className={styles.grid}>
+              {pageItems.map((product) => (
+                <li key={product.id}>
+                  <ProductTile product={product} />
+                </li>
+              ))}
+            </ul>
+            <Pagination page={currentPage} pageCount={pageCount} onChange={goToPage} />
+          </div>
         ) : (
           <p className={styles.empty}>No products match your filters.</p>
         )}

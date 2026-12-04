@@ -53,6 +53,17 @@
   background: var(--color-lavender);
 }
 
+/* data-cursor-size="large": an even bigger bubble with a bigger label (the product photo's "ZOOM"). */
+.ring[data-mode='view'][data-size='large'] {
+  width: var(--cursor-ring-size-large);
+  height: var(--cursor-ring-size-large);
+}
+
+.ring[data-size='large'] .label {
+  font-size: var(--font-size-md);
+  letter-spacing: 0.12em;
+}
+
 /* The small dot hides inside the solid bubble. */
 .dot[data-mode='view'] {
   opacity: 0;

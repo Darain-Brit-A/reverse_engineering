@@ -1,64 +1,14 @@
-// Catalogue shown on the New in page, newest first. More products will be added later.
-export const PRODUCTS = [
-  {
-    id: 'oneplus-buds-pro-2',
-    brand: 'OnePlus',
-    name: 'OnePlus Buds Pro 2',
-    category: 'Headphones',
-    rating: 4.5,
-    reviews: 287,
-    price: 9999,
-    mrp: 11999,
-    isNew: true,
-  },
-  {
-    id: 'apple-iphone-16',
-    brand: 'Apple',
-    name: 'Apple iPhone 16',
-    category: 'Smartphones',
-    rating: 4.7,
-    reviews: 456,
-    price: 79900,
-    mrp: 89900,
-    isNew: true,
-  },
-  {
-    id: 'samsung-galaxy-s25-plus',
-    brand: 'Samsung',
-    name: 'Samsung Galaxy S25+',
-    category: 'Smartphones',
-    rating: 4.7,
-    reviews: 213,
-    price: 99999,
-    mrp: 109999,
-    isNew: true,
-  },
-  {
-    id: 'oneplus-13',
-    brand: 'OnePlus',
-    name: 'OnePlus 13',
-    category: 'Smartphones',
-    rating: 4.7,
-    reviews: 194,
-    price: 69999,
-    mrp: 79999,
-    isNew: true,
-  },
-  {
-    id: 'iphone-16-pro-max',
-    brand: 'Apple',
-    name: 'iPhone 16 Pro Max',
-    category: 'Smartphones',
-    rating: 4.9,
-    reviews: 342,
-    price: 134900,
-    mrp: 149900,
-    isNew: true,
-  },
-];
+import { PRODUCTS } from '../../data/products';
+
+// The catalogue's products live in src/data/products.js (shared with the product page).
+export { PRODUCTS };
+
+// Products per page: 4 rows of 3.
+export const PAGE_SIZE = 12;
 
 export const CATEGORIES = ['Accessories', 'Headphones', 'Laptops', 'Smartphones', 'Smartwatches', 'Tablets'];
-export const BRANDS = ['Apple', 'Bose', 'Dell', 'OnePlus', 'Samsung'];
+// Every brand in the catalogue, A to Z.
+export const BRANDS = [...new Set(PRODUCTS.map((product) => product.brand))].sort();
 export const RATINGS = [4, 3, 2];
 
 export const SORT_OPTIONS = [

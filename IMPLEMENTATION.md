@@ -20,7 +20,10 @@ src/
 ├── main.jsx                  # React entry point (wraps App in BrowserRouter)
 ├── App.jsx                   # Page layout: navbar + routed <main>
 ├── assets/
-│   └── categories/           # The 6 category photos (free Unsplash photos, credits in entry 59)
+│   ├── categories/           # The 6 category photos (free Unsplash photos, credits in entry 59)
+│   └── products/             # One photo per catalogue product (free Unsplash photos, credits in entry 74)
+├── data/
+│   └── products.js           # All 24 catalogue products: prices, photo, colours, specs, reviews, 3D model
 ├── index.css                 # Design tokens (colours, spacing, fonts) and base styles
 ├── components/
 │   ├── BubbleCursor/
@@ -116,9 +119,19 @@ src/
 │   │   ├── PriceInput.jsx    # Min/Max box with press-and-hold up/down triangles
 │   │   ├── RatingFilter.jsx  # "4 Stars & Above" options with lavender selected state
 │   │   ├── SortMenu.jsx      # "Newest First" sort dropdown
-│   │   ├── ProductTile.jsx   # Catalogue card: placeholder image, NEW, heart, rating, price
+│   │   ├── ProductTile.jsx   # Catalogue card: photo (links to the product page), NEW, heart, rating, price
 │   │   ├── AddButton.jsx     # "+ Add" → spinner → green "Added"
+│   │   ├── Pagination.jsx    # ‹ 1 2 › page buttons under the grid
 │   │   └── NewIn.module.css
+│   ├── Product/
+│   │   ├── ProductGallery.jsx   # Big rounded photo box (ZOOM cursor, full-screen on click) + Photo / 3D switch
+│   │   ├── ProductViewer3D.jsx  # The 3D view: simple model in the chosen colour, "Open up" spreads its parts
+│   │   ├── productModels.js     # The parts of each simple 3D model (phone, laptop, watch, ...)
+│   │   ├── ProductInfo.jsx      # Brand, name, stars, price, colour, quantity, stock, Add to cart / Buy now
+│   │   ├── StarRating.jsx       # Grey stars with yellow ones filled to the rating
+│   │   ├── ProductSpecs.jsx     # "Technical specifications"
+│   │   ├── ProductReviews.jsx   # "Customer reviews"
+│   │   └── Product.module.css
 │   └── PcBuilder/
 │       ├── PartSlot.jsx      # Sidebar slot (Processor, Motherboard, ...) with green tick
 │       ├── ProductCard.jsx   # Selectable product card in the middle grid
@@ -169,8 +182,10 @@ src/
     │   └── HomePage.module.css
     ├── NewIn/
     │   ├── NewInPage.jsx     # /new-in page: header, search, sort, sidebar + product grid
-    │   ├── newInData.js      # Products, filter options, sort options, filtering/sorting
+    │   ├── newInData.js      # Filter and sort options, page size, filtering/sorting (products come from data/)
     │   └── NewInPage.module.css
+    ├── Product/
+    │   └── ProductPage.jsx   # /product/:id: gallery + details, then specs and reviews
     ├── Offers/
     │   ├── OffersPage.jsx    # /offers page
     │   ├── offersData.js     # Offer content (titles, codes, minimum orders)
@@ -191,6 +206,7 @@ src/
 | `/`       | Home (3D hero carousel)       |
 | `/new-in` | Explore Catalogue (New in)    |
 | `/offers` | Deals & Promotions (Offers)   |
+| `/product/:id` | One product: photo / 3D, details, specs, reviews |
 | `/pc-builder` | Build your PC (PC Builder) |
 | `/cart` | Your cart (items + order summary) |
 | `/checkout` | Checkout: 4 steps (customer details, shipping address, delivery method, simulated payment) |
@@ -1568,4 +1584,108 @@ npm run build    # production build into dist/
     - hovering Laptops showing "02 / 06 | Laptops | Browse collection"
     - a photo click opening `/new-in?category=Laptops` and closing the dropdown
     - no console errors
+  - Not compared with the original yet.
+
+### 74. 24-product catalogue with photos and pages, and a product detail page with a 3D "Open up" view
+- **Date:** 2026-12-04
+- **What was built:**
+  - The Explore Catalogue (New in) page now lists the team's 24 products in the same tile format, 12 per page (4 rows of 3) over 2 pages, and every filter, search, and sort works on all of them.
+  - A new product detail page opens when a product's photo or name is clicked.
+- **How it was implemented:**
+  - **Data (`src/data/products.js`):**
+    - One shared list of all 24 products, used by the catalogue and the product page.
+    - Each product has: brand, name, category, rating, review count, price, previous price, NEW flag, photo, a short description, colour options (name and swatch colour), units in stock, six technical specifications, three short customer reviews, and which simple 3D model to show.
+    - The five products the team had already set (OnePlus Buds Pro 2, iPhone 16, Galaxy S25+, OnePlus 13, iPhone 16 Pro Max) keep their prices, ratings, and review counts. Every other value was made up to look realistic.
+    - The order is newest first, so "Newest First" keeps it.
+    - `newInData.js` now re-exports the products from there.
+    - `BRANDS` is now worked out from the products, so Sony appears in the Brand filter.
+  - **Pagination:**
+    - `NewInPage` shows 12 of the filtered products at a time.
+    - `Pagination.jsx` draws ‹ 1 2 › pill buttons under the grid: the current page is black, the arrows are faded at the ends, and the buttons are hidden when everything fits on one page.
+    - Changing filters, search, or sort goes back to page 1. Changing page scrolls smoothly to the top.
+    - The "Showing X of Y" line still counts every match.
+  - **Tiles:**
+    - `ProductTile` shows the product photo (`object-fit: cover`) in place of the gradient placeholder. The side-to-side tilt on hover now applies to the photo.
+    - The photo and the name link to `/product/<id>`.
+    - The heart, Add button, and everything else are unchanged.
+  - **Product page (`/product/:id`, `ProductPage.jsx`):**
+    - A breadcrumb (Catalogue / category / name), then two columns.
+    - Below the columns: "Technical specifications" (a two-column label/value list) and "Customer reviews" (a big average, the stars, "Based on N customer reviews", then three review cards with an initial avatar, name, date, stars, and text), each in a white rounded box.
+    - An unknown id shows "Product not found" with a link back.
+  - **Left column (`ProductGallery`):**
+    - A big square white box with large rounded corners. It sticks while the right side scrolls.
+    - Over the photo the shared bubble cursor becomes a bigger (120px) lavender bubble saying "ZOOM". `BubbleCursor` gained an opt-in `data-cursor-size="large"` for this; other bubbles are unchanged.
+    - Clicking opens the photo full screen on a dark backdrop. Clicking anywhere, the ✕, or Escape closes it.
+    - Under the box, a "Photo | 3D" pill switch.
+  - **3D view (`ProductViewer3D`, `productModels.js`):**
+    - Reuses three.js, @react-three/fiber, and drei, as the PC Builder does. No new libraries.
+    - The 3D code loads only when someone first presses "3D", so the page itself stays light.
+    - Each product type (phone, tablet, foldable, laptop, watch, headphones, earbuds, monitor/TV, controller, charger, SSD, puck for the AirTag and MagSafe) is a list of simple boxes, cylinders, spheres, and rings.
+    - The outer body takes the colour picked on the page. Inner parts use fixed looks: a green circuit board, a grey battery, a dark screen, and metal.
+    - The model turns slowly by itself and can be dragged round.
+    - "Open up" (black pill, lavender when on) eases every part out to its own "exploded" offset to show the components, and "Close up" puts them back.
+    - Large models are scaled down so they fit the box when opened.
+  - **Right column (`ProductInfo`):**
+    - The brand in grey capitals, then the name in big bold black.
+    - Five stars: grey stars with yellow ones laid over them, clipped to the rating, so 4.8 shows 4.8 yellow stars. Then the rating and "(N customer reviews)", which jumps to the reviews.
+    - A thin line, then the price in big bold, the previous price struck through in grey, and "+18% GST at checkout" (the rate comes from the cart's `GST_RATE`).
+    - Another thin line, then the description.
+    - Colour swatches (round, with a black ring on the chosen one, its name next to "Colour:").
+    - A − / + quantity stepper (1 to the cart's maximum of 10, or the stock if lower), and availability: a green "In stock", or orange "Only N left" at 10 or fewer.
+    - Two big buttons side by side:
+      - **Add to cart** (black): adds the product with the chosen colour and quantity to the shared cart, and turns green with "Added to cart" for a moment.
+      - **Buy now** (white with a black outline, filling black on hover): adds the product, then opens `/checkout`.
+    - Three smaller white boxes side by side, each with an outline icon (`TruckIcon`, `ShieldIcon`, and `ReturnIcon`, all new), a bold title, and a grey line: "Express shipping", "1 year warranty", "Easy returns".
+  - **Responsive:** below 900px the page stacks into one column (photo first), and the specs and reviews go to one column. Below 480px the three service boxes stack.
+- **Key decisions:**
+  - Team answers (Rule 3):
+    - **Pictures:** one free Unsplash photo per product, downloaded with the team's approval.
+    - **Pages:** 2 pages of 12.
+    - **Category:** the PS5 controller, AirTag, SSD, both chargers, the monitor, and the TV all go under **Accessories**. The six categories stay.
+    - **Zoom:** hovering shows the ZOOM bubble; clicking opens the photo full screen, and clicking again closes it.
+  - Assumptions (minor, decided without asking):
+    - The product page lives at `/product/<id>`.
+    - "Add to cart" uses the existing cart, and the cart line remembers the colour.
+    - "Buy now" adds the product, then goes to checkout.
+    - The 3D models are simple shapes, not accurate (as the team said). The "Open up" parts are generic (screen, battery, board, back glass, camera, and so on), not the real components.
+    - The "Samsung Z Fold" is listed as the Galaxy Z Fold6, the "Samsung EVO Plus 2TB SSD" as the 990 EVO Plus 2TB, and the "Dell UltraSharp 32" 4K monitor" with that name.
+    - "+18% GST at checkout" is shown as asked. Note that the cart treats prices as already including GST (entry 66), so the two texts disagree; the team should decide which is right.
+    - Express shipping, warranty, and returns texts ("Delivered in 1–3 days", "Brand warranty included", "7-day replacement") are made up.
+    - The old gradient placeholder colours (`--color-placeholder-from/to`) were removed, since every product now has a photo.
+  - **Photos** (`src/assets/products/`): all free under the Unsplash License, no attribution required.
+    - Credits:
+      - `ps5-dualsense`: User_Pascal (yc5Z3xNlyUw)
+      - `galaxy-z-fold`: 2H Media (6zbamWUdlmI)
+      - `airtag`: Onur Binay (AA7F4FBpuUg)
+      - `oneplus-buds-pro-2`: Behnam Norouzi (XGIulH5L8lU)
+      - `samsung-ssd`: Behnam Norouzi (NrgmyTkyKC4)
+      - `dell-monitor`: Ales Nesetril (ZYtZqoG4iCY)
+      - `sony-tv`: Prydumano Design (AL9YkVEHc3U)
+      - `sony-wf-1000xm5`: Onur Binay (-u4MXDy27SI)
+      - `samsung-65w-charger`: Obi (UZzcM8NUPLI)
+      - `magsafe-charger`: James Yarema (MVin7poIsoM)
+      - `galaxy-tab-s10-ultra`: Yahdi Romelo (Pn9t7RNZYVw)
+      - `galaxy-watch-7`: Daniel Romero (COvwQWG2XMc)
+      - `bose-qc45`: Robert Torres (_tVTdeeLreA)
+      - `dell-xps-15`: Rohan Krishnan (d8kp7EPgAmQ)
+      - `oneplus-13`: AltumCode (vSKwFA6OnrM)
+      - `galaxy-s25-ultra`: Amanz (tp0LCOGHe7o)
+      - `iphone-16-pro-max`: Amanz (LqMK_dwsaxs)
+    - Six products reuse the category photos (entry 65): iPhone 16 (smartphones), MacBook Pro (laptops), Sony WH-1000XM6 (headphones), Apple Watch (smartwatches), iPad Pro (tablets), and AirPods Pro (accessories).
+    - The photo downloaded for the Galaxy S25+ turned out to be a leaf, so it was deleted, and the S25+ uses the S25 Ultra photo.
+    - The photos show similar devices, not always the exact model.
+- **Files changed:** `src/data/products.js`, `src/assets/products/*`, `src/pages/NewIn/newInData.js`, `src/pages/NewIn/NewInPage.jsx`, `src/components/NewIn/ProductTile.jsx`, `src/components/NewIn/Pagination.jsx`, `src/components/NewIn/NewIn.module.css`, `src/components/Product/*`, `src/pages/Product/ProductPage.jsx`, `src/App.jsx`, `src/components/BubbleCursor/BubbleCursor.jsx`, `src/components/BubbleCursor/BubbleCursor.module.css`, `src/components/Icons/Icons.jsx`, `src/index.css`, `IMPLEMENTATION.md`
+- **Known gaps:**
+  - Some photos only roughly match their product (similar devices), and the S25+ shares the S25 Ultra's photo.
+  - The 3D models are rough stand-ins.
+  - The "+18% GST at checkout" text disagrees with the cart's GST-included prices (see above).
+  - The Cart (and the Wishlist, which reuses its picture) still shows the category photo for each item, not the product's own photo.
+  - Checked in headless Chrome at 1440×900:
+    - 24 products on 2 pages of 12, page 2 working, and the Accessories filter showing 7 products with no page buttons
+    - Sony, Bose, and Dell in the Brand filter
+    - a tile opening its product page
+    - the 120px ZOOM bubble, full-screen open and close
+    - colour and quantity changes, the 3D canvas, and Open up / Close up for all 12 model types
+    - Add to cart storing the colour and quantity, and Buy now going to `/checkout`
+    - an unknown product, no sideways scroll at 375px, and no console errors
   - Not compared with the original yet.
