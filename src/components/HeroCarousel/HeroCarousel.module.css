@@ -9,7 +9,7 @@
 
   position: relative;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
   align-items: center;
   gap: var(--space-6);
   height: 50vh;
@@ -107,7 +107,8 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  perspective: 1200px;
+  /* A longer perspective magnifies the front card less, so the big ring fits its column. */
+  perspective: 1800px;
 }
 
 /* Glowing lavender ellipse on the "floor" below the floating ring. */
@@ -115,7 +116,7 @@
   position: absolute;
   left: 50%;
   bottom: 6%;
-  width: calc(var(--ring-radius) * 2.2);
+  width: calc(var(--ring-radius) * 2.1);
   height: calc(var(--ring-radius) * 0.45);
   transform: translateX(-50%);
   border: 2px solid var(--color-lavender);

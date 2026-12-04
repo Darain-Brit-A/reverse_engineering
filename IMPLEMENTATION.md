@@ -577,6 +577,7 @@ npm run build    # production build into dist/
   - Tablet (≤900px): 190×330px cards, 250px radius. Phone stage (≤768px): 480px tall.
   - Small phones (≤480px): 140×245px cards, 180px radius, 370px stage.
   - The lavender floor ring is sized from `--ring-radius`, so it grew automatically.
+  - **Making it fit:** a 1440×900 headless-Chrome screenshot showed the bigger ring was cut off at the right edge. To fix that, the hero grid changed from `1fr / 1.2fr` to `1fr / 1.4fr` (more room for the carousel), the stage `perspective` went from 1200px to **1800px** (the front card is magnified less), and the floor ring went from 2.2× to 2.1× the radius. A second screenshot confirmed the whole ring, floor ring included, fits inside the window with space on both sides.
 - **Key decisions:** cards were scaled up about 22% in both directions, keeping their tall portrait shape.
 - **Files changed:** `src/components/HeroCarousel/HeroCarousel.module.css`, `IMPLEMENTATION.md`
-- **Known gaps:** the team should compare the card size with the original. Not checked visually, only with a clean production build.
+- **Known gaps:** the team should compare the card size with the original. Checked at 1440×900 only, not yet at tablet or phone widths.
