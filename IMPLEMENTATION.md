@@ -23,6 +23,10 @@ src/
 │   ├── BubbleCursor/
 │   │   ├── BubbleCursor.jsx  # Site-wide lavender dot + trailing ring cursor
 │   │   └── BubbleCursor.module.css
+│   ├── HeroCarousel/
+│   │   ├── HeroCarousel.jsx  # Home hero: cycling texts + 3D ring of 6 images
+│   │   ├── carouselData.js   # The 6 slides (text, image, placeholder gradient)
+│   │   └── HeroCarousel.module.css
 │   ├── Icons/Icons.jsx       # Inline SVG icons
 │   ├── Navbar/
 │   │   ├── Navbar.jsx        # Top navigation bar + mobile hamburger panel
@@ -45,6 +49,8 @@ src/
 ├── hooks/
 │   └── useInView.js          # True while an element (by id) is visible on screen
 └── pages/
+    ├── Home/
+    │   └── HomePage.jsx      # / page
     └── Offers/
         ├── OffersPage.jsx    # /offers page
         ├── offersData.js     # Offer content (titles, codes, minimum orders)
@@ -55,7 +61,7 @@ src/
 
 | Path      | Page                          |
 |-----------|-------------------------------|
-| `/`       | Home (empty for now)          |
+| `/`       | Home (3D hero carousel)       |
 | `/offers` | Deals & Promotions (Offers)   |
 
 ### How to run
@@ -275,3 +281,23 @@ npm run build    # production build into dist/
   - No library was added. It's plain React + CSS.
 - **Files changed:** `src/components/BubbleCursor/BubbleCursor.jsx`, `src/components/BubbleCursor/BubbleCursor.module.css`, `src/App.jsx`, `src/index.css`, `IMPLEMENTATION.md`
 - **Known gaps:** not checked visually, only with a clean production build. The team should compare the sizes, the lag, and the hover growth with the original. In text fields the I-beam cursor is hidden too, but the blinking text caret still shows where you're typing.
+
+### 13. Home page: 3D carousel hero
+- **Date:** 2026-12-04
+- **What was built:** The first section of the home page, **half the screen tall**. On the **left**, a column of 6 texts **cycles upward**, one at a time. On the **right**, a **3D ring of 6 images** turns in sync, so the image matching the current text is always at the front. **Clicking an image** spins the ring to bring it to the front, and its text slides into the centre.
+- **How it was implemented:**
+  - **Page:** new `HomePage` at `src/pages/Home/HomePage.jsx`, wired to the `/` route in `App.jsx`, which used to render nothing. It renders the new `HeroCarousel` component.
+  - **One counter drives both sides:** `HeroCarousel` keeps a single `step` number. The active slide is `step` wrapped into 0–5. `step` keeps counting up instead of wrapping, so the ring always keeps spinning the same way and never rewinds backwards from slide 6 to slide 1. Clicking slide `i` adds the shortest difference (−3…+2), so the ring turns the short way round.
+  - **Auto-advance:** `setInterval` adds 1 to `step` every 3 seconds. It pauses while the mouse is over the section or keyboard focus is inside it, so it doesn't move away while someone is clicking.
+  - **3D ring:** the stage has `perspective: 1100px`. The ring is a `transform-style: preserve-3d` box the size of one card. Each card is placed with `rotateY(i × 60°) translateZ(260px)`, so the six cards form a circle. The ring itself is `rotateX(-6deg) rotateY(−step × 60°)`: the slight tilt makes it read as a ring, and the rotation brings the active card to the front. The rotation is a 700ms ease-out (`--transition-carousel` token). Cards at the back are dimmed to 55% opacity, and the active card is fully opaque.
+  - **Text wheel:** each text is absolutely positioned at `translateY(offset × line height)`, where `offset` is its distance from the active text (0 = centre, 1 = below, −1 = above). When `step` increases, every offset drops by one, so all the texts glide **up** together and the next one rises into the centre. The active text is full opacity in lavender, its neighbours above and below are faint (30%), and the rest are invisible. A CSS `mask-image` fades the top and bottom edges. The text that wraps from the top back to the bottom stays invisible the whole time, so you never see it jump.
+  - **Clickable:** cards and texts are real `<button>`s. Cards have `aria-label="Show <name>"` and `aria-current` on the active one. The text list is `aria-live="polite"`, so screen readers announce the new category.
+  - **Placeholders:** the 6 slides live in `carouselData.js` as gradient cards labelled with the shop categories. To use real images, drop the files into `public/carousel/` and set `image: '/carousel/<file>'` on each slide. The `<img>` then fills the card (`object-fit: cover`).
+  - **Responsive:** smaller cards and radius at 900px and below. At 768px and below, the text moves above the ring and the section grows to fit instead of being half the screen tall. Even smaller cards at 480px and below. The section has `overflow: hidden`, so the ring can't cause sideways scrolling.
+  - **Reduced motion:** if the OS setting is on, the ring and texts switch instantly instead of animating.
+- **Key decisions:**
+  - Team answers (Rule 3): **rotating ring** style, **placeholders for now**, and this movement: texts on the left cycle upward in sync with the images, and clicking an image brings it to the front with its text.
+  - Assumptions: the 6 texts weren't given, so the placeholder texts are the shop categories (Smartphones … Accessories). The cycle speed is 3 seconds. It pauses on hover. Clicking a faint text also jumps to it. No arrows or drag, since they weren't described.
+  - No 3D or carousel library. It's pure CSS 3D transforms plus a small React state.
+- **Files changed:** `src/components/HeroCarousel/*`, `src/pages/Home/HomePage.jsx`, `src/App.jsx`, `src/index.css`, `IMPLEMENTATION.md`
+- **Known gaps:** the real texts and images are still needed from the team. Not checked visually, only with a clean production build. The team should compare the card size, ring spacing, tilt, cycle speed, and text style with the original.

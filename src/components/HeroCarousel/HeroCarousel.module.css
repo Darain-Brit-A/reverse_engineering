@@ -1,0 +1,173 @@
+/* Half of the screen height, split into text (left) and 3D ring (right). */
+.hero {
+  --card-width: 200px;
+  --card-height: 260px;
+  /* Distance from the ring's centre to each card: wide enough that 6 cards don't overlap. */
+  --ring-radius: 260px;
+  --text-line: 4.5rem;
+
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+  align-items: center;
+  gap: var(--space-6);
+  height: 50vh;
+  min-height: 380px;
+  max-width: var(--content-max-width);
+  margin: 0 auto;
+  padding: 0 var(--space-6);
+  overflow: hidden;
+}
+
+/* ---------- Text wheel ---------- */
+
+.textColumn {
+  position: relative;
+  height: calc(var(--text-line) * 3);
+  /* Fade the texts out towards the top and bottom edges. */
+  mask-image: linear-gradient(transparent, #000 30%, #000 70%, transparent);
+}
+
+.textWheel {
+  position: relative;
+  height: 100%;
+}
+
+.textItem {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  height: var(--text-line);
+  display: flex;
+  align-items: center;
+  /* Each text sits one line above/below the centre according to its offset. */
+  transform: translateY(calc(-50% + var(--offset) * var(--text-line)));
+  opacity: 0;
+  transition:
+    transform var(--transition-carousel),
+    opacity var(--transition-carousel);
+}
+
+.textItem[data-near='true'] {
+  opacity: 0.3;
+}
+
+.textItem[data-active='true'] {
+  opacity: 1;
+}
+
+.textButton {
+  padding: 0;
+  background: none;
+  border: 0;
+  color: var(--color-page-text);
+  font-size: clamp(2rem, 4.5vw, 3.5rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.textItem[data-active='true'] .textButton {
+  color: var(--color-lavender);
+}
+
+/* ---------- 3D ring ---------- */
+
+.stage {
+  position: relative;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  perspective: 1100px;
+}
+
+.ring {
+  position: relative;
+  width: var(--card-width);
+  height: var(--card-height);
+  transform-style: preserve-3d;
+  /* Slight downward tilt so it reads as a ring, then spin to the active card. */
+  transform: rotateX(-6deg) rotateY(var(--ring-rotation));
+  transition: transform var(--transition-carousel);
+}
+
+.card {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: flex-end;
+  padding: var(--space-4);
+  overflow: hidden;
+  background: linear-gradient(150deg, var(--card-from), var(--card-to));
+  border: 0;
+  border-radius: var(--radius-lg);
+  box-shadow: 0 20px 40px rgb(0 0 0 / 0.18);
+  color: var(--color-white);
+  cursor: pointer;
+  /* Place each card around the circle. */
+  transform: rotateY(var(--card-angle)) translateZ(var(--ring-radius));
+  opacity: 0.55;
+  transition: opacity var(--transition-carousel);
+}
+
+.card[data-active='true'] {
+  opacity: 1;
+}
+
+.cardImage {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.cardLabel {
+  position: relative;
+  font-size: var(--font-size-lg);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: 900px) {
+  .hero {
+    --card-width: 150px;
+    --card-height: 200px;
+    --ring-radius: 190px;
+  }
+}
+
+@media (max-width: 768px) {
+  .hero {
+    --text-line: 3rem;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
+    gap: var(--space-4);
+    height: auto;
+    min-height: 0;
+    padding: var(--space-6) var(--space-4);
+  }
+
+  .stage {
+    height: 280px;
+  }
+}
+
+@media (max-width: 480px) {
+  .hero {
+    --card-width: 120px;
+    --card-height: 160px;
+    --ring-radius: 150px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .textItem,
+  .ring,
+  .card {
+    transition: none;
+  }
+}
