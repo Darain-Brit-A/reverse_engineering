@@ -1,14 +1,23 @@
-/* The whole home page is black "space" with stars behind the content. */
 .home {
-  position: relative;
   min-height: calc(100vh - var(--nav-height));
+}
+
+/* Black space with stars behind the hero. */
+.space {
+  position: relative;
   background: var(--color-space-bg);
   color: var(--color-white);
   overflow: hidden;
 }
 
-/* Content sits above the starfield. */
-.home > :not(:first-child) {
+/* The hero sits above the starfield. */
+.space > :not(:first-child) {
   position: relative;
   z-index: 1;
+}
+
+/* Everything below the outlined nexora is on a white page. */
+.light {
+  background: var(--color-light-bg);
+  color: var(--color-light-text);
 }

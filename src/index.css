@@ -85,6 +85,11 @@
 
   /* Home page: black space with stars */
   --color-space-bg: #000000;
+  /* White part of the home page, below the outlined nexora */
+  --color-light-bg: #ffffff;
+  --color-light-text: #0a0a0a;
+  --color-light-muted: #6e6e73;
+  --color-light-line: rgb(0 0 0 / 0.12);
   --hero-wordmark-size: 22vw;
   /* Scrolling text rows under the hero */
   --marquee-font-size: clamp(3rem, 8vw, 7rem);

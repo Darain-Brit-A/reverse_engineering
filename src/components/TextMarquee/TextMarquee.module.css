@@ -43,7 +43,7 @@
   align-items: center;
   gap: var(--marquee-gap);
   padding-right: var(--marquee-gap);
-  color: var(--color-white);
+  color: var(--color-light-text);
   font-size: var(--marquee-font-size);
   font-weight: 700;
   letter-spacing: -0.03em;

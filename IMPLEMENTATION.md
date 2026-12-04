@@ -48,6 +48,10 @@ src/
 │   │   ├── WhyNexora.jsx     # "— why nexora" label (left 1/4) + big heading (right 3/4)
 │   │   ├── whyNexoraData.js  # Label and heading text (heading is a placeholder for now)
 │   │   └── WhyNexora.module.css
+│   ├── WhyPoints/
+│   │   ├── WhyPoints.jsx     # Faint 3/4 line + four divisions separated by faint lines
+│   │   ├── whyPointsData.js  # Title and text of each division (placeholders for now)
+│   │   └── WhyPoints.module.css
 │   ├── Starfield/
 │   │   ├── Starfield.jsx     # Black space background with twinkling stars
 │   │   └── Starfield.module.css
@@ -647,3 +651,22 @@ npm run build    # production build into dist/
   - The extra space under the section (`padding-bottom` of 128px) separates it from the footer.
 - **Files changed:** `src/components/WhyNexora/*`, `src/pages/Home/HomePage.jsx`, `src/index.css`, `IMPLEMENTATION.md`
 - **Known gaps:** real heading text. The team should compare the heading size, the label's position, and the spacing with the original. Checked in a 1440px headless-Chrome screenshot only, not at phone width.
+
+### 34. White page below the hero, faint 3/4 line and four divisions
+- **Date:** 2026-12-04
+- **What was built:**
+  - **From just below the outlined "nexora", the whole home page is white.** The black starfield now covers only the hero (the 3D carousel and the outlined "nexora").
+  - Under the "why nexora" section, a **faint line across the right 3/4** of the page.
+  - Under that line, **four divisions**, each separated from the next by a faint line.
+- **How it was implemented:**
+  - **White section:** `HomePage` is now split in two. A `.space` wrapper (black, white text, `overflow: hidden`) holds `Starfield` and `HeroCarousel`. A `.light` wrapper (`--color-light-bg: #fff`, dark text) holds `TextMarquee`, `WhyNexora`, and `WhyPoints`. The starfield is positioned inside `.space`, so the stars stop at the bottom of the hero instead of covering the whole page. New tokens in `src/index.css`: `--color-light-bg`, `--color-light-text` (`#0a0a0a`), `--color-light-muted` (`#6e6e73`), and `--color-light-line` (a faint `rgb(0 0 0 / 0.12)`).
+  - **Colours that flipped:** the scrolling marquee text and the "why nexora" heading went from white to `--color-light-text`, so they read on white. The lavender sparkles and the lavender "why nexora" label are unchanged. The "why nexora" section's bottom padding was trimmed, since the line below now sets the spacing.
+  - **`WhyPoints` component:** uses the same `1fr / 3fr` grid as the "why nexora" section, with the content in the right column (`grid-column: 2`), so the line and the divisions line up exactly with the heading above. A `<hr>` draws the faint line across the top. Below it, an `<ol>` has four `<li>` rows, each with `border-bottom` of the same faint line, so there's a line above every division and one under each. Each row has a lavender number (01–04), a bold title, and a grey description, in a three-column grid (`72px / 1fr / 1.2fr`).
+  - **Phones (≤768px):** one column. The number and title sit side by side, and the description goes underneath.
+  - **Content:** the rows' titles and descriptions live in `whyPointsData.js`.
+- **Key decisions / assumptions:**
+  - **"4 divisions" was read as four stacked rows**, separated by horizontal lines, matching the other line breakers on the site. If the original has four side-by-side columns separated by vertical lines, this needs changing.
+  - **The content is placeholder.** Titles: Every brand, one shop / Honest picks / Fair prices / Build your own PC, each with a one-line description. The real text is needed from the team.
+  - "Entire page becomes white" was read as everything below the outlined "nexora". The footer stays black, and the navbar stays black on the home page.
+- **Files changed:** `src/components/WhyPoints/*`, `src/pages/Home/HomePage.jsx`, `src/pages/Home/HomePage.module.css`, `src/components/TextMarquee/TextMarquee.module.css`, `src/components/WhyNexora/WhyNexora.module.css`, `src/index.css`, `IMPLEMENTATION.md`
+- **Known gaps:** real text for the four divisions, and confirmation of rows vs columns. The team should compare the line fade, row spacing, and number style with the original. Checked in a 1440px headless-Chrome screenshot only (the top three rows are visible in it), not at phone width.

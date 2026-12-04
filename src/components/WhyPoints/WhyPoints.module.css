@@ -1,0 +1,78 @@
+/* Same 1/4 + 3/4 grid as the "why nexora" section above, with the left quarter left empty. */
+.points {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 3fr);
+  gap: var(--space-6);
+  max-width: var(--content-max-width);
+  margin: 0 auto;
+  padding: 0 var(--space-6) calc(var(--space-10) * 2);
+}
+
+.column {
+  grid-column: 2;
+}
+
+/* The faint line across the top of the right 3/4. */
+.line {
+  margin: 0;
+  border: 0;
+  border-top: 1px solid var(--color-light-line);
+}
+
+.list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Each division is closed off by a faint line. */
+.item {
+  display: grid;
+  grid-template-columns: 72px minmax(0, 1fr) minmax(0, 1.2fr);
+  gap: var(--space-4);
+  align-items: baseline;
+  padding: var(--space-8) 0;
+  border-bottom: 1px solid var(--color-light-line);
+}
+
+.number {
+  color: var(--color-lavender);
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+
+.title {
+  margin: 0;
+  color: var(--color-light-text);
+  font-size: var(--font-size-lg);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.text {
+  margin: 0;
+  color: var(--color-light-muted);
+  font-size: var(--font-size-md);
+  line-height: 1.6;
+}
+
+@media (max-width: 768px) {
+  .points {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 0 var(--space-4) var(--space-10);
+  }
+
+  .column {
+    grid-column: 1;
+  }
+
+  .item {
+    grid-template-columns: 40px minmax(0, 1fr);
+    padding: var(--space-6) 0;
+  }
+
+  .text {
+    grid-column: 2;
+  }
+}
