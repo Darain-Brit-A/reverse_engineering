@@ -4,8 +4,8 @@ import SpotlightShowcase from './SpotlightShowcase';
 import styles from './Spotlight.module.css';
 
 /**
- * "— Spotlight" label and a big headline on a full-width black background, followed by a
- * scroll-driven showcase where product cards roll from right to left.
+ * "— Spotlight" label on a full-width black background, then the scroll-driven showcase. The headline
+ * ("Built to be held") is in the showcase, beside the first cards, and slides away as you scroll.
  */
 export default function Spotlight() {
   return (
@@ -14,10 +14,9 @@ export default function Spotlight() {
         <SectionLabel as="h2" id="spotlight-label">
           {SPOTLIGHT_LABEL}
         </SectionLabel>
-        <h3 className={styles.title}>{SPOTLIGHT_TITLE}</h3>
       </div>
 
-      <SpotlightShowcase />
+      <SpotlightShowcase title={SPOTLIGHT_TITLE} />
     </section>
   );
 }

@@ -25,19 +25,43 @@
 }
 
 /*
- * The row of cards. The left padding (a percentage of the panel's width) leaves the left half
- * of the panel empty at first, so only the first two cards show on the right.
+ * The whole row that slides left: the title first, then the cards. The title takes the left half of
+ * the panel, so at first only the first two cards show on the right, side by side with it.
  */
 .track {
   display: flex;
   gap: var(--space-4);
   width: max-content;
   height: 100%;
-  margin: 0;
-  padding: var(--space-5) var(--space-5) var(--space-5) 48%;
+  padding: var(--space-5);
   box-sizing: border-box;
-  list-style: none;
   will-change: transform;
+}
+
+/* The left half of the panel: the title, centred up and down. */
+.intro {
+  display: flex;
+  align-items: center;
+  flex: 0 0 var(--spotlight-intro-width);
+  padding: 0 var(--space-6) 0 var(--space-3);
+}
+
+.title {
+  margin: 0;
+  color: var(--color-white);
+  font-size: var(--spotlight-title-size);
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  line-height: 1.05;
+}
+
+/* The cards, side by side. */
+.list {
+  display: flex;
+  gap: var(--space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
 
 .item {
@@ -88,7 +112,7 @@
   opacity: 0.85;
 }
 
-/* Phones: no empty left half, and cards sized to the screen. */
+/* Phones: the title takes most of the first screen of the row, and cards are sized to the screen. */
 @media (max-width: 768px) {
   .area {
     padding: 0 var(--space-4);
@@ -96,6 +120,11 @@
 
   .track {
     padding: var(--space-4);
+  }
+
+  .intro {
+    flex-basis: min(78vw, 300px);
+    padding-right: var(--space-4);
   }
 
   .item {
