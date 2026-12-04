@@ -492,7 +492,7 @@ npm run build    # production build into dist/
 ### 21. Smaller email field text in the footer
 - **Date:** 2026-12-04
 - **What was built:** "you@domain.com" in the footer is **smaller**. It no longer matches the headline size from entry 20.
-- **How it was implemented:** the email input's font went from `--font-size-title` (bold, up to 3rem) back to `--font-size-lg` (1.375rem, regular weight). The arrow bubble went back to 48px to match. The newsletter row now aligns to the bottom (`align-items: flex-end`), so the smaller email line, with its underline, sits level with the bottom of the big "Only when it's worth it." text instead of floating at its top.
+- **How it was implemented:** the email input's font went from `--font-size-title` (bold, up to 3rem) back to `--font-size-lg` (1.375rem, regular weight). The arrow bubble went back to 48px to match. The email form has a `min-height` equal to the big subhead's line height (`--font-size-title × 1.1`), so its underline sits level with the bottom of "Only when it's worth it." and the fine print stays below the line. Aligning the whole row to the bottom would have lined up the fine print with the subhead instead.
 - **Key decisions:** 1.375rem is the same size the field used originally (entry 10), and it's easy to tweak.
 - **Files changed:** `src/components/Footer/Footer.module.css`, `IMPLEMENTATION.md`
 - **Known gaps:** the team should compare the email text size with the original.
