@@ -1,7 +1,16 @@
+import iphone16Image from '../../assets/products/apple-iphone-16.avif';
+import iphone16ProMaxImage from '../../assets/products/iphone-16-pro-max.jpg';
+import oneplus13Image from '../../assets/products/oneplus-13.jpg';
+import budsProImage from '../../assets/products/oneplus-buds-pro-2.jpeg';
+import galaxyS25Image from '../../assets/products/samsung-galaxy-s25-plus.jpg';
+
 // Catalogue shown on the New in page, newest first. More products will be added later.
+// `image` is the product's own photo (copies of the files in the `pics` folder). The home page uses
+// these same products, so the shop and the home page always show the same ones.
 export const PRODUCTS = [
   {
     id: 'oneplus-buds-pro-2',
+    image: budsProImage,
     brand: 'OnePlus',
     name: 'OnePlus Buds Pro 2',
     category: 'Headphones',
@@ -13,6 +22,7 @@ export const PRODUCTS = [
   },
   {
     id: 'apple-iphone-16',
+    image: iphone16Image,
     brand: 'Apple',
     name: 'Apple iPhone 16',
     category: 'Smartphones',
@@ -24,6 +34,7 @@ export const PRODUCTS = [
   },
   {
     id: 'samsung-galaxy-s25-plus',
+    image: galaxyS25Image,
     brand: 'Samsung',
     name: 'Samsung Galaxy S25+',
     category: 'Smartphones',
@@ -35,6 +46,7 @@ export const PRODUCTS = [
   },
   {
     id: 'oneplus-13',
+    image: oneplus13Image,
     brand: 'OnePlus',
     name: 'OnePlus 13',
     category: 'Smartphones',
@@ -46,6 +58,7 @@ export const PRODUCTS = [
   },
   {
     id: 'iphone-16-pro-max',
+    image: iphone16ProMaxImage,
     brand: 'Apple',
     name: 'iPhone 16 Pro Max',
     category: 'Smartphones',
@@ -57,8 +70,11 @@ export const PRODUCTS = [
   },
 ];
 
+/** Finds a catalogue product by its id (the cart and wishlist keep only the id, not the photo). */
+export const findProduct = (id) => PRODUCTS.find((product) => product.id === id);
+
 export const CATEGORIES = ['Accessories', 'Headphones', 'Laptops', 'Smartphones', 'Smartwatches', 'Tablets'];
-export const BRANDS = ['Apple', 'Bose', 'Dell', 'OnePlus', 'Samsung'];
+export const BRANDS = ['Apple', 'Bose', 'Dell', 'OnePlus', 'Samsung', 'Sony'];
 export const RATINGS = [4, 3, 2];
 
 export const SORT_OPTIONS = [

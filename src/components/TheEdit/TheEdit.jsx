@@ -1,4 +1,5 @@
 import { useRef, useState } from 'react';
+import { Link } from 'react-router-dom';
 import formatRupees from '../../utils/formatRupees';
 import { SLIDES } from '../HeroCarousel/carouselData';
 import SectionLabel from '../SectionLabel/SectionLabel';
@@ -69,12 +70,14 @@ export default function TheEdit() {
           const [from, to] = gradientFor(product.category);
           return (
             <li key={product.id}>
-              <a href="#shop" className={styles.card} data-cursor="view">
-                <span className={styles.image} style={{ '--card-from': from, '--card-to': to }} />
+              <Link to="/new-in" className={styles.card} data-cursor="view">
+                <span className={styles.image} style={{ '--card-from': from, '--card-to': to }}>
+                  {product.image && <img src={product.image} alt="" className={styles.photo} />}
+                </span>
                 <span className={styles.brand}>{product.brand}</span>
                 <span className={styles.name}>{product.name}</span>
                 <span className={styles.price}>{formatRupees(product.price)}</span>
-              </a>
+              </Link>
             </li>
           );
         })}

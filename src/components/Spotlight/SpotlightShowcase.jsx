@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react';
+import { Link } from 'react-router-dom';
 import formatRupees from '../../utils/formatRupees';
 import { SLIDES } from '../HeroCarousel/carouselData';
 import { SHOWCASE_ITEMS } from './spotlightData';
@@ -88,16 +89,17 @@ export default function SpotlightShowcase({ title }) {
                 const [from, to] = gradientFor(product.category);
                 return (
                   <li key={product.id} className={styles.item}>
-                    <a
-                      href="#shop"
+                    <Link
+                      to="/new-in"
                       tabIndex={-1}
                       className={styles.card}
                       data-cursor="view"
                       style={{ '--card-from': from, '--card-to': to }}
                     >
+                      {product.image && <img src={product.image} alt="" className={styles.photo} />}
                       <span className={styles.name}>{product.name}</span>
                       <span className={styles.price}>{formatRupees(product.price)}</span>
-                    </a>
+                    </Link>
                   </li>
                 );
               })}

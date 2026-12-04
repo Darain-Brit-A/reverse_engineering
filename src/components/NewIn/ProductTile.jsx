@@ -13,7 +13,7 @@ import formatRupees from '../../utils/formatRupees';
 import AddButton from './AddButton';
 import styles from './NewIn.module.css';
 
-// Placeholder artwork until real product photos are added: a soft gradient with the category icon.
+// Placeholder artwork for products without a photo: a soft gradient with the category icon.
 const CATEGORY_ICONS = {
   Accessories: AccessoriesIcon,
   Headphones: HeadphonesIcon,
@@ -31,9 +31,13 @@ export default function ProductTile({ product }) {
   return (
     <article className={styles.tile}>
       <div className={styles.tileImage}>
-        <div className={styles.placeholder} role="img" aria-label={`${product.name} (placeholder image)`}>
-          <PlaceholderIcon size={72} strokeWidth="1.2" />
-        </div>
+        {product.image ? (
+          <img src={product.image} alt={product.name} className={styles.photo} loading="lazy" />
+        ) : (
+          <div className={styles.placeholder} role="img" aria-label={`${product.name} (placeholder image)`}>
+            <PlaceholderIcon size={72} strokeWidth="1.2" />
+          </div>
+        )}
         {product.isNew && <span className={styles.newBadge}>NEW</span>}
         {/* The heart saves the product to the wishlist, or takes it out again. */}
         <button

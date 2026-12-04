@@ -2,21 +2,23 @@ import { MAX_QUANTITY, useCart } from '../../cart/CartContext';
 import { SLIDES } from '../../components/HeroCarousel/carouselData';
 import { MinusIcon, PlusIcon, TrashIcon } from '../../components/Icons/Icons';
 import formatRupees from '../../utils/formatRupees';
+import { findProduct } from '../NewIn/newInData';
 import styles from './Cart.module.css';
 
 /** One rounded box on the left of the cart: picture, details, quantity, line total and remove. */
 export default function CartItem({ item }) {
   const { setQuantity, removeItem } = useCart();
-  // The picture is the category photo (the same ones as on the home page), or a gradient for a PC build.
+  // The picture is the product's own photo, or the category photo, or a gradient for a PC build.
   const slide = SLIDES.find((candidate) => candidate.label === item.category);
+  const photo = findProduct(item.id)?.image ?? slide?.image;
 
   return (
     <article className={styles.item}>
       <div
         className={styles.picture}
-        style={slide ? undefined : { '--picture-from': 'var(--color-lavender)', '--picture-to': '#a78bfa' }}
+        style={photo ? undefined : { '--picture-from': 'var(--color-lavender)', '--picture-to': '#a78bfa' }}
       >
-        {slide?.image && <img src={slide.image} alt="" className={styles.pictureImage} />}
+        {photo && <img src={photo} alt="" className={styles.pictureImage} />}
       </div>
 
       <div className={styles.info}>
