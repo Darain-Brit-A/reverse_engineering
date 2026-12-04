@@ -107,6 +107,11 @@
   --edit-title-size: clamp(2.25rem, 4.8vw, 4.25rem);
   --spotlight-title-size: clamp(3rem, 9vw, 8.5rem);
   --launch-title-size: clamp(2rem, 5vw, 4.5rem);
+  /* Authorized-partner brand names: big, outline only, with a dot between them */
+  --brand-font-size: clamp(3rem, 8vw, 7rem);
+  --brand-stroke: 1.5px;
+  --brand-gap: 0.45em;
+  --brand-dot-size: 14px;
   --color-spotlight-panel: #0e0e11;
   --spotlight-card-width: clamp(220px, 23vw, 340px);
   /* Fainter than the carousel so it stays a background detail (was 0.6). */

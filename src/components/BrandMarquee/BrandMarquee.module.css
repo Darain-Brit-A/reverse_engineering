@@ -1,0 +1,89 @@
+/* White band with a faint line across the top and another across the bottom, full width. */
+.band {
+  padding: var(--space-10) 0;
+  background: var(--color-light-bg);
+  color: var(--color-light-text);
+  border-top: 1px solid var(--color-light-line);
+  border-bottom: 1px solid var(--color-light-line);
+}
+
+.inner {
+  max-width: var(--content-max-width);
+  margin: 0 auto;
+  padding: 0 var(--space-6);
+}
+
+/* Full-width window; anything outside it is hidden. */
+.viewport {
+  margin-top: var(--space-6);
+  overflow: hidden;
+}
+
+/* Holds two identical groups side by side and slides left by one group's width. */
+.track {
+  display: flex;
+  width: max-content;
+  animation: brand-scroll var(--brand-loop, 60s) linear infinite;
+}
+
+@keyframes brand-scroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.group {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.item {
+  display: flex;
+  align-items: center;
+  /* The big font size is set here, so the em-based gaps scale with the brand names. */
+  font-size: var(--brand-font-size);
+  gap: var(--brand-gap);
+  padding-right: var(--brand-gap);
+}
+
+/* Only the edge of each letter is drawn: transparent inside, dark outline. */
+.brand {
+  color: transparent;
+  -webkit-text-stroke: var(--brand-stroke) var(--color-light-text);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+  white-space: nowrap;
+}
+
+/* A small solid dot (a point) between every two brands. */
+.dot {
+  flex-shrink: 0;
+  width: var(--brand-dot-size);
+  height: var(--brand-dot-size);
+  background: var(--color-lavender);
+  border-radius: 50%;
+}
+
+@media (max-width: 768px) {
+  .band {
+    padding: var(--space-8) 0;
+  }
+
+  .inner {
+    padding: 0 var(--space-4);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .track {
+    animation: none;
+  }
+}

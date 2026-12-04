@@ -65,6 +65,10 @@ src/
 │   ├── LaunchBanner/
 │   │   ├── LaunchBanner.jsx  # Full-width lavender "Nexora launch special" box (reads the launch offer)
 │   │   └── LaunchBanner.module.css
+│   ├── BrandMarquee/
+│   │   ├── BrandMarquee.jsx  # "Authorized partner" band: outlined brand names scrolling right to left
+│   │   ├── brandData.js      # Label and brand names (placeholders for now)
+│   │   └── BrandMarquee.module.css
 │   ├── ServiceColumns/
 │   │   ├── ServiceColumns.jsx # Four columns closed in by top/bottom lines and vertical dividers
 │   │   ├── serviceColumnsData.js # Column titles and text (placeholders for now)
@@ -861,3 +865,24 @@ npm run build    # production build into dist/
   - The band is white, so the faint lines show, and it separates the lavender box from the black footer.
 - **Files changed:** `src/components/ServiceColumns/*`, `src/pages/Home/HomePage.jsx`, `IMPLEMENTATION.md`
 - **Known gaps:** real content for the columns, and what the section is for in the original. The team should compare the heights and spacing. Checked at 1440px in a headless-Chrome screenshot only, not at tablet or phone width.
+
+### 44. "Authorized partner" band with outlined, scrolling brand names
+- **Date:** 2026-12-04
+- **What was built:** Below the four columns, a full-width white band closed in by a **faint line along the top and another along the bottom** (the team's sketch), with:
+  - a small lavender **"— Authorized partner"** label, in the same style as the other section labels,
+  - below it, a row of **big brand names scrolling from right to left**, drawn as **outlines only** (the inside of each letter is transparent, so only the edge is seen),
+  - a small **dot between every two brands**.
+- **How it was implemented:**
+  - **Component:** new `BrandMarquee`, added to `HomePage` after `ServiceColumns`, so it sits just above the black footer. The label and the brand names live in `brandData.js`.
+  - **The two lines:** the `<section>` has a faint `border-top` and `border-bottom` (`--color-light-line`) across the full width of the page.
+  - **Scrolling:** the same technique as the text rows (entry 32). A `.track` holds the same group of brands twice and slides left by exactly one group's width (`translateX(0 → -50%)`, `linear infinite`, 60s per loop), so the restart has no visible jump. Only `transform` is animated. The duplicate group is `aria-hidden`, and the animation stops with "reduce motion".
+  - **Outline letters:** `color: transparent` with `-webkit-text-stroke: 1.5px` in the dark text colour, extra-bold, with a fluid size of `clamp(3rem, 8vw, 7rem)`.
+  - **Dots:** each brand is followed by a 14px solid lavender circle. The gaps are in `em`, and the font size is set on the item rather than only on the text, so the space around each dot grows with the brand names. (A first version set the size on the text only, which made the dots touch the letters.)
+  - New tokens in `src/index.css`: `--brand-font-size`, `--brand-stroke`, `--brand-gap`, `--brand-dot-size`.
+- **Key decisions / assumptions:**
+  - **The brand names are placeholders.** They reuse the made-up brands from the sample products in "The edit" (Vertex, Aero, Pulse, Orbit, Nova, Stride, Echo, Slate, Horizon, Zenith, Ember, Halo), so no real company is named as a partner. The team's real partner list is needed.
+  - "Each brand edge is only seen" was read as outlined text, like the outlined "nexora" on the home hero.
+  - The dot is solid lavender (the team only said "a dot"). The brand outlines are dark, since this part of the page is white.
+  - The scrolling code is a separate small copy of the text-rows scroller, with a different look, rather than a shared component.
+- **Files changed:** `src/components/BrandMarquee/*`, `src/pages/Home/HomePage.jsx`, `src/index.css`, `IMPLEMENTATION.md`
+- **Known gaps:** the real brand list. The team should compare the text size, scroll speed, and spacing with the original. Checked at 1440px in headless-Chrome screenshots only (the scrolling itself and phone width weren't checked).

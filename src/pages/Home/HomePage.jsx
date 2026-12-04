@@ -1,3 +1,4 @@
+import BrandMarquee from '../../components/BrandMarquee/BrandMarquee';
 import Departments from '../../components/Departments/Departments';
 import HeroCarousel from '../../components/HeroCarousel/HeroCarousel';
 import LaunchBanner from '../../components/LaunchBanner/LaunchBanner';
@@ -36,6 +37,9 @@ export default function HomePage() {
 
       {/* Four columns closed in by lines, between the launch box and the footer. */}
       <ServiceColumns />
+
+      {/* "Authorized partner" band: outlined brand names scrolling right to left. */}
+      <BrandMarquee />
     </div>
   );
 }
