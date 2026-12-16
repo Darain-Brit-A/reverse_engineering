@@ -2,15 +2,26 @@
 <html lang="en">
 
   <head>
-    <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-WT8XRJKQ"></script>
+   
+<!-- Google Analytics 4 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-0WZ0XSSG18"></script>
+
 <script>
   window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
+
+  function gtag() {
+    dataLayer.push(arguments);
+  }
+
   gtag('js', new Date());
+
+  // Your Google Analytics account
+  gtag('config', 'GTM-WT8XRJKQ');
+
+  // Teammate's Google Analytics account
+  gtag('config', 'G-0WZ0XSSG18');
 </script>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Nexora</title>
+
   </head>
   <body>
     <div id="root"></div>
